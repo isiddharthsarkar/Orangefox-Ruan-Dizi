@@ -283,11 +283,6 @@
 				<placement x="1082" y="144" w="1683" h="2"/>
 			</fill>
 
-			<text style="text_ab_title">
-				<placement x="1120" y="72" placement="2"/>
-				<text>OrangeFox Console</text>
-			</text>
-
 			<text style="text_ab_subtitle">
 				<placement x="2725" y="72" placement="3"/>
 				<text>{@cpu_temp}  |  %tw_battery%</text>
