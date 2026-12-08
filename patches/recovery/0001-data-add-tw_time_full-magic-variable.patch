@@ -1,8 +1,8 @@
 diff --git a/data.cpp b/data.cpp
-index 1d995b7..3897a1b 100755
+index 1d995b7..605bc23 100755
 --- a/data.cpp
 +++ b/data.cpp
-@@ -1525,6 +1525,18 @@ int DataManager::GetMagicValue(const string& varName, string& value)
+@@ -1525,6 +1525,51 @@ int DataManager::GetMagicValue(const string& varName, string& value)
  		value = tmp;
  		return 0;
  	}
@@ -16,6 +16,39 @@ index 1d995b7..3897a1b 100755
 +		else
 +			tmp[0] = '\0';
 +		value = tmp;
++		return 0;
++	}
++	else if (varName == "tw_ram_usage")
++	{
++		static char ram_buf[48] = "0.0 / 0.0 GB";
++		static time_t ramSecCheck = 0;
++		struct timeval curTime;
++		gettimeofday(&curTime, NULL);
++		if (curTime.tv_sec > ramSecCheck)
++		{
++			FILE* fp = fopen("/proc/meminfo", "r");
++			if (fp)
++			{
++				unsigned long long total_kb = 0, avail_kb = 0, val = 0;
++				char line[128];
++				while (fgets(line, sizeof(line), fp))
++				{
++					if (sscanf(line, "MemTotal: %llu kB", &val) == 1)
++						total_kb = val;
++					else if (sscanf(line, "MemAvailable: %llu kB", &val) == 1)
++						avail_kb = val;
++				}
++				fclose(fp);
++				if (total_kb > 0)
++				{
++					double total_gb = (double)total_kb / (1024.0 * 1024.0);
++					double used_gb = (double)(total_kb > avail_kb ? total_kb - avail_kb : 0) / (1024.0 * 1024.0);
++					snprintf(ram_buf, sizeof(ram_buf), "%.1f / %.1f GB", used_gb, total_gb);
++				}
++			}
++			ramSecCheck = curTime.tv_sec + 2;
++		}
++		value = ram_buf;
 +		return 0;
 +	}
  	else if (varName == "tw_cpu_temp")
