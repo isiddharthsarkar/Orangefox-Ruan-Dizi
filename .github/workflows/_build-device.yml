@@ -59,7 +59,7 @@ jobs:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
     steps:
       - name: Checkout device tree
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Free disk space
         uses: ./.github/actions/free-disk-space
@@ -70,7 +70,7 @@ jobs:
           sudo bash "$RUNNER_TEMP/orangefox-scripts/setup/android_build_env.sh"
 
       - name: ccache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ env.CCACHE_DIR }}
           key: ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-${{ github.sha }}
@@ -79,7 +79,7 @@ jobs:
             ccache-${{ inputs.device }}-
 
       - name: Cache kernel/vendor sources
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ruan-recovery
           key: ruan-prebuilts-${{ hashFiles('scripts/fetch-prebuilts.sh', 'prebuilt/modules.seed') }}
@@ -100,7 +100,7 @@ jobs:
         run: ./ci/package.sh
 
       - name: Upload recovery image
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.package.outputs.artifact_name }}
           path: |

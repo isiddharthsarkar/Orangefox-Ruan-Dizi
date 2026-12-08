@@ -15,7 +15,7 @@ jobs:
     name: Tree checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check tree
         run: ./scripts/check-tree.sh
 
@@ -23,7 +23,7 @@ jobs:
     name: Shellcheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install shellcheck
         run: sudo apt-get update && sudo apt-get install -y shellcheck
       - name: Run shellcheck
@@ -38,7 +38,7 @@ jobs:
     name: Workflow YAML
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Parse YAML
         run: |
           sudo apt-get update && sudo apt-get install -y python3-yaml
