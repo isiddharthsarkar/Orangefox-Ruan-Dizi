@@ -198,8 +198,8 @@ Output: `out/target/product/ruan_dizi/recovery.img`. `./ci/package.sh` renames i
 and also builds the flashable zip:
 
 ```
-OrangeFox-R12.0-RUAN-DIZI-<date>-UNOFFICIAL-<version>.img
-OrangeFox-R12.0-RUAN-DIZI-<date>-UNOFFICIAL-<version>.zip
+OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-<version>-<date>.img
+OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-<version>-<date>.zip
 ```
 
 The zip writes `recovery.img` to the recovery partition(s) with `dd`; it does

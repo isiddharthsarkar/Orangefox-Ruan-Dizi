@@ -16,7 +16,7 @@ DEST="${DEST:-$ROOT/artifacts}"
 mkdir -p "$DEST"
 
 ASSET="${ASSET_DEVICE:-$DEVICE}"
-NAME="OrangeFox-R12.0-${ASSET}-$(date -u +%Y%m%d)-UNOFFICIAL-${RUAN_RELEASE_VERSION}.img"
+NAME="OrangeFox-R12.0-${ASSET}-UNOFFICIAL-${RUAN_RELEASE_VERSION}-$(date -u +%Y%m%d).img"
 NAME="$(printf '%s' "$NAME" | tr ' /:' '___')"
 ZIP_NAME="${NAME%.img}.zip"
 
