@@ -96,16 +96,17 @@ sync_repo() {
     fi
 }
 
-# Kernel version (major.minor) of a module, from its vermagic.
+# Kernel release of a module, from its vermagic (e.g.
+# 5.10.198-abOS3.0.303.0.WNSEUXM). Grouping by the full release avoids
+# loading a module built for a different kernel with the same major.minor.
 module_kver() {
     local file="$1" vm
     vm="$(strings "$file" 2>/dev/null | grep -m1 '^vermagic=' || true)"
     vm="${vm#vermagic=}"
+    vm="${vm%% *}"
     case "$vm" in
-        [0-9]*.[0-9]*)
-            printf '%s.%s\n' "${vm%%.*}" "$(printf '%s' "${vm#*.}" | cut -d. -f1)" ;;
-        *)
-            printf '1.1\n' ;;
+        [0-9]*) printf '%s\n' "$vm" ;;
+        *)      printf 'unknown\n' ;;
     esac
 }
 

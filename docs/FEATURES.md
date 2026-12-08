@@ -22,7 +22,9 @@ Besides the core recovery features this tree enables:
 - FRP addon (`OF_ENABLE_FRP_ADDON`)
 - dmctl (`OF_USE_DMCTL`), LZ4 ramdisk compression
 - NTFS-3G, fastbootd, MTP, adb/sideload, extra languages
-- version-aware module staging for 5.10 and 6.6 kernels
+- version-aware module staging for 5.10 and 6.6 kernels: `select-modules.sh`
+  copies the running kernel's set into `/vendor/lib/modules/1.1`, the only
+  prebuilt directory TWRP indexes
 
 ## Display and rotation
 
@@ -34,7 +36,13 @@ Besides the core recovery features this tree enables:
   build would just turn the portrait layout sideways. If a landscape theme is
   added later, use `OF_SCREEN_H := 675` plus `TW_ROTATION` and the touch axis
   flags in `BoardConfig.mk`.
+- DPI: the theme is authored 1080 wide and TWRP scales it 1.48x to the 1600 px
+  panel, which is why it looks large on a 12.1" tablet. `TARGET_SCREEN_DENSITY`
+  does not change this; only a tablet-resolution theme would.
 - Brightness: `/sys/devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/brightness`.
+- CPU temperature: `cpu-temp.sh` finds the CPU thermal zone at boot and links
+  it to `/tmp/cpu_temp` (`TW_CUSTOM_CPU_TEMP_PATH`), because the zone number is
+  not stable across device trees.
 
 Check:
 

@@ -27,6 +27,9 @@
 #
 
 import /init.recovery.qcom_decrypt.rc
+# The sm84xx-common KeyMint service lives in vendor/etc/init; import it
+# explicitly so it is defined in recovery too.
+import /vendor/etc/init/android.hardware.security.keymint-service-qti.rc
 
 on early-init
     # The installed 6.6 kernel cannot load the stock 5.10 vendor modules.
@@ -40,6 +43,11 @@ on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
+
+    # TWRP only indexes /vendor/lib/modules/1.1: copy the matching
+    # kernel-version set there, and link the real CPU thermal zone.
+    exec u:r:recovery:s0 root root -- /system/bin/select-modules.sh
+    exec u:r:recovery:s0 root root -- /system/bin/cpu-temp.sh
 
 on boot
     setprop sys.usb.config adb
@@ -71,6 +79,14 @@ on property:twrp.modules.loaded=true
 # Maintains a stable /dev/block/usb_otg symlink for USB-OTG storage.
 service otg_watch /system/bin/otg-watch.sh
     class late_start
+    user root
+    group root
+    seclabel u:r:recovery:s0
+
+# Retries the UDC bind if dwc3 fails the first attempt with -77.
+service usb_rebind /system/bin/usb-rebind.sh
+    class late_start
+    oneshot
     user root
     group root
     seclabel u:r:recovery:s0

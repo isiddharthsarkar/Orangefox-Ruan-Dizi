@@ -245,6 +245,12 @@ sideways - it would not reflow it into a landscape UI - so rotation is
 intentionally **not** forced here. The panel's native mode is portrait and the
 theme is scaled uniformly to fill it.
 
+That scaling is also why the UI looks large on a 12.1" tablet: the theme is
+authored 1080 px wide and TWRP scales it up by 1.48x to the 1600 px panel.
+`TARGET_SCREEN_DENSITY` does not affect this - the scale comes from the theme
+width and `OF_SCREEN_H`. There is no build flag that reflows the UI for a
+tablet; a native-resolution OrangeFox theme would be a separate project.
+
 If OrangeFox adds a landscape theme later, set `TW_THEME`/`TW_ROTATION` and the
 touch axis flags (`RECOVERY_TOUCHSCREEN_SWAP_XY`, `FLIP_X`, `FLIP_Y`) in
 `BoardConfig.mk`; the matching `OF_SCREEN_H` would be `675` instead of `1728`.

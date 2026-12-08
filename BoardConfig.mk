@@ -84,6 +84,10 @@ TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 TARGET_USES_MKE2FS := true
 
+# The CPU thermal zone number depends on the device tree; cpu-temp.sh links
+# the right zone to /tmp/cpu_temp at boot.
+TW_CUSTOM_CPU_TEMP_PATH := /tmp/cpu_temp
+
 BOARD_USES_METADATA_PARTITION := true
 BOARD_USES_QCOM_FBE_DECRYPTION := true
 

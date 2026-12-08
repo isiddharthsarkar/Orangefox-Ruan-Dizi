@@ -15,20 +15,27 @@ the Redmi Pad Pro / Pad Pro 5G:
 TWRP builds its module search path from `uname -r` and looks in:
 
 ```
-/vendor/lib/modules/1.1          # always
-/vendor/lib/modules/<major.minor>   # e.g. 5.10 or 6.6
+/vendor/lib/modules/1.1          # prebuilt modules (TWRP indexes this one)
 /vendor_dlkm/lib/modules/...     # installed ROM
 /lib/modules/...                # vendor_boot ramdisk
 ```
 
 `scripts/fetch-prebuilts.sh` reads each module's `vermagic` and stages it under
-`prebuilt/vendor/lib/modules/<major.minor>/`. `prebuilt/Android.mk` runs
-`depmod` for every version directory, and `TW_LOAD_VENDOR_MODULES` contains the
-union of the 5.10 and 6.6 module names (the loader skips names the running
-kernel doesn't have).
+`prebuilt/vendor/lib/modules/<full kernel release>/` (for example
+`5.10.198-abOS3.0.303.0.WNSEUXM`). `prebuilt/Android.mk` runs `depmod` for
+every release directory, and `TW_LOAD_VENDOR_MODULES` contains the union of the
+5.10 and 6.6 module names (the loader skips names the running kernel doesn't
+have).
 
-So one recovery image can serve both kernels: the matching directory is used,
-the other is ignored.
+Because TWRP only indexes `/vendor/lib/modules/1.1`, `select-modules.sh` runs
+early in `init.recovery.qcom.rc` and copies the set matching `uname -r` (exact
+release first, then major.minor) into `1.1/`. A set built for a different
+kernel is never copied: vermagic would reject it, and an empty `1.1/` lets the
+installed ROM's own modules load instead. No `depmod` is needed at runtime -
+the index is generated at build time.
+
+So one recovery image can serve both kernels: the matching set is selected at
+boot, the other is ignored.
 
 ## Staging both generations
 
