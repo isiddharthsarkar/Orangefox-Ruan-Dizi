@@ -3,9 +3,9 @@
 # Print the build matrix.
 #
 # The tree is unified: ruan (5G), dizi (WiFi) and their POCO rebrands are the
-# same SM7435 "parrot" hardware, so there is exactly one build. --devices is
-# kept for compatibility with older invocations and accepted values are
-# ignored (both/ruan/dizi/parrot all produce the same entry).
+# same SM7435 hardware, so there is exactly one build. --devices is kept for
+# compatibility with older invocations and accepted values are ignored
+# (both/ruan/dizi/ruan_dizi all produce the same entry).
 #
 #   ci/list-devices.sh --json
 #
@@ -23,7 +23,7 @@ while [ $# -gt 0 ]; do
 done
 
 if [ "$JSON" = 1 ]; then
-    printf '{"include":[{"device":"parrot","product":"twrp_parrot","model":"Redmi Pad Pro / POCO Pad"}]}\n'
+    printf '{"include":[{"device":"ruan_dizi","product":"twrp_ruan_dizi","model":"Redmi Pad Pro / POCO Pad"}]}\n'
 else
-    echo parrot
+    echo ruan_dizi
 fi

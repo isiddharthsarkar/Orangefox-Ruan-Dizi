@@ -19,15 +19,15 @@
 # One unified product: ruan (5G), dizi (WiFi) and their POCO rebrands are
 # the same SM7435 "parrot" hardware.
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/twrp_parrot.mk
+    $(LOCAL_DIR)/twrp_ruan_dizi.mk
 
 # The platform codename suffix is required by newer branches:
-#   12.1 -> twrp_parrot-eng
-#   14.1 -> twrp_parrot-ap2a-eng
-#   16.0 -> twrp_parrot-bp2a-eng
+#   12.1 -> twrp_ruan_dizi-eng
+#   14.1 -> twrp_ruan_dizi-ap2a-eng
+#   16.0 -> twrp_ruan_dizi-bp2a-eng
 COMMON_LUNCH_CHOICES := \
-    twrp_parrot-eng \
-    twrp_parrot-ap2a-eng \
-    twrp_parrot-bp2a-eng \
-    twrp_parrot-userdebug \
-    twrp_parrot-user
+    twrp_ruan_dizi-eng \
+    twrp_ruan_dizi-ap2a-eng \
+    twrp_ruan_dizi-bp2a-eng \
+    twrp_ruan_dizi-userdebug \
+    twrp_ruan_dizi-user

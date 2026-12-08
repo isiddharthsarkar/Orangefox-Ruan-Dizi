@@ -53,7 +53,7 @@ for the 100 MB recovery partition.
 
 | Clyra-Flip behaviour | This tree |
 |---|---|
-| Sets device to `parrot` | `TARGET_OTA_ASSERT_DEVICE` includes `parrot` |
+| Sets device to `parrot` | `parrot` is the shared Qualcomm platform name (garnet uses it too). This tree identifies as `RUAN-DIZI`; the installer accepts `parrot` for compatibility. |
 | Adds `/external_sd` if missing | Already declared (`mmcblk1p1`) - no duplicate |
 | Removes bundled `/vendor/lib/modules/1.1` | Fine: our modules are versioned (`5.10/`, `6.6/`) and are not removed. A 6.6 kernel ignores the 5.10 directory. |
 | Adds `init.recovery.clyra-flip.rc` | Coexists with `init.recovery.qcom.rc`; duplicate `chmod`/`chown` lines are idempotent |

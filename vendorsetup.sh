@@ -21,7 +21,7 @@
 
 # Products supported by this unified tree. ruan/dizi are accepted so a
 # legacy lunch target or an installed ROM identity still matches.
-FDEVICES="parrot ruan dizi"
+FDEVICES="ruan_dizi ruan dizi"
 
 # OrangeFox branch (12.1, 14.1 or 16.0). The CI exports this; locally it
 # defaults to 12.1, which is what this tree is primarily tested against.

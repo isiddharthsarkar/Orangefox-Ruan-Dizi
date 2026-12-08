@@ -16,9 +16,9 @@
 
 # Unified device tree for the Redmi Pad Pro / POCO Pad (dizi, WiFi) and
 # Redmi Pad Pro 5G / POCO Pad 5G (ruan), Qualcomm SM7435 (parrot).
-# One product (twrp_parrot) serves all variants.
+# One product (twrp_ruan_dizi) serves all variants.
 
-DEVICE_PATH := device/xiaomi/parrot
+DEVICE_PATH := device/xiaomi/ruan_dizi
 COMMON_PATH := device/xiaomi/sm84xx-common
 
 # Inherit the SM7435 (parrot) common configuration. vendorsetup.sh fetches
@@ -46,14 +46,14 @@ BOARD_VENDOR := xiaomi
 # ---------------------------------------------------------------------------
 # Device identity
 # ---------------------------------------------------------------------------
-TARGET_OTA_ASSERT_DEVICE := ruan,dizi,parrot,Redmi Pad Pro,Redmi Pad Pro 5G,POCO Pad,POCO Pad 5G
+TARGET_OTA_ASSERT_DEVICE := ruan,dizi,ruan_dizi,Redmi Pad Pro,Redmi Pad Pro 5G,POCO Pad,POCO Pad 5G
 
 # ---------------------------------------------------------------------------
 # Display
 # ---------------------------------------------------------------------------
 # The NT36532 panel is natively 1600x2560 (portrait); Android rotates it to
 # 2560x1600 for the tablet UI. Recovery renders in the native orientation, so
-# these are the values TWRP must use. OF_SCREEN_H in fox_parrot.mk is derived
+# these are the values TWRP must use. OF_SCREEN_H in fox_ruan_dizi.mk is derived
 # from them.
 TARGET_SCREEN_WIDTH := 1600
 TARGET_SCREEN_HEIGHT := 2560

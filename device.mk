@@ -19,7 +19,7 @@
 # Device-specific paths. BoardConfig.mk sets these too; repeating them keeps
 # this file usable when included directly (and by tooling that does not parse
 # BoardConfig first).
-DEVICE_PATH := device/xiaomi/parrot
+DEVICE_PATH := device/xiaomi/ruan_dizi
 COMMON_PATH ?= device/xiaomi/sm84xx-common
 
 # include (not inherit-product) the common settings - works better with device-specific files
@@ -73,4 +73,4 @@ PRODUCT_PACKAGES += ruan_modules
 endif
 
 # OrangeFox settings shared by dizi and ruan
-$(call inherit-product, $(DEVICE_PATH)/fox_parrot.mk)
+$(call inherit-product, $(DEVICE_PATH)/fox_ruan_dizi.mk)

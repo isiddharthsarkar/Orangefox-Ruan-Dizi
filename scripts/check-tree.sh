@@ -14,8 +14,8 @@ fail() { printf '  FAIL %s\n' "$*"; FAILED=$((FAILED + 1)); }
 
 echo "== required files =="
 for f in \
-    AndroidProducts.mk BoardConfig.mk device.mk fox_parrot.mk \
-    twrp_parrot.mk vendorsetup.sh \
+    AndroidProducts.mk BoardConfig.mk device.mk fox_ruan_dizi.mk \
+    twrp_ruan_dizi.mk vendorsetup.sh \
     recovery/root/system/etc/recovery.fstab \
     recovery/root/system/etc/twrp.flags \
     recovery/root/init.recovery.qcom.rc \

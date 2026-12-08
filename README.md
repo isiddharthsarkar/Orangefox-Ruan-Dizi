@@ -79,17 +79,17 @@ Legend: ✅ = configured and self-checked in CI · ⏳ = needs a flash on hardwa
 ## Repository layout
 
 The repository is a single unified OrangeFox device tree
-(`device/xiaomi/parrot`) plus the automation around it. ruan (5G), dizi
+(`device/xiaomi/ruan_dizi`) plus the automation around it. ruan (5G), dizi
 (WiFi) and their POCO rebrands are the same SM7435 hardware, so there is one
 product and one build. The CI is deliberately split into small pieces:
 
 ```
 .
-├── AndroidProducts.mk          # twrp_parrot lunch target
+├── AndroidProducts.mk          # twrp_ruan_dizi lunch target
 ├── BoardConfig.mk              # board flags (display, partitions, modules)
 ├── device.mk                   # product glue
-├── fox_parrot.mk               # OrangeFox settings
-├── twrp_parrot.mk              # unified product for ruan + dizi
+├── fox_ruan_dizi.mk               # OrangeFox settings
+├── twrp_ruan_dizi.mk              # unified product for ruan + dizi
 ├── vendorsetup.sh              # fetches sm84xx-common, exports FOX/OF vars
 ├── recovery/root/              # ramdisk overlay (fstab, twrp.flags, init)
 │   ├── init.recovery.qcom.rc
@@ -123,7 +123,7 @@ product and one build. The CI is deliberately split into small pieces:
 ### CI structure
 
 `build.yml` is the orchestrator. It asks `ci/list-devices.sh` for the matrix
-(one entry, `parrot`) and calls `_build-device.yml` with `max-parallel: 1`:
+(one entry, `ruan_dizi`) and calls `_build-device.yml` with `max-parallel: 1`:
 
 - the build runs in its own reusable job, separate from validation and release;
 - the job syncs, prepares, builds and uploads its artifacts;
@@ -154,7 +154,7 @@ cd Orangefox-Ruan-Dizi
 ```
 
 When building inside an OrangeFox source tree, clone it to
-`device/xiaomi/parrot`.
+`device/xiaomi/ruan_dizi`.
 
 ### 2. Stage the device binaries
 
@@ -180,7 +180,7 @@ NT36532 firmware.
 
 ```bash
 ./ci/prepare-device.sh
-PRODUCT=twrp_parrot ./ci/build-device.sh
+PRODUCT=twrp_ruan_dizi ./ci/build-device.sh
 ./ci/package.sh
 ```
 
@@ -188,17 +188,17 @@ Or manually:
 
 ```bash
 source build/envsetup.sh
-lunch twrp_parrot-eng          # fox_12.1 / fox_14.1
-# lunch twrp_parrot-bp2a-eng   # fox_16.0
+lunch twrp_ruan_dizi-eng          # fox_12.1 / fox_14.1
+# lunch twrp_ruan_dizi-bp2a-eng   # fox_16.0
 mka adbd recoveryimage
 ```
 
-Output: `out/target/product/parrot/recovery.img`. `./ci/package.sh` renames it
+Output: `out/target/product/ruan_dizi/recovery.img`. `./ci/package.sh` renames it
 and also builds the flashable zip:
 
 ```
-OrangeFox-R12.0-parrot-<date>-UNOFFICIAL-<version>[-landscape].img
-OrangeFox-R12.0-parrot-<date>-UNOFFICIAL-<version>[-landscape].zip
+OrangeFox-R12.0-RUAN-DIZI-<date>-UNOFFICIAL-<version>[-landscape].img
+OrangeFox-R12.0-RUAN-DIZI-<date>-UNOFFICIAL-<version>[-landscape].zip
 ```
 
 The zip writes `recovery.img` to the recovery partition(s) with `dd`; it does
@@ -291,7 +291,7 @@ OrangeFox UI unless the patch in `patches/clyra-flip/` is applied.
 - **Touch/pen dead:** `adb shell cat /proc/bus/input/devices`, check that
   `nt36532_spi.ko` and `xiaomi_touch.ko` are in `/proc/modules`, and that
   `/vendor/firmware/novatek_ts_fw_{boe,csot}.bin` exist.
-- **UI stretched:** adjust `OF_SCREEN_H` in `fox_parrot.mk` (formula above).
+- **UI stretched:** adjust `OF_SCREEN_H` in `fox_ruan_dizi.mk` (formula above).
 - **OTG not mounting:** `adb shell dmesg | grep -i xhci`, then
   `ls -l /dev/block/usb_otg /sys/block`.
 - **Decryption fails:** make sure the ROM's KeyMint/Keymaster HAL matches the

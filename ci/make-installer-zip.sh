@@ -58,8 +58,8 @@ abort() {
 
 DEVICE="$(getprop ro.product.device)"
 case "$DEVICE" in
-    ""|parrot|ruan|dizi) ;;
-    *) abort "This package is for ruan/dizi/parrot, not '$DEVICE'." ;;
+    ""|ruan_dizi|parrot|ruan|dizi) ;;
+    *) abort "This package is for RUAN-DIZI (ruan/dizi), not '$DEVICE'." ;;
 esac
 
 [ -n "$ZIPFILE" ] && [ -f "$ZIPFILE" ] || abort "ZIPFILE not found."

@@ -13,17 +13,21 @@ export FOX_ROOT="${FOX_ROOT:-$CI_ROOT/fox}"
 export FOX_SOURCE="${FOX_SOURCE:-$FOX_ROOT/fox_$FOX_BRANCH}"
 
 # Device tree location inside the source tree. The tree is unified for
-# ruan/dizi under the platform name parrot.
-export DEVICE_PATH="${DEVICE_PATH:-device/xiaomi/parrot}"
+# ruan/dizi (product RUAN-DIZI).
+export DEVICE_PATH="${DEVICE_PATH:-device/xiaomi/ruan_dizi}"
 
 # Build selection. PRODUCT is the lunch target, DEVICE its codename.
-export PRODUCT="${PRODUCT:-twrp_parrot}"
+export PRODUCT="${PRODUCT:-twrp_ruan_dizi}"
 export DEVICE="${DEVICE:-${PRODUCT#twrp_}}"
 export BUILD_TARGETS="${BUILD_TARGETS:-adbd recoveryimage}"
 
 # Version appended to the image name after UNOFFICIAL:
 #   OrangeFox-R12.0-<device>-<date>-UNOFFICIAL-<version>.img
 export RUAN_RELEASE_VERSION="${RUAN_RELEASE_VERSION:-1.0}"
+
+# Name used in artifact file names. Build identifiers use ruan_dizi (no
+# hyphen), but the published files are labelled RUAN-DIZI.
+export ASSET_DEVICE="${ASSET_DEVICE:-RUAN-DIZI}"
 
 # Build tuning.
 export ALLOW_MISSING_DEPENDENCIES=true

@@ -1,6 +1,6 @@
 name: Build one device
 
-# Reusable worker workflow. It builds the unified ruan/dizi (parrot) image so
+# Reusable worker workflow. It builds the unified ruan/dizi (RUAN-DIZI) image so
 # the orchestrator (build.yml) can schedule it independently of validation and
 # release.
 
@@ -8,11 +8,11 @@ on:
   workflow_call:
     inputs:
       device:
-        description: Device codename shown in the build (parrot)
+        description: Device codename shown in the build (ruan_dizi)
         required: true
         type: string
       product:
-        description: Lunch target (twrp_parrot)
+        description: Lunch target (twrp_ruan_dizi)
         required: true
         type: string
       fox_branch:

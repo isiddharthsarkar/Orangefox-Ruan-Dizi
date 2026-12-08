@@ -20,7 +20,8 @@ if [ "${RUAN_LANDSCAPE:-false}" = "true" ]; then
     VARIANT_SUFFIX="-landscape"
 fi
 
-NAME="OrangeFox-R12.0-${DEVICE}-$(date -u +%Y%m%d)-UNOFFICIAL-${RUAN_RELEASE_VERSION}${VARIANT_SUFFIX}.img"
+ASSET="${ASSET_DEVICE:-$DEVICE}"
+NAME="OrangeFox-R12.0-${ASSET}-$(date -u +%Y%m%d)-UNOFFICIAL-${RUAN_RELEASE_VERSION}${VARIANT_SUFFIX}.img"
 NAME="$(printf '%s' "$NAME" | tr ' /:' '___')"
 ZIP_NAME="${NAME%.img}.zip"
 
