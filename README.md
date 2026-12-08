@@ -21,9 +21,11 @@ problems and unreliable adb.
 |---|---|
 | **Device** | Redmi Pad Pro / POCO Pad (`dizi`) · Redmi Pad Pro 5G / POCO Pad 5G (`ruan`) |
 | **Platform** | Qualcomm SM7435-AB Snapdragon 7s Gen 2 (`parrot`) |
-| **Recovery** | OrangeFox R12.0 (fox_12.1 by default; 14.1 and 16.0 supported by CI) |
+| **Recovery** | OrangeFox R12.0 (fox_12.1 by default; 14.1 and 16.0 selectable, 12.1 is the validated branch) |
 | **Kernel** | Linux 5.10 (stock) or 6.6 ([kernel_xiaomi_ruan-6.6](https://github.com/noble6/kernel_xiaomi_ruan-6.6), [Clyra-Flip](https://github.com/isiddharthsarkar/Clyra-Flip)) |
 | **Device trees** | [device_xiaomi_ruan-6.6](https://github.com/noble6/device_xiaomi_ruan-6.6) · [device_xiaomi_ruan-kernel-6.6](https://github.com/noble6/device_xiaomi_ruan-kernel-6.6) · [vendor_xiaomi_ruan-6.6](https://github.com/noble6/vendor_xiaomi_ruan-6.6) |
+
+The standalone version of this page is [docs/about.html](docs/about.html).
 
 ### Device specifications
 
@@ -56,6 +58,7 @@ What changed relative to the previous R11.3 port:
 | **ADB** | The Qualcomm USB gadget is configured by `init.recovery.usb.rc` from `sm84xx-common`, with `ro.recovery.usb.vid=18D1` and `ro.recovery.usb.adb.pid=4EE7`. The `a600000.ssusb` controller path is handled by the same init script the official garnet tree uses. |
 | **Old base** | Built from the current OrangeFox R12.0 sources (fox_12.1) instead of R11.3, on the official SM84xx common tree and the current SM7435 device tree. |
 | **Kernel support** | One image works with the stock 5.10 and with 6.6 kernels: modules are staged per kernel version (`vendor/lib/modules/<major.minor>`) and the load list contains both driver generations. See [docs/KERNEL-COMPAT.md](docs/KERNEL-COMPAT.md). |
+| **Extras** | Screenshots (FB2PNG/JPEG), zstd, USB storage button, FRP addon, all partition/LP tools, NTFS-3G, fastbootd, MTP, extra languages. |
 
 Legend: ✅ = configured and self-checked in CI · ⏳ = needs a flash on hardware.
 
@@ -185,7 +188,8 @@ Or manually:
 
 ```bash
 source build/envsetup.sh
-lunch twrp_ruan-eng
+lunch twrp_ruan-eng          # fox_12.1 / fox_14.1
+# lunch twrp_ruan-bp2a-eng   # fox_16.0
 mka adbd recoveryimage
 ```
 
@@ -197,7 +201,8 @@ Run **Actions → OrangeFox Recovery → Run workflow** and choose the branch an
 devices. The matrix builds `ruan` and `dizi` one after the other and uploads
 `OrangeFox-R12.0-<device>-<date>-UNOFFICIAL-<version>.img` plus its `.sha256`.
 The version comes from the `release_version` workflow input (default `1.0`,
-also settable as `RUAN_RELEASE_VERSION` for local builds).
+also settable as `RUAN_RELEASE_VERSION` for local builds). On a tag build the
+tag is used instead (`v2.5` becomes `2.5`).
 
 After a successful build the images are also attached to **Releases**:
 

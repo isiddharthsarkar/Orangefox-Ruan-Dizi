@@ -34,12 +34,19 @@ $(warning **********************************************************************
 endif
 
 # ---------------------------------------------------------------------------
-# Device identity
+# Hardware / platform
 # ---------------------------------------------------------------------------
-TARGET_OTA_ASSERT_DEVICE := ruan,dizi,parrot,Redmi Pad Pro,Redmi Pad Pro 5G,POCO Pad,POCO Pad 5G
+BOARD_USES_QCOM_HARDWARE := true
+BOARD_USES_GENERIC_KERNEL_IMAGE := true
+BOARD_KERNEL_BASE := 0x00000000
 TARGET_BOARD_PLATFORM := parrot
 TARGET_BOOTLOADER_BOARD_NAME := parrot
 BOARD_VENDOR := xiaomi
+
+# ---------------------------------------------------------------------------
+# Device identity
+# ---------------------------------------------------------------------------
+TARGET_OTA_ASSERT_DEVICE := ruan,dizi,parrot,Redmi Pad Pro,Redmi Pad Pro 5G,POCO Pad,POCO Pad 5G
 
 # ---------------------------------------------------------------------------
 # Display
@@ -125,6 +132,13 @@ BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_RAMDISK_USE_LZ4 := true
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
+
+ifeq ($(wildcard $(TARGET_PREBUILT_KERNEL)),)
+$(warning **********************************************************************)
+$(warning prebuilt kernel is missing: $(TARGET_PREBUILT_KERNEL))
+$(warning Run scripts/fetch-prebuilts.sh before building.)
+$(warning **********************************************************************)
+endif
 
 # ---------------------------------------------------------------------------
 # Partitions (Redmi Pad Pro firmware layout)

@@ -15,8 +15,13 @@ LOCAL_PATH := $(call my-dir)
 
 MODULE_ROOT := $(LOCAL_PATH)/vendor/lib/modules
 MODULE_VERSIONS := $(notdir $(wildcard $(MODULE_ROOT)/*))
+STAGED_FILES := \
+    $(wildcard $(LOCAL_PATH)/vendor/firmware/*) \
+    $(wildcard $(MODULE_ROOT)/*/*.ko)
 
-ifneq ($(strip $(MODULE_VERSIONS)),)
+# Install modules, firmware and any other staged vendor files. The condition
+# covers firmware-only staging as well as modules.
+ifneq ($(strip $(STAGED_FILES)),)
 include $(CLEAR_VARS)
     LOCAL_MODULE := ruan_modules
     LOCAL_MODULE_TAGS := optional

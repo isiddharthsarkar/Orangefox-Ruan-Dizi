@@ -42,7 +42,7 @@ on:
     - cron: '0 3 * * 0'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: orangefox-${{ github.ref }}
@@ -70,7 +70,12 @@ jobs:
           devices="${DEVICES_INPUT:-both}"
           branch="${BRANCH_INPUT:-12.1}"
           targets="${TARGETS_INPUT:-adbd recoveryimage}"
-          version="${VERSION_INPUT:-1.0}"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            # A tag release uses the tag as the release version (v2.5 -> 2.5).
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="${VERSION_INPUT:-1.0}"
+          fi
           echo "matrix=$(./ci/list-devices.sh --devices "$devices" --json)" >> "$GITHUB_OUTPUT"
           echo "fox_branch=$branch" >> "$GITHUB_OUTPUT"
           echo "build_targets=$targets" >> "$GITHUB_OUTPUT"

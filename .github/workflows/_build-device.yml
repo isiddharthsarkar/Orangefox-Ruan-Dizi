@@ -64,21 +64,10 @@ jobs:
       - name: Free disk space
         uses: ./.github/actions/free-disk-space
 
-      - name: Install build dependencies
+      - name: Set up the build environment
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            bc bison build-essential ccache curl flex g++-multilib gcc-multilib \
-            git gnupg gperf imagemagick lib32ncurses5-dev lib32readline-dev \
-            lib32z1-dev libelf-dev liblz4-tool libncurses5 libncurses5-dev \
-            libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop \
-            openjdk-11-jdk pngcrush python3 rsync schedtool squashfs-tools \
-            xsltproc zip zlib1g-dev unzip
-          # repo is a small python launcher
-          mkdir -p "$HOME/bin"
-          curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo > "$HOME/bin/repo"
-          chmod +x "$HOME/bin/repo"
-          echo "$HOME/bin" >> "$GITHUB_PATH"
+          git clone --depth 1 https://gitlab.com/OrangeFox/misc/scripts.git "$RUNNER_TEMP/orangefox-scripts"
+          sudo bash "$RUNNER_TEMP/orangefox-scripts/setup/android_build_env.sh"
 
       - name: ccache
         uses: actions/cache@v4

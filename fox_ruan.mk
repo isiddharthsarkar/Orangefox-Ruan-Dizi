@@ -46,7 +46,7 @@ else
 OF_SCREEN_H := 1728
 endif
 
-OF_STATUS_H := 90
+OF_STATUS_H := 72
 OF_HIDE_NOTCH := 0
 OF_STATUS_INDENT_LEFT := 24
 OF_STATUS_INDENT_RIGHT := 24
@@ -81,7 +81,6 @@ OF_FORCE_CASEFOLDING := 1
 # ---------------------------------------------------------------------------
 OF_USE_LZ4_COMPRESSION := 1
 OF_ENABLE_ALL_PARTITION_TOOLS := 1
-OF_ENABLE_LPTOOLS := 1
 OF_ENABLE_USB_STORAGE := 1
 OF_ENABLE_FRP_ADDON := 1
 OF_USE_DMCTL := 1
@@ -90,4 +89,4 @@ OF_BLOCK_OPERATIONS_AFTER_ROM_FLASH := 1
 # ---------------------------------------------------------------------------
 # Maintainer / about page
 # ---------------------------------------------------------------------------
-OF_MAINTAINER := Ruan-Dizi community
+OF_MAINTAINER := Siddharth Sarkar (@isiddharthsarkar)

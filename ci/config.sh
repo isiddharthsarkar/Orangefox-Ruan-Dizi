@@ -4,7 +4,9 @@
 CI_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # OrangeFox branch to sync: 12.1 (default), 14.1 or 16.0.
-export FOX_BRANCH="${FOX_BRANCH:-12.1}"
+FOX_BRANCH="${FOX_BRANCH:-12.1}"
+FOX_BRANCH="${FOX_BRANCH#fox_}"
+export FOX_BRANCH
 
 # Where the OrangeFox source tree lives.
 export FOX_ROOT="${FOX_ROOT:-$CI_ROOT/fox}"
@@ -28,4 +30,5 @@ export USE_CCACHE="${USE_CCACHE:-1}"
 export CCACHE_EXEC="${CCACHE_EXEC:-/usr/bin/ccache}"
 export CCACHE_DIR="${CCACHE_DIR:-$HOME/.ccache}"
 export CCACHE_MAXSIZE="${CCACHE_MAXSIZE:-20G}"
-export J_VAL="${J_VAL:--$(nproc --all)}"
+NPROC="$(nproc --all 2>/dev/null || echo 4)"
+export J_VAL="${J_VAL:--$NPROC}"

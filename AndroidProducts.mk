@@ -21,13 +21,17 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/twrp_ruan.mk \
     $(LOCAL_DIR)/twrp_dizi.mk
 
-# fox_12.1 style lunch choices. On fox_16.0 the platform codename suffix
-# (e.g. -bp2a-) is required; the extra choices are only menu entries and
-# do not affect a 12.1 build.
+# Product choices for every supported branch. The suffix is the platform
+# codename used by newer branches (ap2a for 14, bp2a for 16); 12.1 uses plain
+# -eng. ci/build-device.sh picks the right one for FOX_BRANCH.
 COMMON_LUNCH_CHOICES := \
     twrp_ruan-eng \
+    twrp_ruan-ap2a-eng \
+    twrp_ruan-bp2a-eng \
     twrp_ruan-userdebug \
     twrp_ruan-user \
     twrp_dizi-eng \
+    twrp_dizi-ap2a-eng \
+    twrp_dizi-bp2a-eng \
     twrp_dizi-userdebug \
     twrp_dizi-user

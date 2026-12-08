@@ -52,10 +52,21 @@ for f in vendorsetup.sh recovery/root/system/bin/*.sh scripts/*.sh ci/*.sh; do
     [ -x "$f" ] && ok "$f is executable" || fail "$f is not executable"
 done
 
+echo "== line endings =="
+while IFS= read -r f; do
+    if grep -q $'\r' "$f" 2>/dev/null; then
+        fail "CRLF line endings: $f"
+    fi
+done < <(find . -path ./.git -prune -o -type f \
+    \( -name '*.sh' -o -name '*.mk' -o -name '*.rc' -o -name '*.fstab' \
+       -o -name '*.flags' -o -name '*.yml' -o -name '*.md' -o -name '*.prop' \
+       -o -name '*.patch' \) -print | sort)
+ok "text files checked for CRLF"
+
 echo "== no binaries committed in prebuilt =="
 while IFS= read -r f; do
     case "$f" in
-        prebuilt/Android.mk|prebuilt/modules.seed) ;;
+        prebuilt/Android.mk|prebuilt/modules.seed|prebuilt/README.md) ;;
         *) fail "unexpected staged file: $f (run scripts/fetch-prebuilts.sh instead)" ;;
     esac
 done < <(find prebuilt -type f | sort)

@@ -25,6 +25,7 @@ FDEVICES="ruan dizi"
 # OrangeFox branch (12.1, 14.1 or 16.0). The CI exports this; locally it
 # defaults to 12.1, which is what this tree is primarily tested against.
 FOX_BRANCH="${FOX_BRANCH:-12.1}"
+FOX_BRANCH="${FOX_BRANCH#fox_}"
 COMMON_BRANCH="fox_${FOX_BRANCH}"
 COMMON_PATH="device/xiaomi/sm84xx-common"
 

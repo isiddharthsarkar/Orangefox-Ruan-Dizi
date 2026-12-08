@@ -18,7 +18,18 @@ fi
 
 # shellcheck disable=SC1091
 source build/envsetup.sh
-lunch "${PRODUCT}-eng"
+
+# The lunch target carries the platform codename on newer branches:
+#   12.1 -> twrp_<device>-eng
+#   14.1 -> twrp_<device>-ap2a-eng (falls back to -eng)
+#   16.0 -> twrp_<device>-bp2a-eng (falls back to -eng)
+if [ "$FOX_BRANCH" = "16.0" ]; then
+    lunch "${PRODUCT}-bp2a-eng" || lunch "${PRODUCT}-eng"
+elif [ "$FOX_BRANCH" = "14.1" ]; then
+    lunch "${PRODUCT}-eng" || lunch "${PRODUCT}-ap2a-eng"
+else
+    lunch "${PRODUCT}-eng"
+fi
 
 # shellcheck disable=SC2086
 mka ${BUILD_TARGETS} ${J_VAL}

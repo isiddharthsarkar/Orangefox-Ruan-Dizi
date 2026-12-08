@@ -49,7 +49,7 @@ while [ $# -gt 0 ]; do
         --vendor-branch) VENDOR_BRANCH="$2"; shift 2 ;;
         --cache)         CACHE="$2"; shift 2 ;;
         --force)         FORCE=1; shift ;;
-        -h|--help)       sed -n '2,26p' "$0"; exit 0 ;;
+        -h|--help)       awk 'NR>1 && /^set -euo/{exit} NR>1' "$0"; exit 0 ;;
         *) echo "Unknown option: $1" >&2; exit 1 ;;
     esac
 done
@@ -69,16 +69,30 @@ command -v git >/dev/null || die "git is required"
 # Source checkouts (cached between runs)
 # ---------------------------------------------------------------------------
 sync_repo() {
-    local url="$1" branch="$2" dir="$3"
+    local url="$1" branch="$2" dir="$3" sparse="${4:-}"
+    local -a sparse_paths=()
+    if [ -n "$sparse" ]; then
+        read -r -a sparse_paths <<< "$sparse"
+    fi
 
     if [ -d "$dir/.git" ] && [ "$FORCE" = 0 ]; then
         log "Updating $dir ($branch)"
         git -C "$dir" fetch --depth 1 origin "$branch"
         git -C "$dir" checkout -q FETCH_HEAD
+        if [ ${#sparse_paths[@]} -gt 0 ]; then
+            git -C "$dir" sparse-checkout set "${sparse_paths[@]}"
+        fi
     else
         log "Cloning $url ($branch) -> $dir"
         rm -rf "$dir"
-        git clone --depth 1 --branch "$branch" "$url" "$dir"
+        if [ ${#sparse_paths[@]} -gt 0 ]; then
+            # Only fetch the requested paths (e.g. touch firmware from a
+            # multi-gigabyte vendor repository).
+            git clone --depth 1 --filter=blob:none --sparse --branch "$branch" "$url" "$dir"
+            git -C "$dir" sparse-checkout set "${sparse_paths[@]}"
+        else
+            git clone --depth 1 --branch "$branch" "$url" "$dir"
+        fi
     fi
 }
 
@@ -129,7 +143,9 @@ stage_modules() {
         mod="${queue[0]}"
         queue=("${queue[@]:1}")
 
-        [ -n "${seen[$mod]:-}" ] && continue
+        if [ -n "${seen[$mod]:-}" ]; then
+            continue
+        fi
         if [ ! -f "$src/$mod" ]; then
             warn "module not present in $src: $mod"
             continue
@@ -156,7 +172,8 @@ DTB_DONE=0
 for idx in "${!KERNEL_REPOS[@]}"; do
     kernel_url="${KERNEL_REPOS[$idx]}"
     kernel_branch="${KERNEL_BRANCHES[$idx]}"
-    kernel_dir="$CACHE/$(basename "${kernel_url%.git}")"
+    repo_key="$(printf '%s' "$kernel_url" | cksum | cut -d' ' -f1)"
+    kernel_dir="$CACHE/$(basename "${kernel_url%.git}")-$repo_key"
 
     sync_repo "$kernel_url" "$kernel_branch" "$kernel_dir"
 
@@ -180,8 +197,8 @@ done
 # ---------------------------------------------------------------------------
 # Touch firmware
 # ---------------------------------------------------------------------------
-VENDOR_SRC="$CACHE/$(basename "${VENDOR_REPO%.git}")"
-sync_repo "$VENDOR_REPO" "$VENDOR_BRANCH" "$VENDOR_SRC"
+VENDOR_SRC="$CACHE/$(basename "${VENDOR_REPO%.git}")-$(printf '%s' "$VENDOR_REPO" | cksum | cut -d' ' -f1)"
+sync_repo "$VENDOR_REPO" "$VENDOR_BRANCH" "$VENDOR_SRC" "proprietary/vendor/firmware"
 
 FW_SRC="$VENDOR_SRC/proprietary/vendor/firmware"
 FW_DEST="$ROOT/prebuilt/vendor/firmware"

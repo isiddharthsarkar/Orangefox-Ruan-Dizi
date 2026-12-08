@@ -9,6 +9,8 @@ runs:
       run: |
         set -euxo pipefail
         df -h /
+        # Keep the JVMs: the Android build needs Java and the runner images
+        # provide the supported JDK versions.
         sudo rm -rf \
           /usr/share/dotnet \
           /usr/local/lib/android \
@@ -16,8 +18,6 @@ runs:
           /usr/local/share/boost \
           /usr/share/swift \
           /opt/hostedtoolcache/CodeQL \
-          /usr/local/.ghcup \
-          /usr/lib/jvm/*temurin* \
-          /usr/lib/jvm/*zulu* || true
+          /usr/local/.ghcup || true
         sudo apt-get clean
         df -h /

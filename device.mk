@@ -65,7 +65,10 @@ PRODUCT_COPY_FILES += \
 # (vendor/lib/modules/<major.minor>) so a 5.10 and a 6.6 set can coexist.
 # The module is only added when the staging area has been populated, so
 # lunch still works on a fresh clone.
-ifneq ($(wildcard $(DEVICE_PATH)/prebuilt/vendor/lib/modules/*/*.ko),)
+RUAN_STAGED_FILES := \
+    $(wildcard $(DEVICE_PATH)/prebuilt/vendor/firmware/*) \
+    $(wildcard $(DEVICE_PATH)/prebuilt/vendor/lib/modules/*/*.ko)
+ifneq ($(strip $(RUAN_STAGED_FILES)),)
 PRODUCT_PACKAGES += ruan_modules
 endif
 

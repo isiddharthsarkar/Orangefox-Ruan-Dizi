@@ -42,16 +42,16 @@ vendor_dlkm set). A 6.6 source can be added at the same time:
   --kernel-repo <another-kernel-repo-with-6.6-modules> --kernel-branch <branch>
 ```
 
-The first repository that provides `Image` / `dtb/ruan.dtb` supplies those; all
-repositories contribute modules to their version directory.
+The first `Image` and the first `dtb/ruan.dtb` found are used; every
+repository contributes modules to its version directory.
 
 ## What is kernel-independent
 
 - **Display:** panel is 1600x2560 portrait; brightness path is the same on both.
 - **Touch / pen:** firmware in `/vendor/firmware`; 5.10 uses `nt36xxx-spi`,
   6.6 uses `nt36532_spi` - both names are in the load list.
-- **MicroSD / USB-OTG:** the stock 5.10 and the 6.6 kernels both provide exFAT,
-  VFAT, USB storage, XHCI and DWC3 (built-in on 6.6, modules on stock).
+- **MicroSD / USB-OTG:** the stock 5.10 and the 6.6 kernels provide exFAT,
+  VFAT, USB storage, XHCI and DWC3 (built into the 6.6 kernel).
 - **Decryption:** the fstab flags (FBE v2 + metadata encryption) are the same;
   KeyMint / Keymaster 4.1 and `qseecomd` come from `sm84xx-common`.
 - **ADB / MTP / fastbootd:** USB gadget configuration is userspace, not kernel.

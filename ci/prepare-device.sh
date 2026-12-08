@@ -18,12 +18,12 @@ mkdir -p "$(dirname "$DEST")"
 
 if command -v rsync >/dev/null; then
     rsync -a --delete \
-        --exclude '.git' --exclude 'fox' --exclude 'out' --exclude 'artifacts' \
+        --exclude '.git' --exclude '.ccache' --exclude 'fox' --exclude 'out' --exclude 'artifacts' \
         "$ROOT/" "$DEST/"
 else
     rm -rf "$DEST"
     mkdir -p "$DEST"
-    (cd "$ROOT" && tar --exclude=.git --exclude=fox --exclude=out --exclude=artifacts -cf - .) | (cd "$DEST" && tar -xf -)
+    (cd "$ROOT" && tar --exclude=.git --exclude=.ccache --exclude=fox --exclude=out --exclude=artifacts -cf - .) | (cd "$DEST" && tar -xf -)
 fi
 
 echo "I: device tree installed at $DEST"
