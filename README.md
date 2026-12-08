@@ -202,7 +202,8 @@ devices. The matrix builds `ruan` and `dizi` one after the other and uploads
 `OrangeFox-R12.0-<device>-<date>-UNOFFICIAL-<version>.img` plus its `.sha256`.
 The version comes from the `release_version` workflow input (default `1.0`,
 also settable as `RUAN_RELEASE_VERSION` for local builds). On a tag build the
-tag is used instead (`v2.5` becomes `2.5`).
+tag is used instead (`v2.5` becomes `2.5`). Set `landscape: true` to build the
+rotated UI (`RUAN_LANDSCAPE=true`).
 
 After a successful build the images are also attached to **Releases**:
 

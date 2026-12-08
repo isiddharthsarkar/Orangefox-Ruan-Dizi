@@ -30,6 +30,11 @@ on:
         required: false
         default: '1.0'
         type: string
+      landscape:
+        description: Rotate the recovery UI to landscape (true/false)
+        required: false
+        default: 'false'
+        type: string
       runner:
         description: Runner label (use a larger/self-hosted runner for fox_14.1/16.0)
         required: false
@@ -56,6 +61,7 @@ jobs:
       DEVICE: ${{ inputs.device }}
       BUILD_TARGETS: ${{ inputs.build_targets }}
       RUAN_RELEASE_VERSION: ${{ inputs.release_version }}
+      RUAN_LANDSCAPE: ${{ inputs.landscape }}
       CCACHE_DIR: ${{ github.workspace }}/.ccache
     steps:
       - name: Checkout device tree
@@ -77,6 +83,14 @@ jobs:
           restore-keys: |
             ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-
             ccache-${{ inputs.device }}-
+
+      - name: Cache kernel/vendor sources
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ruan-recovery
+          key: ruan-prebuilts-${{ hashFiles('scripts/fetch-prebuilts.sh', 'prebuilt/modules.seed') }}
+          restore-keys: |
+            ruan-prebuilts-
 
       - name: Sync OrangeFox sources
         run: ./ci/sync-sources.sh
