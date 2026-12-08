@@ -111,6 +111,7 @@ product and one build. The CI is deliberately split into small pieces:
 ├── docs/FEATURES.md            # per-feature notes + validation checklist
 ├── docs/KERNEL-COMPAT.md       # 5.10 and 6.6 support
 ├── docs/CLYRA-FLIP.md          # Clyra-Flip kernel compatibility
+├── docs/TABLET-UI.md           # split/tablet UI analysis and plan
 ├── patches/clyra-flip/         # fixes to apply to the Clyra-Flip repo
 └── .github/
     ├── actions/free-disk-space/
