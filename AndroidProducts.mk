@@ -21,13 +21,12 @@
 PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/twrp_ruan_dizi.mk
 
-# The platform codename suffix is required by newer branches:
-#   12.1 -> twrp_ruan_dizi-eng
-#   14.1 -> twrp_ruan_dizi-ap2a-eng
-#   16.0 -> twrp_ruan_dizi-bp2a-eng
+# The menu list must only contain choices valid for the synced branch:
+# fox_12.1 rejects the platform-codename variants at parse time.
+# On 14.1/16.0 the build script passes twrp_ruan_dizi-ap2a-eng /
+# twrp_ruan_dizi-bp2a-eng directly (a target does not have to be listed here
+# to be usable).
 COMMON_LUNCH_CHOICES := \
     twrp_ruan_dizi-eng \
-    twrp_ruan_dizi-ap2a-eng \
-    twrp_ruan_dizi-bp2a-eng \
     twrp_ruan_dizi-userdebug \
     twrp_ruan_dizi-user
