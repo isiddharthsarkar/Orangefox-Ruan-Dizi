@@ -1,0 +1,262 @@
+# OrangeFox Recovery for Redmi Pad Pro / Pad Pro 5G (dizi / ruan)
+
+OrangeFox Recovery device tree for the **Redmi Pad Pro** (Wi-Fi, `dizi`), the
+**POCO Pad** (`dizi`) and the **Redmi Pad Pro 5G / POCO Pad 5G** (`ruan`),
+all built on Qualcomm's **SM7435** platform (codename `parrot`).
+
+This tree targets the current OrangeFox release line (**R12.0**) and replaces
+the earlier R11.3 port that shipped in `recovery.img` with a broken resolution,
+no pen support, flaky USB-OTG, no working data decryption, SD-card mounting
+problems and unreliable adb.
+
+> **Status:** the configuration is complete and validated in CI, but the
+> recovery still has to be flashed on real hardware to confirm each item.
+> See [Status](#status) for the issue-by-issue notes.
+
+---
+
+## About
+
+| | |
+|---|---|
+| **Device** | Redmi Pad Pro / POCO Pad (`dizi`) · Redmi Pad Pro 5G / POCO Pad 5G (`ruan`) |
+| **Platform** | Qualcomm SM7435-AB Snapdragon 7s Gen 2 (`parrot`) |
+| **Recovery** | OrangeFox R12.0 (fox_12.1 by default; 14.1 and 16.0 supported by CI) |
+| **Kernel** | Linux 6.6 ([kernel_xiaomi_ruan-6.6](https://github.com/noble6/kernel_xiaomi_ruan-6.6)) |
+| **Device trees** | [device_xiaomi_ruan-6.6](https://github.com/noble6/device_xiaomi_ruan-6.6) · [device_xiaomi_ruan-kernel-6.6](https://github.com/noble6/device_xiaomi_ruan-kernel-6.6) · [vendor_xiaomi_ruan-6.6](https://github.com/noble6/vendor_xiaomi_ruan-6.6) |
+
+### Device specifications
+
+| | |
+|---|---|
+| SoC | Qualcomm SM7435-AB Snapdragon 7s Gen 2 (4 nm) |
+| CPU | 4× Cortex-A78 @ 2.4 GHz + 4× Cortex-A55 @ 1.95 GHz |
+| GPU | Adreno 710 |
+| Display | 12.1" LCD, 2560×1600 (WQXGA), 120 Hz |
+| Touch / pen | Novatek NT36532 (SPI), active pen support |
+| RAM | 6 / 8 GB |
+| Storage | 128 / 256 GB UFS 2.2 + microSDXC |
+| Battery | 10 000 mAh, 33 W |
+| Shipped OS | Android 14 (HyperOS) |
+| Recovery partition | 100 MB (`BOARD_RECOVERYIMAGE_PARTITION_SIZE := 104857600`) |
+
+---
+
+## Status
+
+What changed relative to the previous R11.3 port:
+
+| Problem | Fix in this tree |
+|---|---|
+| **Resolution** | The NT36532 panel is natively **1600×2560 portrait** (`hactive=1600, vactive=2560`), not 2560×1600. `TW_THEME := portrait_hdpi` is used with `OF_SCREEN_H := 1728` (2560 × 1080 / 1600), so the OrangeFox theme is scaled uniformly instead of being stretched. The backlight path (`ae00000.qcom,mdss_mdp/backlight/panel0-backlight`) and brightness range are set explicitly. |
+| **Pen support** | `nt36532_spi.ko` + `xiaomi_touch.ko` are loaded, the NT36532 firmware for both panels (BOE/CSOT) is staged, `NVTCapacitivePen` is **not** blacklisted, and `/dev/mipp_pen0` / `/dev/xiaomi-touch` get the right permissions. Pen contact works as a stylus; Bluetooth pen buttons and pressure need the Android stack and are out of scope for recovery. |
+| **USB-OTG** | `dwc3-msm`, USB PHY, `ucsi_glink`, `altmode-glink` and `fsa4480-i2c` are loaded. `twrp.flags` uses `/dev/block/sdg1` with `/dev/block/usb_otg` as alternate, and `otg-watch.sh` keeps that symlink pointed at the first USB mass-storage partition (UFS takes `sda`–`sdf`, USB is usually `sdg`). |
+| **Data decryption** | FBE v2 + metadata encryption: `TW_USE_FSCRYPT_POLICY := 2`, `TW_INCLUDE_FBE_METADATA_DECRYPT := true`, `BOARD_USES_QCOM_FBE_DECRYPTION := true`. The KeyMint/Keymaster 4.1, gatekeeper and `qseecomd` services come from `sm84xx-common`, and `OF_DEFAULT_KEYMASTER_VERSION=4.1` is exported. |
+| **SD card** | The card slot is SDC2 (`8804000.sdhci`) and enumerates as **`mmcblk1`** (verified in kernel logs). `/external_sd` is declared in `twrp.flags` for `mmcblk1p1`, with exFAT handled by the kernel (`TW_NO_EXFAT_FUSE := true`). |
+| **ADB** | The Qualcomm USB gadget is configured by `init.recovery.usb.rc` from `sm84xx-common`, with `ro.recovery.usb.vid=18D1` and `ro.recovery.usb.adb.pid=4EE7`. The `a600000.ssusb` controller path is handled by the same init script the official garnet tree uses. |
+| **Old base** | Built from the current OrangeFox R12.0 sources (fox_12.1) instead of R11.3, on the official SM84xx common tree and the current SM7435 device tree. |
+
+Legend: ✅ = configured and self-checked in CI · ⏳ = needs a flash on hardware.
+
+| Feature | State |
+|---|---|
+| Display, brightness, UI scaling | ✅ (⏳ panel check) |
+| Touch (finger) | ✅ (⏳) |
+| Active pen (stylus contact) | ✅ (⏳) |
+| USB-OTG storage | ✅ (⏳) |
+| FBE / metadata decryption | ✅ (⏳) |
+| MicroSD | ✅ (⏳) |
+| adb / sideload / MTP | ✅ (⏳) |
+| Backup / restore, flashing | ✅ |
+| Fastbootd | ✅ |
+
+---
+
+## Repository layout
+
+The repository is a single OrangeFox device tree (`device/xiaomi/ruan`) plus
+the automation around it. The CI is deliberately split into small pieces so a
+build is never one giant job:
+
+```
+.
+├── AndroidProducts.mk          # twrp_ruan + twrp_dizi lunch targets
+├── BoardConfig.mk              # board flags (display, partitions, modules)
+├── device.mk                   # product glue
+├── fox_ruan.mk                 # OrangeFox settings shared by both devices
+├── twrp_ruan.mk                # product: Redmi Pad Pro 5G / POCO Pad 5G
+├── twrp_dizi.mk                # product: Redmi Pad Pro / POCO Pad
+├── vendorsetup.sh              # fetches sm84xx-common, exports FOX/OF vars
+├── recovery/root/              # ramdisk overlay (fstab, twrp.flags, init)
+│   ├── init.recovery.qcom.rc
+│   ├── system/bin/otg-watch.sh
+│   └── system/etc/{recovery.fstab,twrp.flags,task_profiles.json}
+├── prebuilt/                   # binary staging area (not committed)
+│   ├── Android.mk
+│   └── modules.seed            # modules resolved through modules.dep
+├── scripts/
+│   ├── fetch-prebuilts.sh       # kernel, modules, touch firmware
+│   └── check-tree.sh           # fast validation
+├── ci/                         # shared build logic (local + CI)
+│   ├── config.sh  sync-sources.sh  prepare-device.sh
+│   ├── build-device.sh  package.sh  list-devices.sh
+├── docs/about.html             # standalone about page
+└── .github/
+    ├── actions/free-disk-space/
+    └── workflows/
+        ├── build.yml           # orchestrator (matrix, release)
+        ├── _build-device.yml   # reusable worker: one device per job
+        └── validate.yml        # tree, shellcheck, workflow YAML
+```
+
+### CI structure
+
+`build.yml` is the orchestrator. It computes a matrix from
+`ci/list-devices.sh` (`ruan`, `dizi` or both) and calls `_build-device.yml`
+once per device with `max-parallel: 1`:
+
+- one job per device, so a failure or timeout on `dizi` doesn't kill `ruan`;
+- each job syncs, prepares, builds and uploads its own artifact;
+- ccache is cached per device/branch;
+- on a tag (`v*`) the artifacts are attached to a GitHub release;
+- `validate.yml` is a separate fast gate (tree checks, shellcheck, YAML).
+
+The same `ci/` scripts run locally, so CI and a developer build do exactly the
+same steps.
+
+---
+
+## Building
+
+### Requirements
+
+- Linux x86_64, 16 GB RAM recommended
+- ~45 GB disk for fox_12.1, ~85 GB for fox_14.1/16.0
+- `git`, `repo`, OpenJDK 11 (fox_12.1), build-essential, ccache, rsync
+
+### 1. Put the tree in place
+
+```bash
+git clone https://github.com/<you>/Orangefox-Ruan-Dizi.git
+cd Orangefox-Ruan-Dizi
+```
+
+When building inside an OrangeFox source tree, clone it to
+`device/xiaomi/ruan` (both products share it).
+
+### 2. Stage the device binaries
+
+The kernel, kernel modules and touch firmware are not stored in git:
+
+```bash
+./scripts/fetch-prebuilts.sh
+```
+
+This clones `device_xiaomi_ruan-kernel-6.6` and `vendor_xiaomi_ruan-6.6`
+into `~/.cache/ruan-recovery`, copies `Image`/`ruan.dtb`, resolves the modules
+listed in `prebuilt/modules.seed` through `modules.dep`, and copies the
+NT36532 firmware.
+
+### 3. Sync OrangeFox
+
+```bash
+./ci/sync-sources.sh          # fox_12.1 by default
+# FOX_BRANCH=16.0 ./ci/sync-sources.sh
+```
+
+### 4. Build
+
+```bash
+./ci/prepare-device.sh
+PRODUCT=twrp_ruan ./ci/build-device.sh
+# or
+PRODUCT=twrp_dizi ./ci/build-device.sh
+./ci/package.sh
+```
+
+Or manually:
+
+```bash
+source build/envsetup.sh
+lunch twrp_ruan-eng
+mka adbd recoveryimage
+```
+
+Output: `out/target/product/<device>/recovery.img`.
+
+### CI
+
+Run **Actions → OrangeFox Recovery → Run workflow** and choose the branch and
+devices. The matrix builds `ruan` and `dizi` one after the other and uploads
+`OrangeFox-R12.0-<device>-<date>-UNOFFICIAL.img` plus its `.sha256`.
+
+---
+
+## Notes
+
+### Display
+
+The panel reports **1600×2560 portrait** at the kernel level; Android rotates it
+to 2560×1600 for the tablet UI. Recovery has no rotation service, so the tree
+renders in the native orientation. `OF_SCREEN_H` is computed for a 1080-wide
+theme canvas:
+
+```
+OF_SCREEN_H = native_height * 1080 / native_width = 2560 * 1080 / 1600 = 1728
+```
+
+If you rotate the UI to landscape (`TW_ROTATION := 90`), use `675` instead and
+swap/flip the touch axes (`RECOVERY_TOUCHSCREEN_SWAP_XY`,
+`RECOVERY_TOUCHSCREEN_FLIP_X/Y`).
+
+### Pen
+
+`NVTCapacitivePen` is a separate evdev device from `NVTCapacitiveTouchScreen`.
+TWRP understands both `ABS_MT_POSITION_*` and `ABS_X/Y`, so the pen is left
+enabled. The Bluetooth pen features (buttons, pressure relay through
+`/dev/mipp_pen0`) are implemented by `DiziPen` and `xiaomi-pen-pressure` in the
+ROM; recovery only provides the kernel/firmware side.
+
+### Decryption
+
+The stock fstab uses wrapped keys and metadata encryption:
+
+```
+fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0
+keydirectory=/metadata/vold/metadata_encryption
+metadata_encryption=aes-256-xts:wrappedkey_v0
+```
+
+That is why the tree enables FBE v2, metadata decrypt and the KeyMint service.
+When debugging, check `adb shell logcat | grep -Ei 'keymint|keymaster|qseecom|gatekeeper'`.
+
+### Storage
+
+- MicroSD: `mmcblk1p1` (SDC2, `8804000.sdhci`)
+- USB-OTG: `sdg1` by default, `/dev/block/usb_otg` maintained by `otg-watch.sh`
+- Internal: `/data/media/0` (`RECOVERY_SDCARD_ON_DATA`)
+
+### Troubleshooting
+
+- **Touch/pen dead:** `adb shell cat /proc/bus/input/devices`, check that
+  `nt36532_spi.ko` and `xiaomi_touch.ko` are in `/proc/modules`, and that
+  `/vendor/firmware/novatek_ts_fw_{boe,csot}.bin` exist.
+- **UI stretched:** adjust `OF_SCREEN_H` in `fox_ruan.mk` (formula above).
+- **OTG not mounting:** `adb shell dmesg | grep -i xhci`, then
+  `ls -l /dev/block/usb_otg /sys/block`.
+- **Decryption fails:** make sure the ROM's KeyMint/Keymaster HAL matches the
+  firmware, and check `qseecomd` is running.
+
+---
+
+## Credits
+
+- [OrangeFox Recovery Project](https://orangefox.tech) and the TWRP team
+- [noble6](https://github.com/noble6) for the SM7435 device, kernel and vendor trees
+- The official OrangeFox `garnet` device tree and `sm84xx-common` (same SoC family)
+- The original R11.3 port this replaces
+- The NT36532 / Xiaomi touch work in `device_xiaomi_ruan-6.6`
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).

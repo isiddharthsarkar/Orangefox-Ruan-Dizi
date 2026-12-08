@@ -1,0 +1,17 @@
+# Kernel modules that recovery loads at startup.
+#
+# Each line is a module file name from the device kernel's vendor_dlkm.
+# scripts/fetch-prebuilts.sh resolves the dependencies of every entry with
+# modules.dep, so listing a top-level module is enough.
+#
+# msm_drm is the display driver. On this kernel it depends on the NT36532
+# touch driver, xiaomi_touch, the USB/dwc3 stack, PMIC glue and qseecom.
+msm_drm.ko
+# Explicit entries for the hardware this port fixes; harmless when already
+# pulled in by msm_drm.
+nt36532_spi.ko
+xiaomi_touch.ko
+qseecom-mod.ko
+dwc3-msm.ko
+# Battery / charging UI
+qti_battery_charger_main.ko

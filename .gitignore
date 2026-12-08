@@ -1,0 +1,16 @@
+# Binary artifacts staged by scripts/fetch-prebuilts.sh.
+# Nothing here is source: run the script after cloning.
+/prebuilt/kernel
+/prebuilt/dtb/
+/prebuilt/vendor/
+/prebuilt-src/
+
+# CI output
+/out/
+/artifacts/
+/fox/
+/fox_*/
+
+# Editor / OS noise
+.DS_Store
+*.swp

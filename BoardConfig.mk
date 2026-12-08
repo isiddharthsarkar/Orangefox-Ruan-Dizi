@@ -1,0 +1,144 @@
+#
+# Copyright (C) 2024-2026 The OrangeFox Recovery Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+# Device tree for Redmi Pad Pro / Redmi Pad Pro 5G (dizi / ruan),
+# Qualcomm SM7435 (parrot). This tree is shared by both variants; the
+# product makefiles (twrp_ruan.mk / twrp_dizi.mk) select the variant.
+
+DEVICE_PATH := device/xiaomi/ruan
+COMMON_PATH := device/xiaomi/sm84xx-common
+
+# Inherit the SM7435 (parrot) common configuration. vendorsetup.sh fetches
+# it from the OrangeFox sm84xx-common repository before lunch.
+-include $(COMMON_PATH)/BoardConfigCommon.mk
+
+ifeq ($(wildcard $(COMMON_PATH)/BoardConfigCommon.mk),)
+$(warning **********************************************************************)
+$(warning sm84xx-common is missing. Run lunch once so vendorsetup.sh can fetch it,)
+$(warning or clone it manually:)
+$(warning   git clone -b fox_12.1 https://gitlab.com/OrangeFox/device/sm84xx-common.git $(COMMON_PATH))
+$(warning **********************************************************************)
+endif
+
+# ---------------------------------------------------------------------------
+# Device identity
+# ---------------------------------------------------------------------------
+TARGET_OTA_ASSERT_DEVICE := ruan,dizi,Redmi Pad Pro,Redmi Pad Pro 5G,POCO Pad,POCO Pad 5G
+TARGET_BOARD_PLATFORM := parrot
+TARGET_BOOTLOADER_BOARD_NAME := parrot
+BOARD_VENDOR := xiaomi
+
+# ---------------------------------------------------------------------------
+# Display
+# ---------------------------------------------------------------------------
+# The NT36532 panel is natively 1600x2560 (portrait); Android rotates it to
+# 2560x1600 for the tablet UI. Recovery renders in the native orientation, so
+# these are the values TWRP must use. OF_SCREEN_H in fox_ruan.mk is derived
+# from them.
+TARGET_SCREEN_WIDTH := 1600
+TARGET_SCREEN_HEIGHT := 2560
+TARGET_SCREEN_DENSITY := 320
+
+TW_THEME := portrait_hdpi
+TW_FRAMERATE := 120
+TW_BRIGHTNESS_PATH := /sys/devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/brightness
+TW_MAX_BRIGHTNESS := 2047
+TW_DEFAULT_BRIGHTNESS := 1023
+TW_NO_SCREEN_BLANK := true
+
+# ---------------------------------------------------------------------------
+# Recovery
+# ---------------------------------------------------------------------------
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
+TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
+TARGET_RECOVERY_QCOM_RTC_FIX := true
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_USE_F2FS := true
+TARGET_USES_MKE2FS := true
+
+BOARD_USES_METADATA_PARTITION := true
+BOARD_USES_QCOM_FBE_DECRYPTION := true
+
+TW_INCLUDE_CRYPTO := true
+TW_INCLUDE_FBE_METADATA_DECRYPT := true
+# The stock fstab uses FBE v2 (fileencryption=...:v2 + wrapped keys).
+TW_USE_FSCRYPT_POLICY := 2
+
+TW_INCLUDE_FASTBOOTD := true
+TW_INCLUDE_NTFS_3G := true
+TW_INCLUDE_REPACKTOOLS := true
+TW_INCLUDE_LIBRESETPROP := true
+TW_INCLUDE_RESETPROP := true
+TW_EXCLUDE_APEX := true
+TW_EXTRA_LANGUAGES := true
+TW_USE_TOOLBOX := true
+TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
+TW_HAS_EDL_MODE := true
+TW_DEVICE_VERSION := Ruan-Dizi-1.0
+
+# Internal storage is /data/media (emulated), like the stock ROM.
+RECOVERY_SDCARD_ON_DATA := true
+
+# The tablet has no vibration motor.
+TW_NO_HAPTICS := true
+TW_SUPPORT_INPUT_AIDL_HAPTICS := false
+
+# ---------------------------------------------------------------------------
+# Kernel / ramdisk
+# ---------------------------------------------------------------------------
+# Recovery is ramdisk-only: the bootloader boots the kernel from the boot
+# partition and the recovery ramdisk from the recovery partition. The
+# prebuilt kernel is still needed by the build system (and keeps the tree
+# usable with ROMs that ship a different kernel).
+BOARD_BOOT_HEADER_VERSION := 4
+BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
+BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
+BOARD_KERNEL_IMAGE_NAME := Image
+BOARD_KERNEL_PAGESIZE := 4096
+BOARD_RAMDISK_USE_LZ4 := true
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
+
+# ---------------------------------------------------------------------------
+# Partitions (Redmi Pad Pro firmware layout)
+# ---------------------------------------------------------------------------
+BOARD_BOOTIMAGE_PARTITION_SIZE := 134217728
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 104857600
+BOARD_DTBOIMG_PARTITION_SIZE := 25165824
+BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 100663296
+
+# ---------------------------------------------------------------------------
+# Kernel modules loaded by recovery
+# ---------------------------------------------------------------------------
+# msm_drm pulls in the touch, USB, PMIC and qseecom dependencies through
+# modules.dep. The explicit entries document the modules that matter for the
+# hardware this port fixes (display, pen, OTG, decryption).
+TW_LOAD_VENDOR_MODULES := "msm_drm.ko msm_kgsl.ko nt36532_spi.ko xiaomi_touch.ko \
+qseecom-mod.ko dwc3-msm.ko phy-msm-ssusb-qmp.ko phy-msm-snps-hs.ko usb_bam.ko \
+altmode-glink.ko ucsi_glink.ko pmic_glink.ko fsa4480-i2c.ko \
+qti_battery_charger_main.ko"
+TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
+
+# WiFi is handled by the installed ROM, not by this recovery build.
+OF_ENABLE_WLAN :=
+OF_WLAN_AP :=
+
+# libexpat is needed by the recovery's key handling on this platform.
+TARGET_RECOVERY_DEVICE_MODULES += libexpat
+RECOVERY_LIBRARY_SOURCE_FILES += $(TARGET_OUT_SHARED_LIBRARIES)/libexpat.so
+
+# Device properties (merged with the sm84xx-common ones).
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
+TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop

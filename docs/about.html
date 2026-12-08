@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · OrangeFox for Redmi Pad Pro / Pad Pro 5G</title>
+<style>
+  :root {
+    --bg: #111417;
+    --panel: #1a1f24;
+    --text: #e8edf1;
+    --muted: #9aa7b2;
+    --accent: #ff7a1a;
+    --accent2: #36c2a4;
+    --line: #2a3138;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 20% -10%, #1f2a33 0%, var(--bg) 55%);
+    color: var(--text);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 48px 22px 72px; }
+  header { display: flex; align-items: center; gap: 18px; margin-bottom: 8px; }
+  .logo {
+    width: 64px; height: 64px; border-radius: 16px; flex: 0 0 auto;
+    background: linear-gradient(135deg, var(--accent) 0%, #ff3d6e 60%, #b33dff 100%);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 26px; color: #1a1206;
+    box-shadow: 0 10px 30px rgba(255, 122, 26, .25);
+  }
+  h1 { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 0; letter-spacing: -.02em; }
+  h1 span { color: var(--accent); }
+  .sub { color: var(--muted); margin: 6px 0 34px 82px; }
+  h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .14em;
+    color: var(--accent2); margin: 38px 0 12px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)), var(--panel);
+    border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; width: 34%; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  code {
+    background: #0c0f12; border: 1px solid var(--line); border-radius: 6px;
+    padding: 1px 6px; font-size: 13px; color: #ffd7b8;
+  }
+  .pill {
+    display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--accent2); background: rgba(54,194,164,.08);
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  .tagline { font-style: italic; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">OF</div>
+    <h1>OrangeFox Recovery<br><span>Redmi Pad Pro / Pad Pro 5G</span></h1>
+  </header>
+  <p class="sub">dizi · ruan &nbsp;·&nbsp; Qualcomm SM7435 “parrot” &nbsp;·&nbsp; <span class="pill">R12.0</span></p>
+
+  <h2>About this port</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Two tablets, one tree</h3>
+      <p><code>dizi</code> (Redmi Pad Pro Wi-Fi / POCO Pad) and <code>ruan</code>
+      (Redmi Pad Pro 5G / POCO Pad 5G) share the same SM7435 platform, panel and
+      touch controller. One device tree produces both products.</p>
+    </div>
+    <div class="card">
+      <h3>Current OrangeFox base</h3>
+      <p>Built from the R12.0 sources instead of the old R11.3 image, on the
+      official SM84xx common tree and the current SM7435 device trees.</p>
+    </div>
+    <div class="card">
+      <h3>Native display math</h3>
+      <p>The NT36532 panel is 1600×2560 portrait at the kernel level.
+      <code>OF_SCREEN_H=1728</code> keeps OrangeFox's 1080-wide theme uniformly
+      scaled instead of stretched.</p>
+    </div>
+    <div class="card">
+      <h3>Pen-aware</h3>
+      <p>NT36532 SPI + Xiaomi touch modules, BOE/CSOT firmware, and permissions
+      for <code>/dev/mipp_pen0</code>. The pen's Bluetooth buttons and pressure
+      stay in the Android ROM.</p>
+    </div>
+  </div>
+
+  <h2>Device</h2>
+  <div class="card">
+    <table>
+      <tr><th>SoC</th><td>Qualcomm SM7435-AB Snapdragon 7s Gen 2 (4 nm)</td></tr>
+      <tr><th>CPU / GPU</th><td>4× Cortex-A78 2.4 GHz + 4× Cortex-A55 1.95 GHz / Adreno 710</td></tr>
+      <tr><th>Display</th><td>12.1" LCD, 2560×1600, 120 Hz</td></tr>
+      <tr><th>Touch / pen</th><td>Novatek NT36532 (SPI), active pen</td></tr>
+      <tr><th>Memory / storage</th><td>6–8 GB RAM · 128–256 GB UFS 2.2 · microSDXC</td></tr>
+      <tr><th>Battery</th><td>10 000 mAh, 33 W</td></tr>
+      <tr><th>Shipped OS</th><td>Android 14 (HyperOS)</td></tr>
+      <tr><th>Recovery</th><td>Dedicated 100 MB recovery partition, A/B, virtual A/B</td></tr>
+    </table>
+  </div>
+
+  <h2>What this port addresses</h2>
+  <div class="card">
+    <ul>
+      <li><b>Resolution</b> — correct native orientation and uniform theme scaling.</li>
+      <li><b>Pen</b> — touch/pen modules, firmware and device permissions.</li>
+      <li><b>USB-OTG</b> — USB stack modules, stable <code>/dev/block/usb_otg</code> link.</li>
+      <li><b>Data decryption</b> — FBE v2, metadata decrypt, KeyMint / Keymaster 4.1.</li>
+      <li><b>SD card</b> — <code>mmcblk1p1</code> on SDC2, exFAT through the kernel.</li>
+      <li><b>ADB</b> — matching USB gadget configuration and product IDs.</li>
+    </ul>
+  </div>
+
+  <h2>Sources</h2>
+  <div class="card">
+    <table>
+      <tr><th>Kernel</th><td><a href="https://github.com/noble6/kernel_xiaomi_ruan-6.6">kernel_xiaomi_ruan-6.6</a></td></tr>
+      <tr><th>Device tree</th><td><a href="https://github.com/noble6/device_xiaomi_ruan-6.6">device_xiaomi_ruan-6.6</a></td></tr>
+      <tr><th>Kernel device tree</th><td><a href="https://github.com/noble6/device_xiaomi_ruan-kernel-6.6">device_xiaomi_ruan-kernel-6.6</a></td></tr>
+      <tr><th>Vendor</th><td><a href="https://github.com/noble6/vendor_xiaomi_ruan-6.6">vendor_xiaomi_ruan-6.6</a></td></tr>
+      <tr><th>Recovery</th><td><a href="https://orangefox.tech">OrangeFox Recovery Project</a></td></tr>
+    </table>
+  </div>
+
+  <footer>
+    <p class="tagline">Built for dizi and ruan · GPL-3.0-or-later</p>
+    <p>OrangeFox is a community project. This device tree is unofficial and comes
+    with no warranty; flashing recovery is always at your own risk.</p>
+  </footer>
+
+</div>
+</body>
+</html>

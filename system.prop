@@ -1,0 +1,6 @@
+# Battery
+ro.charger.enable_suspend=1
+
+# USB OTG
+persist.sys.isUsbOtgEnabled=true
+persist.sys.oem.otg_support=true

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Shared defaults for local and CI builds. Source this file; do not run it.
+
+CI_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# OrangeFox branch to sync: 12.1 (default), 14.1 or 16.0.
+export FOX_BRANCH="${FOX_BRANCH:-12.1}"
+
+# Where the OrangeFox source tree lives.
+export FOX_ROOT="${FOX_ROOT:-$CI_ROOT/fox}"
+export FOX_SOURCE="${FOX_SOURCE:-$FOX_ROOT/fox_$FOX_BRANCH}"
+
+# Device tree location inside the source tree.
+export DEVICE_PATH="${DEVICE_PATH:-device/xiaomi/ruan}"
+
+# Build selection. PRODUCT is the lunch target, DEVICE its codename.
+export PRODUCT="${PRODUCT:-twrp_ruan}"
+export DEVICE="${DEVICE:-${PRODUCT#twrp_}}"
+export BUILD_TARGETS="${BUILD_TARGETS:-adbd recoveryimage}"
+
+# Build tuning.
+export ALLOW_MISSING_DEPENDENCIES=true
+export USE_CCACHE="${USE_CCACHE:-1}"
+export CCACHE_EXEC="${CCACHE_EXEC:-/usr/bin/ccache}"
+export CCACHE_DIR="${CCACHE_DIR:-$HOME/.ccache}"
+export CCACHE_MAXSIZE="${CCACHE_MAXSIZE:-20G}"
+export J_VAL="${J_VAL:--$(nproc --all)}"

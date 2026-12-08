@@ -1,0 +1,107 @@
+name: Build one device
+
+# Reusable worker workflow. It builds exactly one device so the orchestrator
+# (build.yml) can schedule dizi and ruan independently instead of putting all
+# the load on a single job.
+
+on:
+  workflow_call:
+    inputs:
+      device:
+        description: Device codename (ruan or dizi)
+        required: true
+        type: string
+      product:
+        description: Lunch target (twrp_ruan or twrp_dizi)
+        required: true
+        type: string
+      fox_branch:
+        description: OrangeFox branch (12.1, 14.1, 16.0)
+        required: false
+        default: '12.1'
+        type: string
+      build_targets:
+        description: Make targets
+        required: false
+        default: 'adbd recoveryimage'
+        type: string
+      runner:
+        description: Runner label (use a larger/self-hosted runner for fox_14.1/16.0)
+        required: false
+        default: 'ubuntu-22.04'
+        type: string
+    outputs:
+      artifact_name:
+        description: Name of the uploaded artifact
+        value: ${{ jobs.build.outputs.artifact_name }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ inputs.device }} (fox_${{ inputs.fox_branch }})
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 360
+    outputs:
+      artifact_name: ${{ steps.package.outputs.artifact_name }}
+    env:
+      FOX_BRANCH: ${{ inputs.fox_branch }}
+      PRODUCT: ${{ inputs.product }}
+      DEVICE: ${{ inputs.device }}
+      BUILD_TARGETS: ${{ inputs.build_targets }}
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+    steps:
+      - name: Checkout device tree
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        uses: ./.github/actions/free-disk-space
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison build-essential ccache curl flex g++-multilib gcc-multilib \
+            git gnupg gperf imagemagick lib32ncurses5-dev lib32readline-dev \
+            lib32z1-dev libelf-dev liblz4-tool libncurses5 libncurses5-dev \
+            libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop \
+            openjdk-11-jdk pngcrush python3 rsync schedtool squashfs-tools \
+            xsltproc zip zlib1g-dev unzip
+          # repo is a small python launcher
+          mkdir -p "$HOME/bin"
+          curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo > "$HOME/bin/repo"
+          chmod +x "$HOME/bin/repo"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: ccache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-${{ github.sha }}
+          restore-keys: |
+            ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-
+            ccache-${{ inputs.device }}-
+
+      - name: Sync OrangeFox sources
+        run: ./ci/sync-sources.sh
+
+      - name: Prepare device tree and prebuilts
+        run: ./ci/prepare-device.sh
+
+      - name: Build
+        run: ./ci/build-device.sh
+
+      - name: Package
+        id: package
+        run: ./ci/package.sh
+
+      - name: Upload recovery image
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.artifact_name }}
+          path: |
+            artifacts/*.img
+            artifacts/*.sha256
+          if-no-files-found: error
+          retention-days: 14
