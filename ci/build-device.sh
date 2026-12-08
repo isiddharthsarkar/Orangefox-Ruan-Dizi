@@ -16,10 +16,12 @@ if [ "$USE_CCACHE" = 1 ] && [ -x "$CCACHE_EXEC" ]; then
     "$CCACHE_EXEC" -M "$CCACHE_MAXSIZE"
 fi
 
-# envsetup.sh and the build system are not written for `set -u`; TOP and
-# many other variables are assigned as they run. Keep nounset off for the
-# rest of the script.
-set +u
+# envsetup.sh and the build system are not written for `set -u`, and the
+# OrangeFox-patched envsetup can return non-zero for benign reasons (an
+# unguarded `[ -s ... ] && echo` at the end of orangefox_envsetup). Keep
+# errexit/nounset off while sourcing it and while running lunch, then verify
+# that lunch actually selected our product.
+set +eu
 # shellcheck disable=SC1091
 source build/envsetup.sh
 
@@ -33,6 +35,12 @@ elif [ "$FOX_BRANCH" = "14.1" ]; then
     lunch "${PRODUCT}-eng" || lunch "${PRODUCT}-ap2a-eng"
 else
     lunch "${PRODUCT}-eng"
+fi
+
+set -e
+if [ "${TARGET_PRODUCT:-}" != "$PRODUCT" ]; then
+    echo "E: lunch did not select $PRODUCT (TARGET_PRODUCT=${TARGET_PRODUCT:-unset})" >&2
+    exit 1
 fi
 
 # shellcheck disable=SC2086
