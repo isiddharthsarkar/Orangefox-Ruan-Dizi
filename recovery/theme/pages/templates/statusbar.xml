@@ -2,16 +2,16 @@
 <recovery>
 	<templates>
 		<template name="statusbarinfo">
-			<!-- Left: CPU temp | Free storage | RAM usage / total RAM -->
+			<!-- Left: CPU temp | RAM usage / total RAM -->
 			<text style="text_status">
 				<condition var1="show_cpu_temp" var2="0"/>
 				<placement x="%status_indent_left%" y="%status_info_y%"/>
-				<text>%tw_storage_free_size% MB | RAM: %tw_ram_usage%</text>
+				<text>RAM: %tw_ram_usage%</text>
 			</text>
 			<text style="text_status">
 				<condition var1="show_cpu_temp" var2="1"/>
 				<placement x="%status_indent_left%" y="%status_info_y%"/>
-				<text>{@cpu_temp} | %tw_storage_free_size% MB | RAM: %tw_ram_usage%</text>
+				<text>{@cpu_temp} | RAM: %tw_ram_usage%</text>
 			</text>
 
 			<!-- Middle: 12hr clock with seconds, full day, date, full month, year -->
