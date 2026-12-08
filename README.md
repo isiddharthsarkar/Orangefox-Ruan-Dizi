@@ -118,7 +118,9 @@ once per device with `max-parallel: 1`:
 - one job per device, so a failure or timeout on `dizi` doesn't kill `ruan`;
 - each job syncs, prepares, builds and uploads its own artifact;
 - ccache is cached per device/branch;
-- on a tag (`v*`) the artifacts are attached to a GitHub release;
+- every successful build publishes its images to GitHub Releases: a tag
+  (`v*`) creates a release for that tag, manual/scheduled runs update the
+  rolling `latest` pre-release;
 - `validate.yml` is a separate fast gate (tree checks, shellcheck, YAML).
 
 The same `ci/` scripts run locally, so CI and a developer build do exactly the
@@ -189,6 +191,12 @@ Output: `out/target/product/<device>/recovery.img`.
 Run **Actions → OrangeFox Recovery → Run workflow** and choose the branch and
 devices. The matrix builds `ruan` and `dizi` one after the other and uploads
 `OrangeFox-R12.0-<device>-<date>-UNOFFICIAL.img` plus its `.sha256`.
+
+After a successful build the images are also attached to **Releases**:
+
+- a tag push (`v*`) creates a release for that tag;
+- a manual or scheduled run recreates the rolling **`latest`** pre-release,
+  so its assets always match the most recent successful build.
 
 ---
 
