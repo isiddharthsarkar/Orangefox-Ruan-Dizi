@@ -14,11 +14,11 @@
 # limitations under the License.
 #
 
-# Unified device tree for the Redmi Pad Pro / POCO Pad (dizi, WiFi) and
+# Device tree for the Redmi Pad Pro / POCO Pad (dizi, WiFi) and
 # Redmi Pad Pro 5G / POCO Pad 5G (ruan), Qualcomm SM7435 (parrot).
-# One product (twrp_ruan_dizi) serves all variants.
+# Built separately as twrp_ruan (device=ruan) and twrp_dizi (device=dizi).
 
-DEVICE_PATH := device/xiaomi/ruan_dizi
+DEVICE_PATH := $(patsubst %/,%,$(dir $(lastword $(MAKEFILE_LIST))))
 COMMON_PATH := device/xiaomi/sm84xx-common
 
 # Inherit the SM7435 (parrot) common configuration. vendorsetup.sh fetches
@@ -51,7 +51,7 @@ BOARD_GLOBAL_CFLAGS += -Wno-int-conversion -Wno-int-in-bool-context -Wno-int-to-
 # ---------------------------------------------------------------------------
 # Device identity
 # ---------------------------------------------------------------------------
-TARGET_OTA_ASSERT_DEVICE := ruan,dizi,ruan_dizi,Redmi Pad Pro,Redmi Pad Pro 5G,POCO Pad,POCO Pad 5G
+TARGET_OTA_ASSERT_DEVICE := $(TARGET_DEVICE),ruan,dizi,Redmi Pad Pro,Redmi Pad Pro 5G,POCO Pad,POCO Pad 5G
 
 # ---------------------------------------------------------------------------
 # Display
@@ -111,7 +111,7 @@ TW_EXTRA_LANGUAGES := true
 TW_USE_TOOLBOX := true
 TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
 TW_HAS_EDL_MODE := true
-TW_DEVICE_VERSION := Ruan-Dizi-v.1.1
+TW_DEVICE_VERSION := $(TARGET_DEVICE)-v.1.1
 
 # Internal storage is /data/media (emulated), like the stock ROM.
 RECOVERY_SDCARD_ON_DATA := true

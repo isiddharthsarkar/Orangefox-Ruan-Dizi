@@ -19,7 +19,7 @@
 # Device-specific paths. BoardConfig.mk sets these too; repeating them keeps
 # this file usable when included directly (and by tooling that does not parse
 # BoardConfig first).
-DEVICE_PATH := device/xiaomi/ruan_dizi
+DEVICE_PATH := $(patsubst %/,%,$(dir $(lastword $(MAKEFILE_LIST))))
 COMMON_PATH ?= device/xiaomi/sm84xx-common
 
 # include (not inherit-product) the common settings - works better with device-specific files

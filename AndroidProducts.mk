@@ -16,17 +16,21 @@
 # limitations under the License.
 #
 
-# One unified product: ruan (5G), dizi (WiFi) and their POCO rebrands are
-# the same SM7435 "parrot" hardware.
+# Separate products for ruan (5G) and dizi (WiFi) so each build reports its
+# own ro.product.device (required by AnyKernel3 / kernel / ROM zip checks).
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/twrp_ruan_dizi.mk
+    $(LOCAL_DIR)/twrp_ruan.mk \
+    $(LOCAL_DIR)/twrp_dizi.mk
 
 # The menu list must only contain choices valid for the synced branch:
 # fox_12.1 rejects the platform-codename variants at parse time.
-# On 14.1/16.0 the build script passes twrp_ruan_dizi-ap2a-eng /
-# twrp_ruan_dizi-bp2a-eng directly (a target does not have to be listed here
+# On 14.1/16.0 the build script passes twrp_<device>-ap2a-eng /
+# twrp_<device>-bp2a-eng directly (a target does not have to be listed here
 # to be usable).
 COMMON_LUNCH_CHOICES := \
-    twrp_ruan_dizi-eng \
-    twrp_ruan_dizi-userdebug \
-    twrp_ruan_dizi-user
+    twrp_ruan-eng \
+    twrp_ruan-userdebug \
+    twrp_ruan-user \
+    twrp_dizi-eng \
+    twrp_dizi-userdebug \
+    twrp_dizi-user

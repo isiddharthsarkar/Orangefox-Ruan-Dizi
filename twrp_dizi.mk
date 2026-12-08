@@ -16,24 +16,18 @@
 #	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-# Unified product for the Redmi Pad Pro (dizi), Redmi Pad Pro 5G (ruan),
-# POCO Pad (dizi) and POCO Pad 5G (ruan). All four are the same SM7435
-# hardware (platform codename "parrot") with or without a 5G modem, so one
-# recovery serves them. The product itself is called RUAN-DIZI so it is not
-# confused with other SM7435 devices such as the Redmi Note 13 Pro 5G
-# (garnet), which also reports "parrot".
-#
-# Lunch: twrp_ruan_dizi-eng
+# Redmi Pad Pro / POCO Pad Wi-Fi (dizi), SM7435 (parrot).
+# Lunch: twrp_dizi-eng
 
 PRODUCT_PLATFORM := parrot
 
 $(call inherit-product, vendor/twrp/config/common.mk)
 
-PRODUCT_RELEASE_NAME := ruan_dizi
-PRODUCT_DEVICE       := ruan_dizi
-PRODUCT_NAME         := twrp_ruan_dizi
+PRODUCT_RELEASE_NAME := dizi
+PRODUCT_DEVICE       := dizi
+PRODUCT_NAME         := twrp_dizi
 PRODUCT_BRAND        := Redmi
 PRODUCT_MODEL        := Redmi Pad Pro / POCO Pad
 PRODUCT_MANUFACTURER := Xiaomi
 
-$(call inherit-product, device/xiaomi/ruan_dizi/device.mk)
+$(call inherit-product, $(LOCAL_DIR)/device.mk)
