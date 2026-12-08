@@ -16,6 +16,9 @@ if [ "$USE_CCACHE" = 1 ] && [ -x "$CCACHE_EXEC" ]; then
     "$CCACHE_EXEC" -M "$CCACHE_MAXSIZE"
 fi
 
+# envsetup.sh is not written for `set -u`; TOP and other variables are
+# assigned as it runs. Keep nounset off until after lunch.
+set +u
 # shellcheck disable=SC1091
 source build/envsetup.sh
 
@@ -30,6 +33,7 @@ elif [ "$FOX_BRANCH" = "14.1" ]; then
 else
     lunch "${PRODUCT}-eng"
 fi
+set -u
 
 # shellcheck disable=SC2086
 mka ${BUILD_TARGETS} ${J_VAL}
