@@ -66,15 +66,9 @@ on property:twrp.modules.loaded=true
     chown system system /sys/class/touch/touch_dev/pen_connect_strategy
     chmod 0664 /sys/class/touch/touch_dev/pen_connect_strategy
 
-    # Mount firmware
-    mkdir /firmware
-    mount vfat /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix} /firmware ro
-    # Load ADSP firmware for PMIC
-    wait /sys/kernel/boot_adsp/boot
-    write /sys/kernel/boot_adsp/boot 1
-    wait /sys/class/power_supply/battery
-    start health-hal-2-1
-    umount /firmware
+    # Boot ADSP for PMIC / battery charger and restart health-hal-2-1 once
+    # /sys/class/power_supply/battery is registered.
+    start adsp_charger
 
 # Maintains a stable /dev/block/usb_otg symlink for USB-OTG storage.
 service otg_watch /system/bin/otg-watch.sh
@@ -83,10 +77,21 @@ service otg_watch /system/bin/otg-watch.sh
     group root
     seclabel u:r:recovery:s0
 
-# Retries the UDC bind if dwc3 fails the first attempt with -77.
+# Boots ADSP and restarts health-hal-2-1 so battery/charging info works.
+service adsp_charger /system/bin/adsp-charger.sh
+    oneshot
+    disabled
+    user root
+    group root
+    seclabel u:r:recovery:s0
+
+# Retries the UDC bind if dwc3 fails with -77 at boot or on USB mode switches.
 service usb_rebind /system/bin/usb-rebind.sh
     class late_start
     oneshot
     user root
     group root
     seclabel u:r:recovery:s0
+
+on property:sys.usb.config=*
+    restart usb_rebind

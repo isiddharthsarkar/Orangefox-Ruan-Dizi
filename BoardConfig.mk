@@ -159,9 +159,9 @@ BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 100663296
 # vendor_boot / vendor_dlkm ramdisks.
 TW_LOAD_VENDOR_MODULES := "\
 msm_drm.ko msm_kgsl.ko \
-nt36532_spi.ko nt36xxx-spi.ko nt36xxx-i2c.ko xiaomi_touch.ko \
+nt36532_spi.ko nt36xxx-spi.ko nt36xxx-i2c.ko xiaomi_touch.ko lct_tp.ko \
 focaltech_touch.ko focaltech_fts.ko \
-qseecom-mod.ko qseecom_dlkm.ko \
+qseecom-mod.ko qseecom_dlkm.ko smcinvoke_mod.ko \
 dwc3-msm.ko phy-msm-ssusb-qmp.ko phy-msm-snps-hs.ko usb_bam.ko \
 usb_f_gsi.ko usb_f_diag.ko usb_f_cdev.ko usb_f_qdss.ko \
 altmode-glink.ko ucsi_glink.ko pmic_glink.ko fsa4480-i2c.ko \
