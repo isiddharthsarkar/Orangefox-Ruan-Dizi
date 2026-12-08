@@ -161,6 +161,13 @@ stage_modules() {
         done
     done
 
+    # depmod warns when these are absent; empty files keep the log clean.
+    for dir in "$MOD_ROOT"/*/; do
+        [ -d "$dir" ] || continue
+        [ -e "$dir/modules.order" ] || : > "$dir/modules.order"
+        [ -e "$dir/modules.builtin" ] || : > "$dir/modules.builtin"
+    done
+
     log "Staged ${#seen[@]} module(s) from $src"
 }
 
