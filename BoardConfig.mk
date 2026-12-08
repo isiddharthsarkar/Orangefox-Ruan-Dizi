@@ -56,13 +56,16 @@ TARGET_OTA_ASSERT_DEVICE := ruan,dizi,ruan_dizi,Redmi Pad Pro,Redmi Pad Pro 5G,P
 # ---------------------------------------------------------------------------
 # Display
 # ---------------------------------------------------------------------------
-# The NT36532 panel is natively 1600x2560 (portrait); Android rotates it to
-# 2560x1600 for the tablet UI. Recovery renders in the native orientation, so
-# these are the values TWRP must use. OF_SCREEN_H in fox_ruan_dizi.mk is derived
-# from them.
+# The NT36532 panel is natively 1600x2560 (portrait). Rotate 90 degrees
+# clockwise to 2560x1600 landscape for the tablet split-pane UI (and swap/flip
+# touch coordinates to match), with a 2765x1728 theme resolution (0.926x scale,
+# down from 1.48x) so controls and text are crisp and tablet-sized.
 TARGET_SCREEN_WIDTH := 1600
 TARGET_SCREEN_HEIGHT := 2560
 TARGET_SCREEN_DENSITY := 320
+TW_ROTATION := 90
+RECOVERY_TOUCHSCREEN_SWAP_XY := true
+RECOVERY_TOUCHSCREEN_FLIP_Y := true
 
 TW_THEME := portrait_hdpi
 TW_FRAMERATE := 120
