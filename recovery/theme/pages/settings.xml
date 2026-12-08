@@ -1015,6 +1015,12 @@
 				<placement x="%about_logo_x%" y="750"/>
 				<text>{@abt_device}: %fox_compatibility_fox_device%</text>
 			</text>
+
+			<text>
+				<font resource="orangefont" color="%text%"/>
+				<placement x="%about_logo_x%" y="810"/>
+				<text>{@abt_maintainer}: Siddharth_Sarkar</text>
+			</text>
 			
 			<!-- Credits button when maintainer is OrangeFox developer -->
 			<image>
@@ -1047,7 +1053,7 @@
 				<condition var1="of_maintainer" op="!=" var2="3"/>
 				<condition var1="of_maintainer" op="!=" var2="2"/>
 				<condition var1="of_maintainer" op="!=" var2="1"/>
-				<placement x="%about_logo_x%" y="840"/>
+				<placement x="%about_logo_x%" y="900"/>
 				<text>{@more}</text>
 				<action function="set">credits_page=0</action>
 				<action function="page">about_credits</action>
