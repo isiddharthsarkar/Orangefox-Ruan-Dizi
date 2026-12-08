@@ -23,7 +23,7 @@ export BUILD_TARGETS="${BUILD_TARGETS:-adbd recoveryimage}"
 
 # Version appended to the image name after UNOFFICIAL:
 #   OrangeFox-R12.0-<device>-UNOFFICIAL-<version>-<date>.img
-export RUAN_RELEASE_VERSION="${RUAN_RELEASE_VERSION:-1.0}"
+export RUAN_RELEASE_VERSION="${RUAN_RELEASE_VERSION:-v.1.1}"
 
 # Name used in artifact file names. Build identifiers use ruan_dizi (no
 # hyphen), but the published files are labelled RUAN-DIZI.

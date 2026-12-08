@@ -21,7 +21,7 @@ on:
       release_version:
         description: Version appended to the image name (after UNOFFICIAL)
         type: string
-        default: '1.0'
+        default: 'v.1.1'
       runner:
         description: Runner label (larger/self-hosted runner for fox_14.1/16.0)
         type: string
@@ -63,7 +63,7 @@ jobs:
             # A tag release uses the tag as the release version (v2.5 -> 2.5).
             version="${GITHUB_REF_NAME#v}"
           else
-            version="${VERSION_INPUT:-1.0}"
+            version="${VERSION_INPUT:-v.1.1}"
           fi
           echo "matrix=$(./ci/list-devices.sh --json)" >> "$GITHUB_OUTPUT"
           echo "fox_branch=$branch" >> "$GITHUB_OUTPUT"
