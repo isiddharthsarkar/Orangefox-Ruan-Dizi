@@ -14,7 +14,7 @@ IMG="$FOX_SOURCE/out/target/product/$DEVICE/recovery.img"
 DEST="${DEST:-$ROOT/artifacts}"
 mkdir -p "$DEST"
 
-NAME="OrangeFox-R12.0-${DEVICE}-$(date -u +%Y%m%d)-UNOFFICIAL.img"
+NAME="OrangeFox-R12.0-${DEVICE}-$(date -u +%Y%m%d)-UNOFFICIAL-${RUAN_RELEASE_VERSION}.img"
 cp "$IMG" "$DEST/$NAME"
 (cd "$DEST" && sha256sum "$NAME" > "$NAME.sha256")
 

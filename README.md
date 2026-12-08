@@ -190,7 +190,9 @@ Output: `out/target/product/<device>/recovery.img`.
 
 Run **Actions → OrangeFox Recovery → Run workflow** and choose the branch and
 devices. The matrix builds `ruan` and `dizi` one after the other and uploads
-`OrangeFox-R12.0-<device>-<date>-UNOFFICIAL.img` plus its `.sha256`.
+`OrangeFox-R12.0-<device>-<date>-UNOFFICIAL-<version>.img` plus its `.sha256`.
+The version comes from the `release_version` workflow input (default `1.0`,
+also settable as `RUAN_RELEASE_VERSION` for local builds).
 
 After a successful build the images are also attached to **Releases**:
 

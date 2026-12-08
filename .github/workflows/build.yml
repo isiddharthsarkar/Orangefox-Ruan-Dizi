@@ -27,6 +27,10 @@ on:
         description: Make targets
         type: string
         default: 'adbd recoveryimage'
+      release_version:
+        description: Version appended to the image name (after UNOFFICIAL)
+        type: string
+        default: '1.0'
       runner:
         description: Runner label (larger/self-hosted runner for fox_14.1/16.0)
         type: string
@@ -52,6 +56,7 @@ jobs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       fox_branch: ${{ steps.matrix.outputs.fox_branch }}
       build_targets: ${{ steps.matrix.outputs.build_targets }}
+      release_version: ${{ steps.matrix.outputs.release_version }}
     steps:
       - uses: actions/checkout@v4
       - id: matrix
@@ -59,14 +64,17 @@ jobs:
           DEVICES_INPUT: ${{ github.event.inputs.devices }}
           BRANCH_INPUT: ${{ github.event.inputs.fox_branch }}
           TARGETS_INPUT: ${{ github.event.inputs.build_targets }}
+          VERSION_INPUT: ${{ github.event.inputs.release_version }}
         run: |
           set -euo pipefail
           devices="${DEVICES_INPUT:-both}"
           branch="${BRANCH_INPUT:-12.1}"
           targets="${TARGETS_INPUT:-adbd recoveryimage}"
+          version="${VERSION_INPUT:-1.0}"
           echo "matrix=$(./ci/list-devices.sh --devices "$devices" --json)" >> "$GITHUB_OUTPUT"
           echo "fox_branch=$branch" >> "$GITHUB_OUTPUT"
           echo "build_targets=$targets" >> "$GITHUB_OUTPUT"
+          echo "release_version=$version" >> "$GITHUB_OUTPUT"
 
   validate:
     name: Validate
@@ -86,6 +94,7 @@ jobs:
       product: ${{ matrix.product }}
       fox_branch: ${{ needs.prepare.outputs.fox_branch }}
       build_targets: ${{ needs.prepare.outputs.build_targets }}
+      release_version: ${{ needs.prepare.outputs.release_version }}
       runner: ${{ github.event.inputs.runner || 'ubuntu-22.04' }}
 
   release:
@@ -111,6 +120,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ARTIFACT_DIR: artifacts
           FOX_BRANCH: ${{ needs.prepare.outputs.fox_branch }}
+          RELEASE_VERSION: ${{ needs.prepare.outputs.release_version }}
         run: |
           set -euo pipefail
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
@@ -121,7 +131,7 @@ jobs:
             export RECREATE=false
           else
             export RELEASE_TAG="latest"
-            export RELEASE_TITLE="Latest OrangeFox build (fox_$FOX_BRANCH)"
+            export RELEASE_TITLE="Latest OrangeFox build (fox_$FOX_BRANCH, $RELEASE_VERSION)"
             export PRERELEASE=true
             export GENERATE_NOTES=false
             export RECREATE=true
