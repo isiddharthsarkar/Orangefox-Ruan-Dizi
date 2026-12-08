@@ -5,7 +5,7 @@
 # Requires an authenticated gh CLI (GH_TOKEN).
 #
 # Environment:
-#   ARTIFACT_DIR    directory containing *.img / *.sha256   (default: artifacts)
+#   ARTIFACT_DIR    directory containing *.img / *.zip      (default: artifacts)
 #   RELEASE_TAG     release tag                              (required)
 #   RELEASE_TITLE   release title                            (default: tag)
 #   PRERELEASE      true / false                             (default: false)
@@ -22,7 +22,7 @@ GENERATE_NOTES="${GENERATE_NOTES:-false}"
 RECREATE="${RECREATE:-false}"
 
 shopt -s nullglob
-files=("$ARTIFACT_DIR"/*.img "$ARTIFACT_DIR"/*.zip "$ARTIFACT_DIR"/*.sha256)
+files=("$ARTIFACT_DIR"/*.img "$ARTIFACT_DIR"/*.zip)
 if [ ${#files[@]} -eq 0 ]; then
     echo "I: no artifacts in $ARTIFACT_DIR - nothing to publish"
     exit 0
@@ -45,7 +45,7 @@ else
     if [ "$GENERATE_NOTES" = true ]; then
         args+=(--generate-notes)
     else
-        args+=(--notes "Automated OrangeFox build. Recovery images and their sha256 sums are attached below.")
+        args+=(--notes "Automated OrangeFox build. Recovery image and flashable zip are attached below.")
     fi
     gh release create "$RELEASE_TAG" "${args[@]}"
 fi
