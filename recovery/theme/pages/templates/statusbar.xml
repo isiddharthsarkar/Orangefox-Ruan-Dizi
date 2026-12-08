@@ -26,19 +26,9 @@
 				<text>%tw_time_full%</text>
 			</text>
 
-			<!-- Right: Battery icon and percentage across the full 2765px width -->
-			<battery>
-				<placement x="2717" y="%battery_y%" w="26" h="44"/>
-				<condition var1="style_battery" op="!=" var2="1"/>
-				<condition var1="style_battery" op="!=" var2="2"/>
-			</battery>
-			<battery style="battery_circle">
-				<placement x="2717" y="%battery_circle_y%" w="48" h="48"/>
-				<condition var1="style_battery" var2="1"/>
-			</battery>
+			<!-- Right: Landscape battery icon and percentage -->
 			<battery style="battery_style_2">
 				<placement x="2717" y="%battery_2_y%" w="63" h="32"/>
-				<condition var1="style_battery" var2="2"/>
 			</battery>
 		</template>
 	</templates>
