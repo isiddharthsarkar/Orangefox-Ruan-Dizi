@@ -77,17 +77,6 @@
 				<action function="set">tw_action_param=system</action>
 				<action function="page">rebootcheck</action>
 			</button>
-
-			<console>
-				<placement x="%col1_x%" y="%console_y%" w="%console_width%" h="%console_action_height%"/> 
-				<condition var1="use_fixed_font" var2="0"/>
-			</console>
-			
-			<console>
-				<placement x="%col1_x%" y="%console_y%" w="%console_width%" h="%console_action_height%"/> 
-				<condition var1="use_fixed_font" var2="1"/>
-				<font resource="fixed"/>
-			</console>
 		</template>
 
         <template name="base_nav">
@@ -276,25 +265,25 @@
 			</fill>
 
 			<fill color="%cards_bg%">
-				<placement x="1082" y="0" w="1683" h="144"/>
+				<placement x="1082" y="0" w="1683" h="96"/>
 			</fill>
 
 			<fill color="%linecolor%">
-				<placement x="1082" y="144" w="1683" h="2"/>
+				<placement x="1082" y="96" w="1683" h="2"/>
 			</fill>
 
 			<text style="text_ab_subtitle">
-				<placement x="2725" y="72" placement="3"/>
-				<text>{@cpu_temp}  |  %tw_battery%</text>
+				<placement x="2715" y="48" placement="3"/>
+				<text>{@cpu_temp}  |  %tw_battery_charge%</text>
 			</text>
 
 			<console>
-				<placement x="1120" y="168" w="1605" h="1520"/>
+				<placement x="1128" y="120" w="1588" h="1568"/>
 				<condition var1="use_fixed_font" var2="0"/>
 			</console>
 
 			<console>
-				<placement x="1120" y="168" w="1605" h="1520"/>
+				<placement x="1128" y="120" w="1588" h="1568"/>
 				<condition var1="use_fixed_font" var2="1"/>
 				<font resource="fixed"/>
 			</console>
@@ -502,16 +491,6 @@
 		</template>
 
         <template name="action_page_console_big">
-			<console>
-				<placement x="%col1_x%" y="%console_y%" w="%console_width%" h="%console_action_height_big%"/> 
-				<condition var1="use_fixed_font" var2="0"/>
-			</console>
-			
-			<console>
-				<placement x="%col1_x%" y="%console_y%" w="%console_width%" h="%console_action_height_big%"/> 
-				<condition var1="use_fixed_font" var2="1"/>
-				<font resource="fixed"/>
-			</console>
 		</template>
 	</templates>
 </recovery>
