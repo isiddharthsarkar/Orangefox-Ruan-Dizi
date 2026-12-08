@@ -57,7 +57,9 @@ jobs:
       FOX_BUILD_DEVICE: ${{ inputs.device }}
       BUILD_TARGETS: ${{ inputs.build_targets }}
       RUAN_RELEASE_VERSION: ${{ inputs.release_version }}
-      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      # Keep compiler-cache writes outside the checked-out workspace. The
+      # hosted runner/cache restore may expose workspace cache files read-only.
+      CCACHE_DIR: ${{ runner.temp }}/ccache
     steps:
       - name: Checkout device tree
         uses: actions/checkout@v7
@@ -78,6 +80,13 @@ jobs:
           restore-keys: |
             ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-
             ccache-${{ inputs.device }}-
+
+      - name: Ensure ccache directory is writable
+        run: |
+          set -euo pipefail
+          mkdir -p "$CCACHE_DIR"
+          chmod -R u+rwX "$CCACHE_DIR"
+          test -w "$CCACHE_DIR"
 
       - name: Cache kernel/vendor sources
         uses: actions/cache@v6
