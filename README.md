@@ -50,7 +50,7 @@ What changed relative to the previous R11.3 port:
 |---|---|
 | **Resolution** | The NT36532 panel is natively **1600×2560 portrait** (`hactive=1600, vactive=2560`), not 2560×1600. `TW_THEME := portrait_hdpi` is used with `OF_SCREEN_H := 1728` (2560 × 1080 / 1600), so the OrangeFox theme is scaled uniformly instead of being stretched. The backlight path (`ae00000.qcom,mdss_mdp/backlight/panel0-backlight`) and brightness range are set explicitly. |
 | **Pen support** | `nt36532_spi.ko` + `xiaomi_touch.ko` are loaded, the NT36532 firmware for both panels (BOE/CSOT) is staged, `NVTCapacitivePen` is **not** blacklisted, and `/dev/mipp_pen0` / `/dev/xiaomi-touch` get the right permissions. Pen contact works as a stylus; Bluetooth pen buttons and pressure need the Android stack and are out of scope for recovery. |
-| **USB-OTG** | `dwc3-msm`, USB PHY, `ucsi_glink`, `altmode-glink` and `fsa4480-i2c` are loaded. `twrp.flags` uses `/dev/block/sdg1` with `/dev/block/usb_otg` as alternate, and `otg-watch.sh` keeps that symlink pointed at the first USB mass-storage partition (UFS takes `sda`–`sdf`, USB is usually `sdg`). |
+| **USB-OTG** | `dwc3-msm`, USB PHY, `ucsi_glink`, `altmode-glink` and `fsa4480-i2c` are loaded. `twrp.flags` uses `/dev/block/sdg1` with `/dev/block/usb_otg` as alternate, and `otg-watch.sh` keeps that symlink pointed at the first USB mass-storage partition (UFS takes `sda`–`sdf`, USB is usually `sdg`). `otg-mode.sh host|device` forces the controller role if Type-C role switching doesn't. |
 | **Data decryption** | FBE v2 + metadata encryption: `TW_USE_FSCRYPT_POLICY := 2`, `TW_INCLUDE_FBE_METADATA_DECRYPT := true`, `BOARD_USES_QCOM_FBE_DECRYPTION := true`. The KeyMint/Keymaster 4.1, gatekeeper and `qseecomd` services come from `sm84xx-common`, and `OF_DEFAULT_KEYMASTER_VERSION=4.1` is exported. |
 | **SD card** | The card slot is SDC2 (`8804000.sdhci`) and enumerates as **`mmcblk1`** (verified in kernel logs). `/external_sd` is declared in `twrp.flags` for `mmcblk1p1`, with exFAT handled by the kernel (`TW_NO_EXFAT_FUSE := true`). |
 | **ADB** | The Qualcomm USB gadget is configured by `init.recovery.usb.rc` from `sm84xx-common`, with `ro.recovery.usb.vid=18D1` and `ro.recovery.usb.adb.pid=4EE7`. The `a600000.ssusb` controller path is handled by the same init script the official garnet tree uses. |
@@ -215,9 +215,18 @@ theme canvas:
 OF_SCREEN_H = native_height * 1080 / native_width = 2560 * 1080 / 1600 = 1728
 ```
 
-If you rotate the UI to landscape (`TW_ROTATION := 90`), use `675` instead and
-swap/flip the touch axes (`RECOVERY_TOUCHSCREEN_SWAP_XY`,
-`RECOVERY_TOUCHSCREEN_FLIP_X/Y`).
+Rotation is a build option, not a hard requirement:
+
+```bash
+RUAN_LANDSCAPE=true mka recoveryimage
+```
+
+It sets `TW_ROTATION := 90`, swaps/flips the touch axes and uses
+`OF_SCREEN_H := 675`. Note that OrangeFox only ships a `portrait_hdpi` theme:
+rotation turns the whole portrait layout, it does not reflow it into a
+landscape design. Portrait is the default and the layout that is guaranteed to
+fit. If the touch axes are wrong after rotating, change
+`RECOVERY_TOUCHSCREEN_SWAP_XY` / `FLIP_X` / `FLIP_Y` in `BoardConfig.mk`.
 
 ### Pen
 

@@ -48,7 +48,7 @@ for f in recovery/root/system/etc/recovery.fstab recovery/root/system/etc/twrp.f
 done
 
 echo "== executables =="
-for f in vendorsetup.sh recovery/root/system/bin/otg-watch.sh scripts/*.sh ci/*.sh; do
+for f in vendorsetup.sh recovery/root/system/bin/*.sh scripts/*.sh ci/*.sh; do
     [ -x "$f" ] && ok "$f is executable" || fail "$f is not executable"
 done
 

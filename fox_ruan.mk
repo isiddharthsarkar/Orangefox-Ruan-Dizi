@@ -27,9 +27,16 @@
 # The NT36532 panel is natively 1600x2560 (portrait):
 #   2560 * 1080 / 1600 = 1728
 #
-# If you rotate the UI to landscape (TW_ROTATION := 90), use:
+# With RUAN_LANDSCAPE=true the UI is rotated 90 degrees, so the logical
+# canvas becomes 2560x1600:
 #   1600 * 1080 / 2560 = 675
+RUAN_LANDSCAPE ?= false
+ifeq ($(RUAN_LANDSCAPE),true)
+OF_SCREEN_H := 675
+else
 OF_SCREEN_H := 1728
+endif
+
 OF_STATUS_H := 90
 OF_HIDE_NOTCH := 0
 OF_STATUS_INDENT_LEFT := 24
