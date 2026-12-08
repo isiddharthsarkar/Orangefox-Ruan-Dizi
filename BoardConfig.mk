@@ -66,17 +66,8 @@ TW_MAX_BRIGHTNESS := 2047
 TW_DEFAULT_BRIGHTNESS := 1023
 TW_NO_SCREEN_BLANK := true
 
-# Rotation is optional. OrangeFox only ships a portrait_hdpi theme, so a
-# rotated build still uses the portrait layout - it only turns the output.
-# Default is portrait (the panel's native orientation). Build with
-# RUAN_LANDSCAPE=true to rotate the UI 90 degrees; if the touch axes are
-# wrong, flip RECOVERY_TOUCHSCREEN_SWAP_XY / FLIP_X / FLIP_Y below.
-RUAN_LANDSCAPE ?= false
-ifeq ($(RUAN_LANDSCAPE),true)
-    TW_ROTATION := 90
-    RECOVERY_TOUCHSCREEN_SWAP_XY := true
-    RECOVERY_TOUCHSCREEN_FLIP_Y := true
-endif
+# OrangeFox ships a portrait-only theme (portrait_hdpi), so no rotation is
+# forced here. The UI follows the panel's native 1600x2560 portrait mode.
 
 # ---------------------------------------------------------------------------
 # Recovery

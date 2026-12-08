@@ -197,8 +197,8 @@ Output: `out/target/product/ruan_dizi/recovery.img`. `./ci/package.sh` renames i
 and also builds the flashable zip:
 
 ```
-OrangeFox-R12.0-RUAN-DIZI-<date>-UNOFFICIAL-<version>[-landscape].img
-OrangeFox-R12.0-RUAN-DIZI-<date>-UNOFFICIAL-<version>[-landscape].zip
+OrangeFox-R12.0-RUAN-DIZI-<date>-UNOFFICIAL-<version>.img
+OrangeFox-R12.0-RUAN-DIZI-<date>-UNOFFICIAL-<version>.zip
 ```
 
 The zip writes `recovery.img` to the recovery partition(s) with `dd`; it does
@@ -211,8 +211,7 @@ There is one unified build for ruan and dizi. It uploads the `.img`, the
 flashable `.zip` and their `.sha256` files.
 The version comes from the `release_version` workflow input (default `1.0`,
 also settable as `RUAN_RELEASE_VERSION` for local builds). On a tag build the
-tag is used instead (`v2.5` becomes `2.5`). Set `landscape: true` to build the
-rotated UI (`RUAN_LANDSCAPE=true`).
+tag is used instead (`v2.5` becomes `2.5`).
 
 After a successful build the assets are also attached to **Releases**:
 
@@ -240,18 +239,15 @@ theme canvas:
 OF_SCREEN_H = native_height * 1080 / native_width = 2560 * 1080 / 1600 = 1728
 ```
 
-Rotation is a build option, not a hard requirement:
+A tablet is normally held in landscape, but OrangeFox only ships a
+`portrait_hdpi` theme. Rotating the output would just turn the portrait layout
+sideways - it would not reflow it into a landscape UI - so rotation is
+intentionally **not** forced here. The panel's native mode is portrait and the
+theme is scaled uniformly to fill it.
 
-```bash
-RUAN_LANDSCAPE=true mka recoveryimage
-```
-
-It sets `TW_ROTATION := 90`, swaps/flips the touch axes and uses
-`OF_SCREEN_H := 675`. Note that OrangeFox only ships a `portrait_hdpi` theme:
-rotation turns the whole portrait layout, it does not reflow it into a
-landscape design. Portrait is the default and the layout that is guaranteed to
-fit. If the touch axes are wrong after rotating, change
-`RECOVERY_TOUCHSCREEN_SWAP_XY` / `FLIP_X` / `FLIP_Y` in `BoardConfig.mk`.
+If OrangeFox adds a landscape theme later, set `TW_THEME`/`TW_ROTATION` and the
+touch axis flags (`RECOVERY_TOUCHSCREEN_SWAP_XY`, `FLIP_X`, `FLIP_Y`) in
+`BoardConfig.mk`; the matching `OF_SCREEN_H` would be `675` instead of `1728`.
 
 ### Pen
 

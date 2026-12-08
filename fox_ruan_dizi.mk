@@ -32,19 +32,10 @@
 # The NT36532 panel is natively 1600x2560 (portrait):
 #   2560 * 1080 / 1600 = 1728   -> scale 1600/1080 = 1.4815 on both axes
 #
-# With RUAN_LANDSCAPE=true the UI is rotated 90 degrees (framebuffer
-# 2560x1600):
-#   1600 * 1080 / 2560 = 675    -> scale 2560/1080 = 2.3704 on both axes
-#
-# Do NOT set the theme resolution to the panel size: the theme's layouts are
-# authored for 1080 and would no longer fill the screen (or, with a
-# 2560x1600 resolution, would be scaled non-uniformly and distorted).
-RUAN_LANDSCAPE ?= false
-ifeq ($(RUAN_LANDSCAPE),true)
-OF_SCREEN_H := 675
-else
+# OrangeFox ships a portrait-only theme, so rotation is not forced. If a
+# landscape theme is added later, the matching value would be
+#   1600 * 1080 / 2560 = 675
 OF_SCREEN_H := 1728
-endif
 
 OF_STATUS_H := 72
 OF_HIDE_NOTCH := 0

@@ -15,13 +15,8 @@ IMG="$FOX_SOURCE/out/target/product/$DEVICE/recovery.img"
 DEST="${DEST:-$ROOT/artifacts}"
 mkdir -p "$DEST"
 
-VARIANT_SUFFIX=""
-if [ "${RUAN_LANDSCAPE:-false}" = "true" ]; then
-    VARIANT_SUFFIX="-landscape"
-fi
-
 ASSET="${ASSET_DEVICE:-$DEVICE}"
-NAME="OrangeFox-R12.0-${ASSET}-$(date -u +%Y%m%d)-UNOFFICIAL-${RUAN_RELEASE_VERSION}${VARIANT_SUFFIX}.img"
+NAME="OrangeFox-R12.0-${ASSET}-$(date -u +%Y%m%d)-UNOFFICIAL-${RUAN_RELEASE_VERSION}.img"
 NAME="$(printf '%s' "$NAME" | tr ' /:' '___')"
 ZIP_NAME="${NAME%.img}.zip"
 

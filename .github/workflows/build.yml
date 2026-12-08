@@ -22,13 +22,6 @@ on:
         description: Version appended to the image name (after UNOFFICIAL)
         type: string
         default: '1.0'
-      landscape:
-        description: Rotate the recovery UI to landscape
-        type: choice
-        options:
-          - 'false'
-          - 'true'
-        default: 'false'
       runner:
         description: Runner label (larger/self-hosted runner for fox_14.1/16.0)
         type: string
@@ -55,7 +48,6 @@ jobs:
       fox_branch: ${{ steps.matrix.outputs.fox_branch }}
       build_targets: ${{ steps.matrix.outputs.build_targets }}
       release_version: ${{ steps.matrix.outputs.release_version }}
-      landscape: ${{ steps.matrix.outputs.landscape }}
     steps:
       - uses: actions/checkout@v4
       - id: matrix
@@ -63,7 +55,6 @@ jobs:
           BRANCH_INPUT: ${{ github.event.inputs.fox_branch }}
           TARGETS_INPUT: ${{ github.event.inputs.build_targets }}
           VERSION_INPUT: ${{ github.event.inputs.release_version }}
-          LANDSCAPE_INPUT: ${{ github.event.inputs.landscape }}
         run: |
           set -euo pipefail
           branch="${BRANCH_INPUT:-12.1}"
@@ -78,7 +69,6 @@ jobs:
           echo "fox_branch=$branch" >> "$GITHUB_OUTPUT"
           echo "build_targets=$targets" >> "$GITHUB_OUTPUT"
           echo "release_version=$version" >> "$GITHUB_OUTPUT"
-          echo "landscape=${LANDSCAPE_INPUT:-false}" >> "$GITHUB_OUTPUT"
 
   validate:
     name: Validate
@@ -99,7 +89,6 @@ jobs:
       fox_branch: ${{ needs.prepare.outputs.fox_branch }}
       build_targets: ${{ needs.prepare.outputs.build_targets }}
       release_version: ${{ needs.prepare.outputs.release_version }}
-      landscape: ${{ needs.prepare.outputs.landscape }}
       runner: ${{ github.event.inputs.runner || 'ubuntu-22.04' }}
 
   release:

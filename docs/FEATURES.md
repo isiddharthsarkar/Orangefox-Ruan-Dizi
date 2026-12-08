@@ -29,17 +29,11 @@ Besides the core recovery features this tree enables:
 - The NT36532 panel is **1600×2560 portrait** at the kernel level
   (`hactive=1600, vactive=2560`). Android rotates it to 2560×1600; recovery
   has no display-rotation service.
-- Default build is portrait, with `TW_THEME := portrait_hdpi` and
-  `OF_SCREEN_H := 1728` (2560 × 1080 / 1600).
-- `RUAN_LANDSCAPE=true` rotates the UI 90°:
-  - `TW_ROTATION := 90`
-  - `RECOVERY_TOUCHSCREEN_SWAP_XY := true`
-  - `RECOVERY_TOUCHSCREEN_FLIP_Y := true`
-  - `OF_SCREEN_H := 675` (1600 × 1080 / 2560)
-
-  OrangeFox only ships a `portrait_hdpi` theme, so this turns the portrait
-  layout - it does not reflow it into a landscape design. If the touch axes are
-  wrong, change the swap/flip flags in `BoardConfig.mk`.
+- `TW_THEME := portrait_hdpi`, `OF_SCREEN_H := 1728` (2560 × 1080 / 1600).
+- Rotation is not forced: OrangeFox only ships a portrait theme, so a rotated
+  build would just turn the portrait layout sideways. If a landscape theme is
+  added later, use `OF_SCREEN_H := 675` plus `TW_ROTATION` and the touch axis
+  flags in `BoardConfig.mk`.
 - Brightness: `/sys/devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/brightness`.
 
 Check:
@@ -164,9 +158,8 @@ Expected: `Successfully decrypted metadata encrypted data partition`.
 | 10 | Backup / restore | Boot and data backup complete |
 | 11 | Flash a zip / image | Completes without error |
 | 12 | Fastbootd | `fastboot devices` in fastbootd |
-| 13 | `RUAN_LANDSCAPE=true` build | Rotated UI; adjust touch flags if needed |
-| 14 | Flash Clyra-Flip zip over this recovery | `/metadata/clyra/recheck.log` shows 6.6.192-Clyra-Flip, 0 old modules, correct resolution |
-| 15 | Boot with the stock 5.10 kernel | Recovery starts; `/vendor/lib/modules/5.10` is used |
-| 16 | Boot with a 6.6 kernel | Recovery starts; built-in drivers, no module mismatch |
+| 13 | Flash Clyra-Flip zip over this recovery | `/metadata/clyra/recheck.log` shows 6.6.192-Clyra-Flip, 0 old modules, correct resolution |
+| 14 | Boot with the stock 5.10 kernel | Recovery starts; `/vendor/lib/modules/5.10` is used |
+| 15 | Boot with a 6.6 kernel | Recovery starts; built-in drivers, no module mismatch |
 
 Record the result per device (dizi / ruan) when validating.
