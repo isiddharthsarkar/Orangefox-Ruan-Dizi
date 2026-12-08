@@ -35,7 +35,7 @@ source build/envsetup.sh
 if [ "$FOX_BRANCH" = "16.0" ]; then
     lunch "${PRODUCT}-bp2a-eng" || lunch "${PRODUCT}-eng"
 elif [ "$FOX_BRANCH" = "14.1" ]; then
-    lunch "${PRODUCT}-eng" || lunch "${PRODUCT}-ap2a-eng"
+    lunch "${PRODUCT}-ap2a-eng" || lunch "${PRODUCT}-eng"
 else
     lunch "${PRODUCT}-eng"
 fi
