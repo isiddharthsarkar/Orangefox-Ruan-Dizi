@@ -38,13 +38,16 @@ fetch_sm84xx_common_repo() {
 		return 0
 	fi
 
-	# In a repo checkout sm84xx-common is already synced by the OrangeFox
-	# manifest. Never touch it with git - a failing fetch/checkout inside a
-	# sourced script would abort lunch under set -e.
-	if [ -d "$COMMON_PATH" ]; then
+	# In a repo checkout sm84xx-common is synced by the OrangeFox manifest.
+	# Only trust it if BoardConfigCommon.mk is really there: repo sync can
+	# leave an empty project dir when a project fails to fetch.
+	if [ -f "$COMMON_PATH/BoardConfigCommon.mk" ]; then
 		echo "I: $COMMON_PATH already present - using it"
 		return 0
 	fi
+
+	# Remove any stale/empty project dir left by a failed repo sync.
+	rm -rf "$COMMON_PATH"
 
 	echo "I: Cloning $URL ($COMMON_BRANCH) to $COMMON_PATH ..."
 	if git clone "$URL" -b "$COMMON_BRANCH" "$COMMON_PATH"; then
