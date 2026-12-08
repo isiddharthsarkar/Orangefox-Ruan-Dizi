@@ -3,6 +3,10 @@
 # Copy this device tree into the OrangeFox source checkout and stage the
 # device prebuilts (kernel, modules, touch firmware).
 #
+# Also ensures device/xiaomi/sm84xx-common (the OrangeFox SM7435 common tree)
+# is present in the source checkout before lunch. repo sync's manifest may
+# declare it but fail to populate it, so we clone it explicitly here.
+#
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -12,6 +16,15 @@ source "$ROOT/ci/config.sh"
 [ -d "$FOX_SOURCE" ] || { echo "E: $FOX_SOURCE not found - run ci/sync-sources.sh first" >&2; exit 1; }
 
 bash "$ROOT/scripts/fetch-prebuilts.sh"
+
+# Ensure sm84xx-common is present in the source checkout. repo sync can leave
+# an empty project dir here, so check for BoardConfigCommon.mk specifically.
+COMMON_PATH="$FOX_SOURCE/device/xiaomi/sm84xx-common"
+if [ ! -f "$COMMON_PATH/BoardConfigCommon.mk" ]; then
+    echo "I: sm84xx-common not present - cloning into $COMMON_PATH"
+    rm -rf "$COMMON_PATH"
+    git clone --depth 1 -b fox_12.1 https://gitlab.com/OrangeFox/device/sm84xx-common.git "$COMMON_PATH"
+fi
 
 DEST="$FOX_SOURCE/$DEVICE_PATH"
 mkdir -p "$(dirname "$DEST")"
