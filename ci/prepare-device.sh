@@ -11,7 +11,7 @@ source "$ROOT/ci/config.sh"
 
 [ -d "$FOX_SOURCE" ] || { echo "E: $FOX_SOURCE not found - run ci/sync-sources.sh first" >&2; exit 1; }
 
-"$ROOT/scripts/fetch-prebuilts.sh"
+bash "$ROOT/scripts/fetch-prebuilts.sh"
 
 DEST="$FOX_SOURCE/$DEVICE_PATH"
 mkdir -p "$(dirname "$DEST")"

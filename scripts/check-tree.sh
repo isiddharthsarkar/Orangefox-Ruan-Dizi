@@ -14,13 +14,15 @@ fail() { printf '  FAIL %s\n' "$*"; FAILED=$((FAILED + 1)); }
 
 echo "== required files =="
 for f in \
-    AndroidProducts.mk BoardConfig.mk device.mk fox_ruan.mk \
-    twrp_ruan.mk twrp_dizi.mk vendorsetup.sh \
+    AndroidProducts.mk BoardConfig.mk device.mk fox_parrot.mk \
+    twrp_parrot.mk vendorsetup.sh \
     recovery/root/system/etc/recovery.fstab \
     recovery/root/system/etc/twrp.flags \
     recovery/root/init.recovery.qcom.rc \
     recovery/root/system/bin/otg-watch.sh \
+    recovery/root/system/bin/otg-mode.sh \
     prebuilt/Android.mk prebuilt/modules.seed \
+    ci/make-installer-zip.sh \
     scripts/fetch-prebuilts.sh README.md; do
     [ -e "$f" ] && ok "$f" || fail "missing $f"
 done

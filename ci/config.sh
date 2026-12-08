@@ -12,11 +12,12 @@ export FOX_BRANCH
 export FOX_ROOT="${FOX_ROOT:-$CI_ROOT/fox}"
 export FOX_SOURCE="${FOX_SOURCE:-$FOX_ROOT/fox_$FOX_BRANCH}"
 
-# Device tree location inside the source tree.
-export DEVICE_PATH="${DEVICE_PATH:-device/xiaomi/ruan}"
+# Device tree location inside the source tree. The tree is unified for
+# ruan/dizi under the platform name parrot.
+export DEVICE_PATH="${DEVICE_PATH:-device/xiaomi/parrot}"
 
 # Build selection. PRODUCT is the lunch target, DEVICE its codename.
-export PRODUCT="${PRODUCT:-twrp_ruan}"
+export PRODUCT="${PRODUCT:-twrp_parrot}"
 export DEVICE="${DEVICE:-${PRODUCT#twrp_}}"
 export BUILD_TARGETS="${BUILD_TARGETS:-adbd recoveryimage}"
 

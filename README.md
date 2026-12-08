@@ -78,32 +78,35 @@ Legend: ✅ = configured and self-checked in CI · ⏳ = needs a flash on hardwa
 
 ## Repository layout
 
-The repository is a single OrangeFox device tree (`device/xiaomi/ruan`) plus
-the automation around it. The CI is deliberately split into small pieces so a
-build is never one giant job:
+The repository is a single unified OrangeFox device tree
+(`device/xiaomi/parrot`) plus the automation around it. ruan (5G), dizi
+(WiFi) and their POCO rebrands are the same SM7435 hardware, so there is one
+product and one build. The CI is deliberately split into small pieces:
 
 ```
 .
-├── AndroidProducts.mk          # twrp_ruan + twrp_dizi lunch targets
+├── AndroidProducts.mk          # twrp_parrot lunch target
 ├── BoardConfig.mk              # board flags (display, partitions, modules)
 ├── device.mk                   # product glue
-├── fox_ruan.mk                 # OrangeFox settings shared by both devices
-├── twrp_ruan.mk                # product: Redmi Pad Pro 5G / POCO Pad 5G
-├── twrp_dizi.mk                # product: Redmi Pad Pro / POCO Pad
+├── fox_parrot.mk               # OrangeFox settings
+├── twrp_parrot.mk              # unified product for ruan + dizi
 ├── vendorsetup.sh              # fetches sm84xx-common, exports FOX/OF vars
 ├── recovery/root/              # ramdisk overlay (fstab, twrp.flags, init)
 │   ├── init.recovery.qcom.rc
 │   ├── system/bin/otg-watch.sh
+│   ├── system/bin/otg-mode.sh
 │   └── system/etc/{recovery.fstab,twrp.flags,task_profiles.json}
 ├── prebuilt/                   # binary staging area (not committed)
 │   ├── Android.mk
-│   └── modules.seed            # modules resolved through modules.dep
+│   ├── modules.seed            # modules resolved through modules.dep
+│   └── README.md
 ├── scripts/
 │   ├── fetch-prebuilts.sh       # kernel, modules, touch firmware
 │   └── check-tree.sh           # fast validation
 ├── ci/                         # shared build logic (local + CI)
 │   ├── config.sh  sync-sources.sh  prepare-device.sh
-│   ├── build-device.sh  package.sh  list-devices.sh
+│   ├── build-device.sh  package.sh  make-installer-zip.sh
+│   └── list-devices.sh
 ├── docs/about.html             # standalone about page
 ├── docs/FEATURES.md            # per-feature notes + validation checklist
 ├── docs/KERNEL-COMPAT.md       # 5.10 and 6.6 support
@@ -113,20 +116,19 @@ build is never one giant job:
     ├── actions/free-disk-space/
     └── workflows/
         ├── build.yml           # orchestrator (matrix, release)
-        ├── _build-device.yml   # reusable worker: one device per job
+        ├── _build-device.yml   # reusable worker
         └── validate.yml        # tree, shellcheck, workflow YAML
 ```
 
 ### CI structure
 
-`build.yml` is the orchestrator. It computes a matrix from
-`ci/list-devices.sh` (`ruan`, `dizi` or both) and calls `_build-device.yml`
-once per device with `max-parallel: 1`:
+`build.yml` is the orchestrator. It asks `ci/list-devices.sh` for the matrix
+(one entry, `parrot`) and calls `_build-device.yml` with `max-parallel: 1`:
 
-- one job per device, so a failure or timeout on `dizi` doesn't kill `ruan`;
-- each job syncs, prepares, builds and uploads its own artifact;
-- ccache is cached per device/branch;
-- every successful build publishes its images to GitHub Releases: a tag
+- the build runs in its own reusable job, separate from validation and release;
+- the job syncs, prepares, builds and uploads its artifacts;
+- ccache and the kernel/vendor checkouts are cached;
+- every successful build publishes its assets to GitHub Releases: a tag
   (`v*`) creates a release for that tag, manual/scheduled runs update the
   rolling `latest` pre-release;
 - `validate.yml` is a separate fast gate (tree checks, shellcheck, YAML).
@@ -152,7 +154,7 @@ cd Orangefox-Ruan-Dizi
 ```
 
 When building inside an OrangeFox source tree, clone it to
-`device/xiaomi/ruan` (both products share it).
+`device/xiaomi/parrot`.
 
 ### 2. Stage the device binaries
 
@@ -178,9 +180,7 @@ NT36532 firmware.
 
 ```bash
 ./ci/prepare-device.sh
-PRODUCT=twrp_ruan ./ci/build-device.sh
-# or
-PRODUCT=twrp_dizi ./ci/build-device.sh
+PRODUCT=twrp_parrot ./ci/build-device.sh
 ./ci/package.sh
 ```
 
@@ -188,24 +188,33 @@ Or manually:
 
 ```bash
 source build/envsetup.sh
-lunch twrp_ruan-eng          # fox_12.1 / fox_14.1
-# lunch twrp_ruan-bp2a-eng   # fox_16.0
+lunch twrp_parrot-eng          # fox_12.1 / fox_14.1
+# lunch twrp_parrot-bp2a-eng   # fox_16.0
 mka adbd recoveryimage
 ```
 
-Output: `out/target/product/<device>/recovery.img`.
+Output: `out/target/product/parrot/recovery.img`. `./ci/package.sh` renames it
+and also builds the flashable zip:
+
+```
+OrangeFox-R12.0-parrot-<date>-UNOFFICIAL-<version>[-landscape].img
+OrangeFox-R12.0-parrot-<date>-UNOFFICIAL-<version>[-landscape].zip
+```
+
+The zip writes `recovery.img` to the recovery partition(s) with `dd`; it does
+not touch `boot`, `vendor_boot` or `vbmeta`.
 
 ### CI
 
-Run **Actions → OrangeFox Recovery → Run workflow** and choose the branch and
-devices. The matrix builds `ruan` and `dizi` one after the other and uploads
-`OrangeFox-R12.0-<device>-<date>-UNOFFICIAL-<version>.img` plus its `.sha256`.
+Run **Actions → OrangeFox Recovery → Run workflow** and choose the branch.
+There is one unified build for ruan and dizi. It uploads the `.img`, the
+flashable `.zip` and their `.sha256` files.
 The version comes from the `release_version` workflow input (default `1.0`,
 also settable as `RUAN_RELEASE_VERSION` for local builds). On a tag build the
 tag is used instead (`v2.5` becomes `2.5`). Set `landscape: true` to build the
 rotated UI (`RUAN_LANDSCAPE=true`).
 
-After a successful build the images are also attached to **Releases**:
+After a successful build the assets are also attached to **Releases**:
 
 - a tag push (`v*`) creates a release for that tag;
 - a manual or scheduled run recreates the rolling **`latest`** pre-release,
@@ -282,7 +291,7 @@ OrangeFox UI unless the patch in `patches/clyra-flip/` is applied.
 - **Touch/pen dead:** `adb shell cat /proc/bus/input/devices`, check that
   `nt36532_spi.ko` and `xiaomi_touch.ko` are in `/proc/modules`, and that
   `/vendor/firmware/novatek_ts_fw_{boe,csot}.bin` exist.
-- **UI stretched:** adjust `OF_SCREEN_H` in `fox_ruan.mk` (formula above).
+- **UI stretched:** adjust `OF_SCREEN_H` in `fox_parrot.mk` (formula above).
 - **OTG not mounting:** `adb shell dmesg | grep -i xhci`, then
   `ls -l /dev/block/usb_otg /sys/block`.
 - **Decryption fails:** make sure the ROM's KeyMint/Keymaster HAL matches the

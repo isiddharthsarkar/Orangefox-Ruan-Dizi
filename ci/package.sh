@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Collect the built recovery image, rename it and write a sha256 file.
+# Collect the built recovery image, rename it, build the flashable zip and
+# write sha256 files.
 #
 set -euo pipefail
 
@@ -21,12 +22,20 @@ fi
 
 NAME="OrangeFox-R12.0-${DEVICE}-$(date -u +%Y%m%d)-UNOFFICIAL-${RUAN_RELEASE_VERSION}${VARIANT_SUFFIX}.img"
 NAME="$(printf '%s' "$NAME" | tr ' /:' '___')"
+ZIP_NAME="${NAME%.img}.zip"
+
 cp "$IMG" "$DEST/$NAME"
 (cd "$DEST" && sha256sum "$NAME" > "$NAME.sha256")
 
+bash "$ROOT/ci/make-installer-zip.sh" "$DEST/$NAME" "$DEST/$ZIP_NAME"
+(cd "$DEST" && sha256sum "$ZIP_NAME" > "$ZIP_NAME.sha256")
+
 echo "I: packaged $DEST/$NAME"
+echo "I: packaged $DEST/$ZIP_NAME"
 if [ -n "${GITHUB_OUTPUT:-}" ]; then
     echo "artifact=$DEST/$NAME" >> "$GITHUB_OUTPUT"
     echo "artifact_name=$NAME" >> "$GITHUB_OUTPUT"
+    echo "zip_artifact=$DEST/$ZIP_NAME" >> "$GITHUB_OUTPUT"
+    echo "zip_name=$ZIP_NAME" >> "$GITHUB_OUTPUT"
 fi
 true

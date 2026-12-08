@@ -22,7 +22,7 @@ GENERATE_NOTES="${GENERATE_NOTES:-false}"
 RECREATE="${RECREATE:-false}"
 
 shopt -s nullglob
-files=("$ARTIFACT_DIR"/*.img "$ARTIFACT_DIR"/*.sha256)
+files=("$ARTIFACT_DIR"/*.img "$ARTIFACT_DIR"/*.zip "$ARTIFACT_DIR"/*.sha256)
 if [ ${#files[@]} -eq 0 ]; then
     echo "I: no artifacts in $ARTIFACT_DIR - nothing to publish"
     exit 0

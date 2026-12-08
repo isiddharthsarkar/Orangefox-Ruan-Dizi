@@ -16,22 +16,18 @@
 # limitations under the License.
 #
 
-# One product per hardware variant. Both share device/xiaomi/ruan.
+# One unified product: ruan (5G), dizi (WiFi) and their POCO rebrands are
+# the same SM7435 "parrot" hardware.
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/twrp_ruan.mk \
-    $(LOCAL_DIR)/twrp_dizi.mk
+    $(LOCAL_DIR)/twrp_parrot.mk
 
-# Product choices for every supported branch. The suffix is the platform
-# codename used by newer branches (ap2a for 14, bp2a for 16); 12.1 uses plain
-# -eng. ci/build-device.sh picks the right one for FOX_BRANCH.
+# The platform codename suffix is required by newer branches:
+#   12.1 -> twrp_parrot-eng
+#   14.1 -> twrp_parrot-ap2a-eng
+#   16.0 -> twrp_parrot-bp2a-eng
 COMMON_LUNCH_CHOICES := \
-    twrp_ruan-eng \
-    twrp_ruan-ap2a-eng \
-    twrp_ruan-bp2a-eng \
-    twrp_ruan-userdebug \
-    twrp_ruan-user \
-    twrp_dizi-eng \
-    twrp_dizi-ap2a-eng \
-    twrp_dizi-bp2a-eng \
-    twrp_dizi-userdebug \
-    twrp_dizi-user
+    twrp_parrot-eng \
+    twrp_parrot-ap2a-eng \
+    twrp_parrot-bp2a-eng \
+    twrp_parrot-userdebug \
+    twrp_parrot-user
