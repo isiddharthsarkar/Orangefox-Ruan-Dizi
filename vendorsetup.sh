@@ -38,27 +38,30 @@ fetch_sm84xx_common_repo() {
 		return 0
 	fi
 
-	if [ ! -d "$COMMON_PATH" ]; then
-		echo "I: Cloning $URL ($COMMON_BRANCH) to $COMMON_PATH ..."
-		git clone "$URL" -b "$COMMON_BRANCH" "$COMMON_PATH" || return 1
-	elif [ -d "$COMMON_PATH/.git" ]; then
-		local here="$PWD"
-		echo "I: $COMMON_PATH exists - updating ..."
-		cd "$COMMON_PATH" && git fetch origin "$COMMON_BRANCH" && git checkout "$COMMON_BRANCH"
-		cd "$here"
-	else
-		echo "I: $COMMON_PATH exists but is not a git checkout - leaving it alone"
+	# In a repo checkout sm84xx-common is already synced by the OrangeFox
+	# manifest. Never touch it with git - a failing fetch/checkout inside a
+	# sourced script would abort lunch under set -e.
+	if [ -d "$COMMON_PATH" ]; then
+		echo "I: $COMMON_PATH already present - using it"
+		return 0
 	fi
+
+	echo "I: Cloning $URL ($COMMON_BRANCH) to $COMMON_PATH ..."
+	if git clone "$URL" -b "$COMMON_BRANCH" "$COMMON_PATH"; then
+		return 0
+	fi
+	echo "W: could not clone sm84xx-common"
+	return 1
 }
 
 fox_get_target_device() {
 	local arg
-	for arg in "$@" "${BASH_ARGV[@]}"; do
+	for arg in "$@" ${BASH_ARGV[@]+"${BASH_ARGV[@]}"}; do
 		case "$arg" in
-			ruan|twrp_ruan*|dizi|twrp_dizi*)
+			ruan_dizi|twrp_ruan_dizi*|ruan|twrp_ruan*|dizi|twrp_dizi*)
 				for d in $FDEVICES; do
 					case "$arg" in
-						*"$d"*) FOX_BUILD_DEVICE="$d" ;;
+						*"$d"*) FOX_BUILD_DEVICE="$d"; break ;;
 					esac
 				done
 				;;
@@ -66,16 +69,16 @@ fox_get_target_device() {
 	done
 }
 
-if [ -z "$1" ] && [ -z "$FOX_BUILD_DEVICE" ]; then
+if [ -z "${1:-}" ] && [ -z "${FOX_BUILD_DEVICE:-}" ]; then
 	fox_get_target_device
 fi
 
-TARGET="${1:-$FOX_BUILD_DEVICE}"
+TARGET="${1:-${FOX_BUILD_DEVICE:-}}"
 
 TARGET_DEVICE=""
 for d in $FDEVICES; do
 	case "$TARGET" in
-		*"$d"*) TARGET_DEVICE="$d" ;;
+		*"$d"*) TARGET_DEVICE="$d"; break ;;
 	esac
 done
 
@@ -119,7 +122,11 @@ if [ -n "$TARGET_DEVICE" ]; then
 	export FOX_ENABLE_KERNELSU_NEXT_SUPPORT=1
 	export FOX_ENABLE_SUKISU_SUPPORT=1
 else
-	if [ -z "$FOX_BUILD_DEVICE" ] && [ -z "$BASH_SOURCE" ]; then
+	if [ -z "${FOX_BUILD_DEVICE:-}" ] && [ -z "${BASH_SOURCE:-}" ]; then
 		echo "I: This script requires bash. Not processing $(basename "$0")"
 	fi
 fi
+
+# This file is sourced by lunch. Always return success; a non-zero status
+# would abort the build under set -e.
+true
