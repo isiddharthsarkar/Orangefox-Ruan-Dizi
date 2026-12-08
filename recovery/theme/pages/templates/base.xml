@@ -258,23 +258,45 @@
 			<template name="navbar_back_classic"/>
 		</template>
         
-        <!-- Tablet split-pane right side: persistent live console -->
+        <!-- Tablet split-pane right side: frosted glass status strip + console card -->
         <template name="tablet_right_pane">
-			<fill color="%linecolor%">
-				<placement x="1080" y="84" w="2" h="1644"/>
+			<!-- Frosted glass status bar backdrop + hairline rim -->
+			<fill color="#7A141A28">
+				<placement x="0" y="0" w="2765" h="84"/>
+			</fill>
+			<fill color="#2EFFFFFF">
+				<placement x="0" y="84" w="2765" h="2"/>
 			</fill>
 
-			<fill color="%linecolor%">
-				<placement x="1082" y="84" w="1683" h="2"/>
+			<!-- Split divider -->
+			<fill color="#2EFFFFFF">
+				<placement x="1080" y="86" w="2" h="1642"/>
+			</fill>
+
+			<!-- Right-pane frosted glass console card + 2px glass rim -->
+			<fill color="#7A141A28">
+				<placement x="1104" y="104" w="1636" h="1598"/>
+			</fill>
+			<fill color="#2EFFFFFF">
+				<placement x="1104" y="104" w="1636" h="2"/>
+			</fill>
+			<fill color="#1AFFFFFF">
+				<placement x="1104" y="1700" w="1636" h="2"/>
+			</fill>
+			<fill color="#2EFFFFFF">
+				<placement x="1104" y="104" w="2" h="1598"/>
+			</fill>
+			<fill color="#1AFFFFFF">
+				<placement x="2738" y="104" w="2" h="1598"/>
 			</fill>
 
 			<console>
-				<placement x="1128" y="104" w="1588" h="1584"/>
+				<placement x="1132" y="124" w="1580" h="1558"/>
 				<condition var1="use_fixed_font" var2="0"/>
 			</console>
 
 			<console>
-				<placement x="1128" y="104" w="1588" h="1584"/>
+				<placement x="1132" y="124" w="1580" h="1558"/>
 				<condition var1="use_fixed_font" var2="1"/>
 				<font resource="fixed"/>
 			</console>
@@ -283,6 +305,10 @@
         <!-- Body (navbar+bg) -->
         <template name="body">
 			<background color="%background%"/>
+			<image>
+				<image resource="glass_bg"/>
+				<placement x="0" y="0" w="2765" h="1728"/>
+			</image>
 			<template name="keys"/>
 			<template name="navbar"/>
 			<template name="tablet_right_pane"/>
@@ -290,12 +316,20 @@
 		
 		<template name="body_nav">
 			<background color="%background%"/>
+			<image>
+				<image resource="glass_bg"/>
+				<placement x="0" y="0" w="2765" h="1728"/>
+			</image>
 			<template name="keys"/>
 			<template name="tablet_right_pane"/>
 		</template>
 		
 		<template name="body_key">
 			<background color="%background%"/>
+			<image>
+				<image resource="glass_bg"/>
+				<placement x="0" y="0" w="2765" h="1728"/>
+			</image>
 			<template name="keys"/>
 			<template name="keyboardtemplate"/>
 			<template name="navbar_home"/>
@@ -306,6 +340,10 @@
 		
 		<template name="body_num">
 			<background color="%background%"/>
+			<image>
+				<image resource="glass_bg"/>
+				<placement x="0" y="0" w="2765" h="1728"/>
+			</image>
 			<template name="keys"/>
 			<template name="keyboardnum"/>
 			<template name="navbar_home"/>
@@ -345,6 +383,10 @@
 
 		<template name="body_ct">
 			<background color="%background%"/>
+			<image>
+				<image resource="glass_bg"/>
+				<placement x="0" y="0" w="2765" h="1728"/>
+			</image>
 			<template name="keys"/>
 			<template name="statusbarinfo"/>
 			<template name="tablet_right_pane"/>
