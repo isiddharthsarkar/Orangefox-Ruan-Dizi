@@ -57,8 +57,6 @@ jobs:
       FOX_BUILD_DEVICE: ${{ inputs.device }}
       BUILD_TARGETS: ${{ inputs.build_targets }}
       RUAN_RELEASE_VERSION: ${{ inputs.release_version }}
-      # Place ccache on the runner's writable temporary filesystem.
-      CCACHE_DIR: ${{ runner.temp }}/.ccache
     steps:
       - name: Checkout device tree
         uses: actions/checkout@v7
@@ -71,6 +69,12 @@ jobs:
           git clone --depth 1 https://gitlab.com/OrangeFox/misc/scripts.git "$RUNNER_TEMP/orangefox-scripts"
           sudo bash "$RUNNER_TEMP/orangefox-scripts/setup/android_build_env.sh"
 
+      - name: Set ccache directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "CCACHE_DIR=$RUNNER_TEMP/.ccache" >> "$GITHUB_ENV"
+
       - name: ccache
         uses: actions/cache@v6
         with:
@@ -81,6 +85,7 @@ jobs:
             ccache-${{ inputs.device }}-
 
       - name: Ensure ccache directory is writable
+        shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$CCACHE_DIR"
