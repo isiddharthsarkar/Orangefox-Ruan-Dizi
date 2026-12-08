@@ -80,4 +80,4 @@ OF_BLOCK_OPERATIONS_AFTER_ROM_FLASH := 1
 # ---------------------------------------------------------------------------
 # Maintainer / about page
 # ---------------------------------------------------------------------------
-OF_MAINTAINER := Siddharth Sarkar (@isiddharthsarkar)
+OF_MAINTAINER := Siddharth Sarkar
