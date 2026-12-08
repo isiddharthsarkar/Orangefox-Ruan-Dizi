@@ -17,7 +17,9 @@ From `flashable/anykernel.sh` on Clyra-Flip `main`:
 2. Swaps in the Clyra-Flip `Image` if the recovery kernel is not already
    Clyra-Flip.
 3. Deletes `/vendor/lib/modules/1.1/*.ko` and writes a stub `modules.load`
-   ("Modules disabled for Clyra-Flip 6.6 kernel").
+   ("Modules disabled for Clyra-Flip 6.6 kernel"). Modules in versioned
+   directories (`/vendor/lib/modules/5.10`, `/6.6`) are not touched; a 6.6
+   kernel simply ignores the 5.10 set.
 4. Copies `init.recovery.clyra-flip.rc` into the ramdisk and imports it from
    `system/etc/init/hw/init.rc`.
 5. Rewrites `ro.product.*.device=dizi` to `parrot` in `default.prop` /
@@ -53,7 +55,7 @@ for the 100 MB recovery partition.
 |---|---|
 | Sets device to `parrot` | `TARGET_OTA_ASSERT_DEVICE` includes `parrot` |
 | Adds `/external_sd` if missing | Already declared (`mmcblk1p1`) - no duplicate |
-| Removes bundled `/vendor/lib/modules/1.1` | Fine: the 6.6 kernel has the drivers built in. Our staged modules are a fallback for other kernels. |
+| Removes bundled `/vendor/lib/modules/1.1` | Fine: our modules are versioned (`5.10/`, `6.6/`) and are not removed. A 6.6 kernel ignores the 5.10 directory. |
 | Adds `init.recovery.clyra-flip.rc` | Coexists with `init.recovery.qcom.rc`; duplicate `chmod`/`chown` lines are idempotent |
 | Sets `module.ignore_loads` | Our `init.recovery.qcom.rc` sets it too |
 | Rewrites `twres/ui.xml` to 2560x1600 | **Conflict** - see below |
@@ -103,4 +105,5 @@ adb shell cat /metadata/clyra/recheck.log
 adb shell grep -i scaling /tmp/recovery.log
 adb shell getprop ro.clyra.flip.version
 adb shell grep -c . /vendor/lib/modules/1.1/modules.load   # stub: comment only
+adb shell ls /vendor/lib/modules                            # 5.10 and/or 6.6
 ```

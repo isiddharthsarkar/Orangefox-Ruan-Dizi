@@ -61,9 +61,11 @@ PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(DEVICE_PATH)/recovery/root/,$(TARGET_COPY_OUT_RECOVERY)/root/)
 
 # Device kernel modules, touch firmware and other blobs staged by
-# scripts/fetch-prebuilts.sh. The module is only added when the staging
-# directory has been populated, so lunch still works on a fresh clone.
-ifneq ($(wildcard $(DEVICE_PATH)/prebuilt/vendor/lib/modules/1.1/*.ko),)
+# scripts/fetch-prebuilts.sh. Modules are kept per kernel version
+# (vendor/lib/modules/<major.minor>) so a 5.10 and a 6.6 set can coexist.
+# The module is only added when the staging area has been populated, so
+# lunch still works on a fresh clone.
+ifneq ($(wildcard $(DEVICE_PATH)/prebuilt/vendor/lib/modules/*/*.ko),)
 PRODUCT_PACKAGES += ruan_modules
 endif
 

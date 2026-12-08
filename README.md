@@ -22,7 +22,7 @@ problems and unreliable adb.
 | **Device** | Redmi Pad Pro / POCO Pad (`dizi`) · Redmi Pad Pro 5G / POCO Pad 5G (`ruan`) |
 | **Platform** | Qualcomm SM7435-AB Snapdragon 7s Gen 2 (`parrot`) |
 | **Recovery** | OrangeFox R12.0 (fox_12.1 by default; 14.1 and 16.0 supported by CI) |
-| **Kernel** | Linux 6.6 ([kernel_xiaomi_ruan-6.6](https://github.com/noble6/kernel_xiaomi_ruan-6.6), [Clyra-Flip](https://github.com/isiddharthsarkar/Clyra-Flip)) |
+| **Kernel** | Linux 5.10 (stock) or 6.6 ([kernel_xiaomi_ruan-6.6](https://github.com/noble6/kernel_xiaomi_ruan-6.6), [Clyra-Flip](https://github.com/isiddharthsarkar/Clyra-Flip)) |
 | **Device trees** | [device_xiaomi_ruan-6.6](https://github.com/noble6/device_xiaomi_ruan-6.6) · [device_xiaomi_ruan-kernel-6.6](https://github.com/noble6/device_xiaomi_ruan-kernel-6.6) · [vendor_xiaomi_ruan-6.6](https://github.com/noble6/vendor_xiaomi_ruan-6.6) |
 
 ### Device specifications
@@ -55,6 +55,7 @@ What changed relative to the previous R11.3 port:
 | **SD card** | The card slot is SDC2 (`8804000.sdhci`) and enumerates as **`mmcblk1`** (verified in kernel logs). `/external_sd` is declared in `twrp.flags` for `mmcblk1p1`, with exFAT handled by the kernel (`TW_NO_EXFAT_FUSE := true`). |
 | **ADB** | The Qualcomm USB gadget is configured by `init.recovery.usb.rc` from `sm84xx-common`, with `ro.recovery.usb.vid=18D1` and `ro.recovery.usb.adb.pid=4EE7`. The `a600000.ssusb` controller path is handled by the same init script the official garnet tree uses. |
 | **Old base** | Built from the current OrangeFox R12.0 sources (fox_12.1) instead of R11.3, on the official SM84xx common tree and the current SM7435 device tree. |
+| **Kernel support** | One image works with the stock 5.10 and with 6.6 kernels: modules are staged per kernel version (`vendor/lib/modules/<major.minor>`) and the load list contains both driver generations. See [docs/KERNEL-COMPAT.md](docs/KERNEL-COMPAT.md). |
 
 Legend: ✅ = configured and self-checked in CI · ⏳ = needs a flash on hardware.
 
@@ -102,6 +103,7 @@ build is never one giant job:
 │   ├── build-device.sh  package.sh  list-devices.sh
 ├── docs/about.html             # standalone about page
 ├── docs/FEATURES.md            # per-feature notes + validation checklist
+├── docs/KERNEL-COMPAT.md       # 5.10 and 6.6 support
 ├── docs/CLYRA-FLIP.md          # Clyra-Flip kernel compatibility
 ├── patches/clyra-flip/         # fixes to apply to the Clyra-Flip repo
 └── .github/
@@ -206,6 +208,11 @@ After a successful build the images are also attached to **Releases**:
 ---
 
 ## Notes
+
+The recovery boots the kernel from the `boot` partition and is built to work
+with both the stock 5.10 and the 6.6 kernels. Modules are staged per kernel
+version (`vendor/lib/modules/<major.minor>`), so one image serves both - see
+[docs/KERNEL-COMPAT.md](docs/KERNEL-COMPAT.md).
 
 ### Display
 

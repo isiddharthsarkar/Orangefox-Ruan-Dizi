@@ -7,6 +7,22 @@ checklist at the end.
 > Using the Clyra-Flip kernel? Read
 > [CLYRA-FLIP.md](CLYRA-FLIP.md) first. Its installer patches this recovery and
 > rewrites `twres/ui.xml` unless the patch in `patches/clyra-flip/` is applied.
+>
+> Kernel 5.10 vs 6.6: see [KERNEL-COMPAT.md](KERNEL-COMPAT.md).
+
+## Extra recovery features
+
+Besides the core recovery features this tree enables:
+
+- screenshots (`TW_INCLUDE_FB2PNG`, `TW_INCLUDE_JPEG`)
+- zstd support (`TW_INCLUDE_ZSTD`)
+- all partition tools and LP tools (`OF_ENABLE_ALL_PARTITION_TOOLS`,
+  `OF_ENABLE_LPTOOLS`)
+- USB storage button in the Mount menu (`OF_ENABLE_USB_STORAGE`)
+- FRP addon (`OF_ENABLE_FRP_ADDON`)
+- dmctl (`OF_USE_DMCTL`), LZ4 ramdisk compression
+- NTFS-3G, fastbootd, MTP, adb/sideload, extra languages
+- version-aware module staging for 5.10 and 6.6 kernels
 
 ## Display and rotation
 
@@ -150,5 +166,7 @@ Expected: `Successfully decrypted metadata encrypted data partition`.
 | 12 | Fastbootd | `fastboot devices` in fastbootd |
 | 13 | `RUAN_LANDSCAPE=true` build | Rotated UI; adjust touch flags if needed |
 | 14 | Flash Clyra-Flip zip over this recovery | `/metadata/clyra/recheck.log` shows 6.6.192-Clyra-Flip, 0 old modules, correct resolution |
+| 15 | Boot with the stock 5.10 kernel | Recovery starts; `/vendor/lib/modules/5.10` is used |
+| 16 | Boot with a 6.6 kernel | Recovery starts; built-in drivers, no module mismatch |
 
 Record the result per device (dizi / ruan) when validating.

@@ -4,14 +4,21 @@
 # scripts/fetch-prebuilts.sh resolves the dependencies of every entry with
 # modules.dep, so listing a top-level module is enough.
 #
-# msm_drm is the display driver. On this kernel it depends on the NT36532
-# touch driver, xiaomi_touch, the USB/dwc3 stack, PMIC glue and qseecom.
+# Some names only exist on one kernel generation (5.10 or 6.6); missing
+# entries are skipped. Modules are staged per kernel version, so the same
+# recovery works with either kernel.
+#
+# msm_drm is the display driver. On 6.6 it pulls in the NT36532 touch driver,
+# xiaomi_touch, the USB/dwc3 stack, PMIC glue and qseecom through modules.dep.
 msm_drm.ko
-# Explicit entries for the hardware this port fixes; harmless when already
-# pulled in by msm_drm.
+# Touch / pen (6.6 and 5.10 driver names)
 nt36532_spi.ko
+nt36xxx-spi.ko
 xiaomi_touch.ko
+# Crypto / decryption
 qseecom-mod.ko
+qseecom_dlkm.ko
+# USB / OTG
 dwc3-msm.ko
 # Battery / charging UI
 qti_battery_charger_main.ko

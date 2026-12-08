@@ -94,6 +94,9 @@ TW_INCLUDE_NTFS_3G := true
 TW_INCLUDE_REPACKTOOLS := true
 TW_INCLUDE_LIBRESETPROP := true
 TW_INCLUDE_RESETPROP := true
+TW_INCLUDE_FB2PNG := true
+TW_INCLUDE_ZSTD := true
+TW_INCLUDE_JPEG := true
 TW_EXCLUDE_APEX := true
 TW_EXTRA_LANGUAGES := true
 TW_USE_TOOLBOX := true
@@ -134,13 +137,24 @@ BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 100663296
 # ---------------------------------------------------------------------------
 # Kernel modules loaded by recovery
 # ---------------------------------------------------------------------------
-# msm_drm pulls in the touch, USB, PMIC and qseecom dependencies through
-# modules.dep. The explicit entries document the modules that matter for the
-# hardware this port fixes (display, pen, OTG, decryption).
-TW_LOAD_VENDOR_MODULES := "msm_drm.ko msm_kgsl.ko nt36532_spi.ko xiaomi_touch.ko \
-qseecom-mod.ko dwc3-msm.ko phy-msm-ssusb-qmp.ko phy-msm-snps-hs.ko usb_bam.ko \
+# The recovery boots whatever kernel is in the boot partition, so the list is
+# the union of the 5.10 and 6.6 module names used by this platform. The loader
+# skips names that the running kernel does not have.
+#
+# Modules staged in prebuilt/vendor/lib/modules/<major.minor>/ are picked from
+# the matching directory; anything else is loaded from the installed ROM's
+# vendor_boot / vendor_dlkm ramdisks.
+TW_LOAD_VENDOR_MODULES := "\
+msm_drm.ko msm_kgsl.ko \
+nt36532_spi.ko nt36xxx-spi.ko nt36xxx-i2c.ko xiaomi_touch.ko \
+focaltech_touch.ko focaltech_fts.ko \
+qseecom-mod.ko qseecom_dlkm.ko \
+dwc3-msm.ko phy-msm-ssusb-qmp.ko phy-msm-snps-hs.ko usb_bam.ko \
+usb_f_gsi.ko usb_f_diag.ko usb_f_cdev.ko usb_f_qdss.ko \
 altmode-glink.ko ucsi_glink.ko pmic_glink.ko fsa4480-i2c.ko \
-qti_battery_charger_main.ko"
+qti_battery_charger_main.ko \
+cnss2.ko cnss_prealloc.ko cnss_utils.ko cnss_nl.ko mi_cnss_statistic.ko \
+cnss_plat_ipc_qmi_svc.ko wlan_firmware_service.ko qca_cld3_qca6750.ko"
 TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
 
 # WiFi is handled by the installed ROM, not by this recovery build.
