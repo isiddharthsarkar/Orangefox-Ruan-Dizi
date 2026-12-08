@@ -17,7 +17,9 @@ else
     if [ ! -d "$FOX_ROOT/sync/.git" ]; then
         git clone https://gitlab.com/OrangeFox/sync.git "$FOX_ROOT/sync"
     fi
-    "$FOX_ROOT/sync/orangefox_sync.sh" --branch "$FOX_BRANCH" --path "$FOX_SOURCE"
+    # orangefox_sync.sh uses $PWD as its base directory for the manifest
+    # patches, so it must run from inside the sync checkout.
+    (cd "$FOX_ROOT/sync" && ./orangefox_sync.sh --branch "$FOX_BRANCH" --path "$FOX_SOURCE")
 fi
 
 echo "FOX_SOURCE=$FOX_SOURCE"
