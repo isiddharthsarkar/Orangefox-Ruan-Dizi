@@ -74,7 +74,7 @@ jobs:
       - name: ccache
         uses: actions/cache@v6
         with:
-          path: ${{ env.RUNNER_TEMP }}/.ccache
+          path: /home/runner/.ccache
           key: ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-${{ github.sha }}
           restore-keys: |
             ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-
