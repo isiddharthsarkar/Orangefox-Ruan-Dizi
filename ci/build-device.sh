@@ -22,6 +22,9 @@ fi
 # errexit/nounset off while sourcing it and while running lunch, then verify
 # that lunch actually selected our product.
 set +eu
+# Export FOX_BUILD_DEVICE so vendorsetup.sh runs its device setup (including
+# fetching sm84xx-common) when build/envsetup.sh sources it without arguments.
+export FOX_BUILD_DEVICE="${FOX_BUILD_DEVICE:-$DEVICE}"
 # shellcheck disable=SC1091
 source build/envsetup.sh
 

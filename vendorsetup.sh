@@ -38,18 +38,16 @@ fetch_sm84xx_common_repo() {
 		return 0
 	fi
 
-	# In a repo checkout sm84xx-common is synced by the OrangeFox manifest.
-	# Only trust it if BoardConfigCommon.mk is really there: repo sync can
-	# leave an empty project dir when a project fails to fetch.
+	# sm84xx-common is ensured by ci/prepare-device.sh before lunch. Just
+	# verify it's present with BoardConfigCommon.mk.
 	if [ -f "$COMMON_PATH/BoardConfigCommon.mk" ]; then
 		echo "I: $COMMON_PATH already present - using it"
 		return 0
 	fi
 
-	# Remove any stale/empty project dir left by a failed repo sync.
-	rm -rf "$COMMON_PATH"
-
+	# Fallback: clone if prepare-device.sh didn't run (manual lunch).
 	echo "I: Cloning $URL ($COMMON_BRANCH) to $COMMON_PATH ..."
+	rm -rf "$COMMON_PATH"
 	if git clone "$URL" -b "$COMMON_BRANCH" "$COMMON_PATH"; then
 		return 0
 	fi
