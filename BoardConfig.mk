@@ -111,7 +111,7 @@ TW_EXTRA_LANGUAGES := true
 TW_USE_TOOLBOX := true
 TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
 TW_HAS_EDL_MODE := true
-TW_DEVICE_VERSION := Ruan-Dizi-v.1.1
+TW_DEVICE_VERSION := Ruan-Dizi-$(or $(RUAN_RELEASE_VERSION),v1.0.0)
 
 # Internal storage is /data/media (emulated), like the stock ROM.
 RECOVERY_SDCARD_ON_DATA := true

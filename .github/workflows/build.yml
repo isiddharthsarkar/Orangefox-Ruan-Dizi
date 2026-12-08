@@ -19,9 +19,9 @@ on:
         type: string
         default: 'adbd recoveryimage'
       release_version:
-        description: Version appended to the image name (after UNOFFICIAL)
+        description: Version tag (auto = v1.0.0, v1.0.1, ... or set explicit tag)
         type: string
-        default: 'v.1.1'
+        default: 'auto'
       runner:
         description: Runner label (larger/self-hosted runner for fox_14.1/16.0)
         type: string
@@ -60,10 +60,21 @@ jobs:
           branch="${BRANCH_INPUT:-12.1}"
           targets="${TARGETS_INPUT:-adbd recoveryimage}"
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
-            # A tag release uses the tag as the release version (v2.5 -> 2.5).
-            version="${GITHUB_REF_NAME#v}"
+            version="$GITHUB_REF_NAME"
+          elif [[ -z "${VERSION_INPUT:-}" || "${VERSION_INPUT}" == "auto" ]]; then
+            latest_tag="$(git ls-remote --tags --refs origin 'v[0-9]*.[0-9]*.[0-9]*' \
+              | awk -F/ '{print $NF}' \
+              | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' \
+              | sort -V \
+              | tail -n 1 || true)"
+            if [[ -n "$latest_tag" ]]; then
+              IFS='.' read -r major minor patch <<< "${latest_tag#v}"
+              version="v${major}.${minor}.$((patch + 1))"
+            else
+              version="v1.0.0"
+            fi
           else
-            version="${VERSION_INPUT:-v.1.1}"
+            version="${VERSION_INPUT}"
           fi
           echo "matrix=$(./ci/list-devices.sh --json)" >> "$GITHUB_OUTPUT"
           echo "fox_branch=$branch" >> "$GITHUB_OUTPUT"
@@ -119,16 +130,12 @@ jobs:
           set -euo pipefail
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
             export RELEASE_TAG="$GITHUB_REF_NAME"
-            export RELEASE_TITLE="OrangeFox $GITHUB_REF_NAME"
-            export PRERELEASE=false
-            export GENERATE_NOTES=true
-            export RECREATE=false
           else
-            export RELEASE_TAG="latest"
-            export RELEASE_TITLE="Latest OrangeFox build (fox_$FOX_BRANCH, $RELEASE_VERSION)"
-            export PRERELEASE=true
-            export GENERATE_NOTES=false
-            export RECREATE=true
+            export RELEASE_TAG="$RELEASE_VERSION"
             export RELEASE_TARGET="$GITHUB_SHA"
           fi
+          export RELEASE_TITLE="OrangeFox $RELEASE_TAG"
+          export PRERELEASE=false
+          export GENERATE_NOTES=true
+          export RECREATE=false
           ./ci/publish-release.sh

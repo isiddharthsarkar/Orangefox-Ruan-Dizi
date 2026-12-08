@@ -28,7 +28,7 @@ on:
       release_version:
         description: Version appended to the image name (after UNOFFICIAL)
         required: false
-        default: 'v.1.1'
+        default: 'v1.0.0'
         type: string
       runner:
         description: Runner label (use a larger/self-hosted runner for fox_14.1/16.0)
