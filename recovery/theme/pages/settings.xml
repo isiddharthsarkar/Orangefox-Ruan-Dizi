@@ -977,6 +977,7 @@
 			</fill>
 
 			<template name="body"/>
+			<template name="statusbarinfo"/>
 
 			<button style="actionbar">
 				<condition var1="tw_busy" var2="0"/>
@@ -993,25 +994,25 @@
 
 			<text>
 				<font resource="about" color="%text%"/>
-				<placement x="%about_txt_x%" y="%about_logo_y%"/>
+				<placement x="%about_logo_x%" y="540"/>
 				<text>OrangeFox Recovery</text>
 			</text>
 			
 			<text>
 				<font resource="orangefont" color="%text%"/>
-				<placement x="%about_txt_x%" y="%about_txt2_y%"/>
+				<placement x="%about_logo_x%" y="630"/>
 				<text>{@version}: %fox_actual_build%</text>
 			</text>
 
 			<text>
 				<font resource="orangefont" color="%text%"/>
-				<placement x="%about_txt_x%" y="%about_txt3_y%"/>
+				<placement x="%about_logo_x%" y="690"/>
 				<text>{@build_type}: %fox_build_type1%</text>
 			</text>
 
 			<text>
 				<font resource="orangefont" color="%text%"/>
-				<placement x="%about_txt_x%" y="%about_txt4_y%"/>
+				<placement x="%about_logo_x%" y="750"/>
 				<text>{@abt_device}: %fox_compatibility_fox_device%</text>
 			</text>
 			
@@ -1046,7 +1047,7 @@
 				<condition var1="of_maintainer" op="!=" var2="3"/>
 				<condition var1="of_maintainer" op="!=" var2="2"/>
 				<condition var1="of_maintainer" op="!=" var2="1"/>
-				<placement x="752" y="%card4_btn_y%"/>
+				<placement x="%about_logo_x%" y="840"/>
 				<text>{@more}</text>
 				<action function="set">credits_page=0</action>
 				<action function="page">about_credits</action>
@@ -1067,6 +1068,7 @@
 		
 		<page name="about_credits">
 			<template name="body"/>
+			<template name="statusbarinfo"/>
 			
 			<listbox style="textbox">
 				<condition var1="credits_page" var2="0"/>
