@@ -47,3 +47,15 @@ if [ -d "$ROOT/recovery/theme" ] && [ -d "$THEME_DEST" ]; then
     cp -rf "$ROOT/recovery/theme/." "$THEME_DEST/"
     echo "I: tablet split-pane UI overlay applied to $THEME_DEST"
 fi
+
+if [ -d "$ROOT/patches/recovery" ] && [ -d "$FOX_SOURCE/bootable/recovery/.git" ]; then
+    for p in "$ROOT/patches/recovery/"*.patch; do
+        [ -f "$p" ] || continue
+        if git -C "$FOX_SOURCE/bootable/recovery" apply --reverse --check "$p" >/dev/null 2>&1; then
+            echo "I: recovery patch already applied: $(basename "$p")"
+        else
+            git -C "$FOX_SOURCE/bootable/recovery" apply "$p"
+            echo "I: applied recovery patch: $(basename "$p")"
+        fi
+    done
+fi

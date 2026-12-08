@@ -1,0 +1,23 @@
+diff --git a/data.cpp b/data.cpp
+index 1d995b7..3897a1b 100755
+--- a/data.cpp
++++ b/data.cpp
+@@ -1525,6 +1525,18 @@ int DataManager::GetMagicValue(const string& varName, string& value)
+ 		value = tmp;
+ 		return 0;
+ 	}
++	else if (varName == "tw_time_full")
++	{
++		char tmp[96];
++		time_t now = time(0);
++		struct tm *current = localtime(&now);
++		if (current)
++			strftime(tmp, sizeof(tmp), "%I:%M:%S %p  -  %A, %d %B %Y", current);
++		else
++			tmp[0] = '\0';
++		value = tmp;
++		return 0;
++	}
+ 	else if (varName == "tw_cpu_temp")
+ 	{
+ 		int tw_no_cpu_temp;

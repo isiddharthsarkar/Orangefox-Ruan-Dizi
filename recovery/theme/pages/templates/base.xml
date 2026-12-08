@@ -258,32 +258,23 @@
 			<template name="navbar_back_classic"/>
 		</template>
         
-        <!-- Tablet split-pane right side: persistent live console & status -->
+        <!-- Tablet split-pane right side: persistent live console -->
         <template name="tablet_right_pane">
 			<fill color="%linecolor%">
-				<placement x="1080" y="0" w="2" h="%screen_h%"/>
-			</fill>
-
-			<fill color="%cards_bg%">
-				<placement x="1082" y="0" w="1683" h="96"/>
+				<placement x="1080" y="84" w="2" h="1644"/>
 			</fill>
 
 			<fill color="%linecolor%">
-				<placement x="1082" y="96" w="1683" h="2"/>
+				<placement x="1082" y="84" w="1683" h="2"/>
 			</fill>
 
-			<text style="text_ab_subtitle">
-				<placement x="2715" y="48" placement="3"/>
-				<text>{@cpu_temp}  |  %tw_battery_charge%</text>
-			</text>
-
 			<console>
-				<placement x="1128" y="120" w="1588" h="1568"/>
+				<placement x="1128" y="104" w="1588" h="1584"/>
 				<condition var1="use_fixed_font" var2="0"/>
 			</console>
 
 			<console>
-				<placement x="1128" y="120" w="1588" h="1568"/>
+				<placement x="1128" y="104" w="1588" h="1584"/>
 				<condition var1="use_fixed_font" var2="1"/>
 				<font resource="fixed"/>
 			</console>
@@ -363,7 +354,7 @@
         <template name="status_bg">			
 			<fill color="#000000">
 				<condition var1="hide_notch" var2="1"/>
-				<placement x="0" y="0" w="%screen_w%" h="%status_h%"/>
+				<placement x="0" y="0" w="2765" h="%status_h%"/>
 			</fill>
 		</template>
 
