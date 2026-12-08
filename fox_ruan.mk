@@ -21,15 +21,24 @@
 # ---------------------------------------------------------------------------
 # Screen
 # ---------------------------------------------------------------------------
-# OrangeFox lays out its theme in a 1080-wide coordinate space, so the
-# logical height is: native height * 1080 / native width.
+# OrangeFox lays out its theme in a 1080-wide coordinate space (the theme's
+# screen_w is a fixed 1080 in twres/resources/vars.xml), and TWRP scales the
+# whole theme up to the framebuffer. 1080 is therefore a design width, not the
+# output resolution: the rendered image is the full 1600x2560 panel.
+#
+# For a uniform scale the logical height must be:
+#   native_height * 1080 / native_width
 #
 # The NT36532 panel is natively 1600x2560 (portrait):
-#   2560 * 1080 / 1600 = 1728
+#   2560 * 1080 / 1600 = 1728   -> scale 1600/1080 = 1.4815 on both axes
 #
-# With RUAN_LANDSCAPE=true the UI is rotated 90 degrees, so the logical
-# canvas becomes 2560x1600:
-#   1600 * 1080 / 2560 = 675
+# With RUAN_LANDSCAPE=true the UI is rotated 90 degrees (framebuffer
+# 2560x1600):
+#   1600 * 1080 / 2560 = 675    -> scale 2560/1080 = 2.3704 on both axes
+#
+# Do NOT set the theme resolution to the panel size: the theme's layouts are
+# authored for 1080 and would no longer fill the screen (or, with a
+# 2560x1600 resolution, would be scaled non-uniformly and distorted).
 RUAN_LANDSCAPE ?= false
 ifeq ($(RUAN_LANDSCAPE),true)
 OF_SCREEN_H := 675
