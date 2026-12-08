@@ -28,6 +28,11 @@
 
 import /init.recovery.qcom_decrypt.rc
 
+on early-init
+    # The installed 6.6 kernel cannot load the stock 5.10 vendor modules.
+    # Clyra-Flip's recovery init sets the same property.
+    setprop module.ignore_loads 1
+
 on init
     start boot-hal-1-2
 

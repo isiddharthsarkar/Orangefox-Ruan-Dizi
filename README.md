@@ -22,7 +22,7 @@ problems and unreliable adb.
 | **Device** | Redmi Pad Pro / POCO Pad (`dizi`) · Redmi Pad Pro 5G / POCO Pad 5G (`ruan`) |
 | **Platform** | Qualcomm SM7435-AB Snapdragon 7s Gen 2 (`parrot`) |
 | **Recovery** | OrangeFox R12.0 (fox_12.1 by default; 14.1 and 16.0 supported by CI) |
-| **Kernel** | Linux 6.6 ([kernel_xiaomi_ruan-6.6](https://github.com/noble6/kernel_xiaomi_ruan-6.6)) |
+| **Kernel** | Linux 6.6 ([kernel_xiaomi_ruan-6.6](https://github.com/noble6/kernel_xiaomi_ruan-6.6), [Clyra-Flip](https://github.com/isiddharthsarkar/Clyra-Flip)) |
 | **Device trees** | [device_xiaomi_ruan-6.6](https://github.com/noble6/device_xiaomi_ruan-6.6) · [device_xiaomi_ruan-kernel-6.6](https://github.com/noble6/device_xiaomi_ruan-kernel-6.6) · [vendor_xiaomi_ruan-6.6](https://github.com/noble6/vendor_xiaomi_ruan-6.6) |
 
 ### Device specifications
@@ -101,6 +101,9 @@ build is never one giant job:
 │   ├── config.sh  sync-sources.sh  prepare-device.sh
 │   ├── build-device.sh  package.sh  list-devices.sh
 ├── docs/about.html             # standalone about page
+├── docs/FEATURES.md            # per-feature notes + validation checklist
+├── docs/CLYRA-FLIP.md          # Clyra-Flip kernel compatibility
+├── patches/clyra-flip/         # fixes to apply to the Clyra-Flip repo
 └── .github/
     ├── actions/free-disk-space/
     └── workflows/
@@ -257,6 +260,12 @@ When debugging, check `adb shell logcat | grep -Ei 'keymint|keymaster|qseecom|ga
 
 ### Troubleshooting
 
+Per-feature details and the hardware validation checklist are in
+[docs/FEATURES.md](docs/FEATURES.md). If you use the Clyra-Flip kernel, read
+[docs/CLYRA-FLIP.md](docs/CLYRA-FLIP.md) as well: its installer patches the
+recovery partition and rewrites `twres/ui.xml` in a way that distorts the
+OrangeFox UI unless the patch in `patches/clyra-flip/` is applied.
+
 - **Touch/pen dead:** `adb shell cat /proc/bus/input/devices`, check that
   `nt36532_spi.ko` and `xiaomi_touch.ko` are in `/proc/modules`, and that
   `/vendor/firmware/novatek_ts_fw_{boe,csot}.bin` exist.
@@ -272,6 +281,7 @@ When debugging, check `adb shell logcat | grep -Ei 'keymint|keymaster|qseecom|ga
 
 - [OrangeFox Recovery Project](https://orangefox.tech) and the TWRP team
 - [noble6](https://github.com/noble6) for the SM7435 device, kernel and vendor trees
+- [isiddharthsarkar](https://github.com/isiddharthsarkar) for the Clyra-Flip kernel
 - The official OrangeFox `garnet` device tree and `sm84xx-common` (same SoC family)
 - The original R11.3 port this replaces
 - The NT36532 / Xiaomi touch work in `device_xiaomi_ruan-6.6`

@@ -36,7 +36,7 @@ endif
 # ---------------------------------------------------------------------------
 # Device identity
 # ---------------------------------------------------------------------------
-TARGET_OTA_ASSERT_DEVICE := ruan,dizi,Redmi Pad Pro,Redmi Pad Pro 5G,POCO Pad,POCO Pad 5G
+TARGET_OTA_ASSERT_DEVICE := ruan,dizi,parrot,Redmi Pad Pro,Redmi Pad Pro 5G,POCO Pad,POCO Pad 5G
 TARGET_BOARD_PLATFORM := parrot
 TARGET_BOOTLOADER_BOARD_NAME := parrot
 BOARD_VENDOR := xiaomi

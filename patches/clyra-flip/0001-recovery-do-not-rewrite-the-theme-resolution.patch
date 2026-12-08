@@ -1,0 +1,26 @@
+diff --git a/flashable/anykernel.sh b/flashable/anykernel.sh
+index b4cf25c..09e7465 100644
+--- a/flashable/anykernel.sh
++++ b/flashable/anykernel.sh
+@@ -208,10 +208,6 @@ else
+     fi
+     # clyra-flip init missing?
+     [ -f "$RAMDISK/init.recovery.clyra-flip.rc" ] || RD_NEEDS=1
+-    # screen not set to the tablet resolution?
+-    if [ -f "$RAMDISK/twres/ui.xml" ] && ! grep -q 'width="2560"' "$RAMDISK/twres/ui.xml"; then
+-      RD_NEEDS=1
+-    fi
+     # device naming still dizi?
+     grep -qE '^ro\.product\.[a-z_]*\.device=dizi$' "$RAMDISK/default.prop" "$RAMDISK/prop.default" 2>/dev/null && RD_NEEDS=1
+     # init.rc does not import the clyra-flip init?
+@@ -253,10 +249,6 @@ else
+       done
+       ui_print "Recovery device naming set to parrot (RUAN + DIZI)"
+     fi
+-    if [ -f "$RAMDISK/twres/ui.xml" ] && ! grep -q 'width="2560"' "$RAMDISK/twres/ui.xml"; then
+-      sed -i 's|<resolution width="1080" height="1920" />|<resolution width="2560" height="1600" />|' "$RAMDISK/twres/ui.xml" 2>/dev/null || true
+-      ui_print "Recovery screen set to 2560x1600 (tablet)"
+-    fi
+     if [ -f "$RAMDISK/system/etc/twrp.flags" ] && ! grep -q "external_sd" "$RAMDISK/system/etc/twrp.flags" 2>/dev/null; then
+       sed -i '/# Removable storage/a /external_sd\tvfat\t/dev/block/mmcblk1p1\t\tflags=fsflags=utf8;display="SD Card";storage;wipeingui;removable' "$RAMDISK/system/etc/twrp.flags" 2>/dev/null || true
+       ui_print "SD card entry added to recovery"
