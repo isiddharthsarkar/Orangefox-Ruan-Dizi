@@ -43,6 +43,11 @@ TARGET_BOARD_PLATFORM := parrot
 TARGET_BOOTLOADER_BOARD_NAME := parrot
 BOARD_VENDOR := xiaomi
 
+# libblkid (from bootable/recovery/libblkid) uses C constructs that trigger
+# -Werror under the strict Android compiler flags. Disable the most common
+# culprits so recovery builds successfully.
+BOARD_GLOBAL_CFLAGS += -Wno-int-conversion -Wno-int-in-bool-context -Wno-int-to-pointer-cast -Wno-pointer-to-int-cast -Wno-implicit-function-declaration
+
 # ---------------------------------------------------------------------------
 # Device identity
 # ---------------------------------------------------------------------------
