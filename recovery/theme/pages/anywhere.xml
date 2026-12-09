@@ -11,7 +11,7 @@
 				<condition var1="lock_action" var2="1"/>
 				<condition var1="clock_style" var2="0"/>
 				<image resource="unlock_icon"/>
-				<placement x="%center_x%" y="%center_y%" placement="4"/>
+				<placement x="1680" y="%center_y%" placement="4"/>
 				<action function="togglebacklight"/>
 			</button>
 
@@ -19,13 +19,13 @@
 				<condition var1="lock_action" var2="0"/>
 				<condition var1="clock_style" var2="0"/>
 				<image resource="unlock_icon"/>
-				<placement x="%center_x%" y="%center_y%" placement="4"/>
+				<placement x="1680" y="%center_y%" placement="4"/>
 			</image>
 
 			<text color="%text%">
 				<condition var1="clock_style" var2="1"/>
 				<font resource="clock"/>
-				<placement x="%center_x%" y="%row2_2_y%" placement="4"/>
+				<placement x="1680" y="%row2_2_y%" placement="4"/>
 				<text>%tw_time%</text>
 			</text>
 
@@ -33,21 +33,21 @@
 				<condition var1="clock_style" var2="1"/>
 				<condition var1="lock_info" var2="1"/>
 				<font resource="info"/>
-				<placement x="%center_x%" y="%row3_2_y%" placement="4"/>
+				<placement x="1680" y="%row3_2_y%" placement="4"/>
 				<text>{@cpu_temp} | %tw_battery_charge%</text>
 			</text>
 
 			<text style="text_body1_dark">
 				<condition var1="lock_btn" var2="0"/>
 				<condition var1="real_gestures_enable" var2="1"/>
-				<placement x="%center_x%" y="%slider_y_l%" placement="5"/>
+				<placement x="1680" y="%slider_y_l%" placement="5"/>
 				<text>{@swipe_up_to_unlock}</text>
 			</text>
 
 			<gesture>
 				<condition var1="lock_btn" var2="0"/>
 				<condition var1="real_gestures_enable" var2="1"/>
-				<placement x="0" y="%unlock_gest_y%" w="%screen_w%" h="144"/>
+				<placement x="0" y="%unlock_gest_y%" w="3360" h="144"/>
 				<fill color="#00000000"/>
 				<settings side="0" sense="300" />
 				<action function="overlay"/>
@@ -56,21 +56,21 @@
 			<text style="caption">
 				<condition var1="lock_btn" var2="0"/>
 				<condition var1="real_gestures_enable" op="!=" var2="1"/>
-				<placement x="%center_x%" y="%slider_text_y_l%" placement="5"/>
+				<placement x="1680" y="%slider_text_y_l%" placement="5"/>
 				<text>{@swipe_to_unlock}</text>
 			</text>
 
 			<slider style="slider_action">
 				<condition var1="lock_btn" var2="0"/>
 				<condition var1="real_gestures_enable" op="!=" var2="1"/>
-				<placement x="%center_x%" y="%slider_y_l%" placement="5"/>
+				<placement x="1680" y="%slider_y_l%" placement="5"/>
 				<action function="overlay"/>
 			</slider>
 
 
 			<button style="btn_raised_hl">
 				<condition var1="lock_btn" var2="1"/>
-				<placement x="%center_x%" y="%slider_y%" placement="4"/>
+				<placement x="1680" y="%slider_y%" placement="4"/>
 				<text>{@lockscreen_unlock}</text>
 				<action function="overlay"/>
 			</button>
