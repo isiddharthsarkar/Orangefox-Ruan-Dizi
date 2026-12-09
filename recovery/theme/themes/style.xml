@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <recovery>
 	<resources>
-		<image name="bolt" filename="SVG/Icons/bolt.svg" retainaspect="1" scale="1.00" tint="#FFFFFF"/>
+		<image name="bolt" filename="SVG/Icons/bolt.svg" retainaspect="1" scale="1.00" tint="#FFA244"/>
 
 		<!-- Battery -->
 		<image name="battery100" filename="Default/Battery/battery100" retainaspect="1"/>
