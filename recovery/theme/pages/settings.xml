@@ -967,7 +967,7 @@
 
 			<image>
 				<image resource="logo_about"/>
-				<placement x="%about_logo_x%" y="360" placement="2"/>
+				<placement x="%about_logo_x%" y="495" placement="2"/>
 			</image>
 
 			<button style="actionbar">
