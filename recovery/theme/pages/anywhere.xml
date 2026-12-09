@@ -395,30 +395,19 @@
 				<placement x="1392" y="446" w="306" h="2"/>
 			</fill>
 			<button>
-				<condition var1="qs_bt_on" var2="1"/>
-				<placement x="1392" y="446" w="306" h="160"/>
-				<fill color="#33ED7002"/>
-				<action function="set">qs_bt_on=0</action>
-			</button>
-			<button>
-				<condition var1="qs_bt_on" op="!=" var2="1"/>
 				<placement x="1392" y="446" w="306" h="160"/>
 				<fill color="#00000000"/>
-				<action function="set">qs_bt_on=1</action>
+				<action function="overlay"/>
+				<action function="set">tw_action_param=fastboot</action>
+				<action function="page">rebootcheckoverlay</action>
 			</button>
 			<text style="text_body1">
 				<placement x="1420" y="484"/>
-				<text>Bluetooth</text>
+				<text>Fastbootd</text>
 			</text>
 			<text style="caption">
-				<condition var1="qs_bt_on" var2="1"/>
 				<placement x="1420" y="540"/>
-				<text>No recovery stack</text>
-			</text>
-			<text style="caption">
-				<condition var1="qs_bt_on" op="!=" var2="1"/>
-				<placement x="1420" y="540"/>
-				<text>Off</text>
+				<text>Userspace fastboot</text>
 			</text>
 
 			<fill color="#7A242D42">
@@ -428,30 +417,19 @@
 				<placement x="1722" y="446" w="306" h="2"/>
 			</fill>
 			<button>
-				<condition var1="qs_sim_on" var2="1"/>
-				<placement x="1722" y="446" w="306" h="160"/>
-				<fill color="#33ED7002"/>
-				<action function="set">qs_sim_on=0</action>
-			</button>
-			<button>
-				<condition var1="qs_sim_on" op="!=" var2="1"/>
 				<placement x="1722" y="446" w="306" h="160"/>
 				<fill color="#00000000"/>
-				<action function="set">qs_sim_on=1</action>
+				<action function="overlay"/>
+				<action function="set">tw_action_param=edl</action>
+				<action function="page">rebootcheckoverlay</action>
 			</button>
 			<text style="text_body1">
 				<placement x="1750" y="484"/>
-				<text>Mobile Data</text>
+				<text>EDL Mode</text>
 			</text>
 			<text style="caption">
-				<condition var1="qs_sim_on" var2="1"/>
 				<placement x="1750" y="540"/>
-				<text>No SIM stack</text>
-			</text>
-			<text style="caption">
-				<condition var1="qs_sim_on" op="!=" var2="1"/>
-				<placement x="1750" y="540"/>
-				<text>Off</text>
+				<text>9008 download</text>
 			</text>
 
 			<!-- Row 3: Save Logs | Screenshot | Reboot | Settings -->
