@@ -488,6 +488,7 @@
 		
 		<!-- Keyboard -->
 		<variable name="keyboard_y" value="%screen_h%-788"/>
+		<variable name="keyboard_left_y" value="%screen_h%-644"/>
 		<variable name="keyboard_terminal_y" value="%screen_h%-884"/>
 		<variable name="keyboard_num_y" value="%screen_h%-900"/>
 		<variable name="keyboard_term_num_y" value="%screen_h%-992"/>

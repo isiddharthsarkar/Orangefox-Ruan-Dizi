@@ -64,7 +64,7 @@
 			
 			<keyboard>
 				<condition var1="tw_hide_kb" var2="0"/>
-				<placement x="0" y="%keyboard_y%"/>
+				<placement x="0" y="%keyboard_left_y%"/>
 				<background color="%keyboard_bg%"/>
 				<key-alphanumeric color="%keyboard_bg%" font="keylabel" textcolor="%text%"/>
 				<key-other color="%keyboard_bg%" font="keylabel-bold" textcolor="%text_light%"/>
@@ -112,17 +112,12 @@
 					<keylabel key="0:layout3" text="?123"/>
 				</layout4>
 			</keyboard>
-
-			<fill color="%keyboard_bg%">
-				<condition var1="tw_hide_kb" var2="0"/>
-				<placement x="0" y="%row_nav_y%" w="%screen_w%" h="%nav_h%"/>
-			</fill>
 		</template>
 		
 		<template name="keyboardnum">
 			<keyboard>
 				<condition var1="tw_hide_kb" var2="0"/>
-				<placement x="0" y="%keyboard_y%"/>
+				<placement x="0" y="%keyboard_left_y%"/>
 				<background color="%keyboard_bg%"/>
 				<key-alphanumeric color="%keyboard_bg%" font="keylabel-num" textcolor="%text%"/>
 				<highlight color="%keyboard_hl%"/>
@@ -137,11 +132,6 @@
 					<row4 key01="225:" key02="212:c:8" key03="0" key04="214:action" key05="225:"/>
 				</layout1>
 			</keyboard>
-
-			<fill color="%keyboard_bg%">
-				<condition var1="tw_hide_kb" var2="0"/>
-				<placement x="0" y="%row_nav_y%" w="%screen_w%" h="%nav_h%"/>
-			</fill>
 		</template>
 
 		<!-- Full-width 3360px landscape terminal modifier bar -->
