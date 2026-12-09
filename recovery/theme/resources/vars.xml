@@ -173,8 +173,8 @@
 		<variable name="magisk_list_h" value="%screen_min_cut%-882"/>
 		<variable name="fullscreen_list_h" value="%screen_min_cut%-504"/>
 		<variable name="fullscreen_list_info_h" value="%screen_min_cut%-732"/>
-		<variable name="part_list_btns_h" value="%screen_min_cut%-1446"/> <!-- Backup parts -->
-		<variable name="part_backup_info_y" value="%screen_h%-678"/>
+		<variable name="part_list_btns_h" value="%screen_min_cut%-1200"/> <!-- Backup parts -->
+		<variable name="part_backup_info_y" value="%screen_h%-510"/>
 		<variable name="part_backup_line_y" value="%screen_h%-696"/>
 		<variable name="part_list_btns_9_h" value="%screen_min_cut%-830"/> <!-- Wipe parts -->
 		<variable name="part_list_mount_h" value="%screen_min_cut%-654"/> <!-- Mount parts -->
@@ -474,7 +474,7 @@
 		<variable name="row_btn_bottom_y" value="%screen_h%-156"/>
 		<variable name="row_btn_y" value="%screen_h%-450"/>
 		<variable name="row_btn1_y" value="%screen_h%-300"/>
-		<variable name="row_btn2_y" value="%screen_h%-579"/>
+		<variable name="row_btn2_y" value="%screen_h%-425"/>
 		<variable name="row_btn3_y" value="%screen_h%-729"/>
 		<variable name="btn_raised_left_x" value="48"/>
 		<variable name="btn_raised_right_x" value="1032"/>
@@ -557,8 +557,8 @@
 		
 		<!-- Sliders -->
 		<variable name="slider_x" value="88"/>
-		<variable name="slider_y" value="%screen_h%-320"/>
-		<variable name="slider_text_y" value="%screen_h%-425"/>
+		<variable name="slider_y" value="%screen_h%-200"/>
+		<variable name="slider_text_y" value="%screen_h%-285"/>
 		<variable name="slidervalue_w" value="984"/>
 		<variable name="slidervalue_lineh" value="6"/>
 		<variable name="slidervalue_padding" value="0"/>
