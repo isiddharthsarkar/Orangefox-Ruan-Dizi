@@ -66,6 +66,7 @@ on property:twrp.modules.loaded=true
     chmod 0660 /dev/mipp_pen0
     chown system system /sys/class/touch/touch_dev/pen_connect_strategy
     chmod 0664 /sys/class/touch/touch_dev/pen_connect_strategy
+    write /sys/class/touch/touch_dev/pen_connect_strategy 1
 
     # Boot ADSP for PMIC / battery charger and restart health-hal-2-1 once
     # /sys/class/power_supply/battery is registered.
