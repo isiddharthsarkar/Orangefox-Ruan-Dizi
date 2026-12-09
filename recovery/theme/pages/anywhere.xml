@@ -188,32 +188,17 @@
 				<placement x="732" y="264" w="306" h="2"/>
 			</fill>
 			<button>
-				<condition var1="qs_pen_off" op="!=" var2="1"/>
 				<placement x="732" y="264" w="306" h="160"/>
 				<fill color="#33ED7002"/>
-				<action function="cmd">echo 0 &gt; /sys/class/touch/touch_dev/pen_connect_strategy</action>
-				<action function="set">qs_pen_off=1</action>
-			</button>
-			<button>
-				<condition var1="qs_pen_off" var2="1"/>
-				<placement x="732" y="264" w="306" h="160"/>
-				<fill color="#00000000"/>
 				<action function="cmd">echo 1 &gt; /sys/class/touch/touch_dev/pen_connect_strategy</action>
-				<action function="set">qs_pen_off=0</action>
 			</button>
 			<text style="text_body1">
 				<placement x="760" y="302"/>
 				<text>Active Pen</text>
 			</text>
 			<text style="caption">
-				<condition var1="qs_pen_off" op="!=" var2="1"/>
 				<placement x="760" y="358"/>
-				<text>On</text>
-			</text>
-			<text style="caption">
-				<condition var1="qs_pen_off" var2="1"/>
-				<placement x="760" y="358"/>
-				<text>Off</text>
+				<text>Always On</text>
 			</text>
 
 			<fill color="#7A242D42">

@@ -53,6 +53,9 @@ on fs
 on boot
     setprop sys.usb.config adb
 
+    # Ensure active pen scanning is enabled even when touch drivers are built-in.
+    write /sys/class/touch/touch_dev/pen_connect_strategy 1
+
     # Watch for USB mass storage and maintain /dev/block/usb_otg.
     start otg_watch
 
