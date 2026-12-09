@@ -150,275 +150,406 @@
 
 			<!-- Frosted glass Quick Settings panel -->
 			<fill color="#D4161D2C">
-				<placement x="682" y="108" w="1400" h="860"/>
+				<placement x="682" y="96" w="1400" h="1060"/>
 			</fill>
 			<fill color="#38FFFFFF">
-				<placement x="682" y="108" w="1400" h="2"/>
+				<placement x="682" y="96" w="1400" h="2"/>
 			</fill>
 			<fill color="#1EFFFFFF">
-				<placement x="682" y="966" w="1400" h="2"/>
+				<placement x="682" y="1154" w="1400" h="2"/>
 			</fill>
 			<fill color="#38FFFFFF">
-				<placement x="682" y="108" w="2" h="860"/>
+				<placement x="682" y="96" w="2" h="1060"/>
 			</fill>
 			<fill color="#1EFFFFFF">
-				<placement x="2080" y="108" w="2" h="860"/>
+				<placement x="2080" y="96" w="2" h="1060"/>
 			</fill>
 
 			<!-- Header -->
 			<text style="text_ab_title">
-				<placement x="732" y="152"/>
+				<placement x="732" y="140"/>
 				<text>Quick Settings</text>
 			</text>
 			<text style="caption">
-				<placement x="732" y="212"/>
+				<placement x="732" y="200"/>
 				<text>OrangeFox controls</text>
 			</text>
 			<button style="btn_raised">
-				<placement x="1950" y="144" w="90" h="64"/>
+				<placement x="1950" y="132" w="90" h="64"/>
 				<text>X</text>
 				<action function="overlay"/>
 			</button>
 
-			<!-- Row 1: Active Pen | MTP | ADB | USB-OTG -->
-			<!-- Tile 1: Active Pen -->
+			<!-- Row 1: Active Pen | MTP | USB ADB | USB-OTG -->
 			<fill color="#7A242D42">
-				<placement x="732" y="276" w="306" h="168"/>
+				<placement x="732" y="264" w="306" h="160"/>
 			</fill>
 			<fill color="#2EFFFFFF">
-				<placement x="732" y="276" w="306" h="2"/>
+				<placement x="732" y="264" w="306" h="2"/>
 			</fill>
 			<button>
 				<condition var1="qs_pen_off" op="!=" var2="1"/>
-				<placement x="732" y="276" w="306" h="168"/>
+				<placement x="732" y="264" w="306" h="160"/>
 				<fill color="#33ED7002"/>
-				<action function="cmd">echo 0 > /sys/class/touch/touch_dev/pen_connect_strategy</action>
+				<action function="cmd">echo 0 &gt; /sys/class/touch/touch_dev/pen_connect_strategy</action>
 				<action function="set">qs_pen_off=1</action>
 			</button>
 			<button>
 				<condition var1="qs_pen_off" var2="1"/>
-				<placement x="732" y="276" w="306" h="168"/>
+				<placement x="732" y="264" w="306" h="160"/>
 				<fill color="#00000000"/>
-				<action function="cmd">echo 1 > /sys/class/touch/touch_dev/pen_connect_strategy</action>
+				<action function="cmd">echo 1 &gt; /sys/class/touch/touch_dev/pen_connect_strategy</action>
 				<action function="set">qs_pen_off=0</action>
 			</button>
 			<text style="text_body1">
-				<placement x="760" y="316"/>
+				<placement x="760" y="302"/>
 				<text>Active Pen</text>
 			</text>
 			<text style="caption">
 				<condition var1="qs_pen_off" op="!=" var2="1"/>
-				<placement x="760" y="372"/>
+				<placement x="760" y="358"/>
 				<text>On</text>
 			</text>
 			<text style="caption">
 				<condition var1="qs_pen_off" var2="1"/>
-				<placement x="760" y="372"/>
+				<placement x="760" y="358"/>
 				<text>Off</text>
 			</text>
 
-			<!-- Tile 2: MTP -->
 			<fill color="#7A242D42">
-				<placement x="1062" y="276" w="306" h="168"/>
+				<placement x="1062" y="264" w="306" h="160"/>
 			</fill>
 			<fill color="#2EFFFFFF">
-				<placement x="1062" y="276" w="306" h="2"/>
+				<placement x="1062" y="264" w="306" h="2"/>
 			</fill>
 			<button>
 				<condition var1="tw_mtp_enabled" var2="1"/>
-				<placement x="1062" y="276" w="306" h="168"/>
+				<placement x="1062" y="264" w="306" h="160"/>
 				<fill color="#33ED7002"/>
 				<action function="stopmtp"/>
 			</button>
 			<button>
 				<condition var1="tw_mtp_enabled" op="!=" var2="1"/>
-				<placement x="1062" y="276" w="306" h="168"/>
+				<placement x="1062" y="264" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="startmtp"/>
 			</button>
 			<text style="text_body1">
-				<placement x="1090" y="316"/>
+				<placement x="1090" y="302"/>
 				<text>MTP Storage</text>
 			</text>
 			<text style="caption">
 				<condition var1="tw_mtp_enabled" var2="1"/>
-				<placement x="1090" y="372"/>
+				<placement x="1090" y="358"/>
 				<text>Enabled</text>
 			</text>
 			<text style="caption">
 				<condition var1="tw_mtp_enabled" op="!=" var2="1"/>
-				<placement x="1090" y="372"/>
+				<placement x="1090" y="358"/>
 				<text>Off</text>
 			</text>
 
-			<!-- Tile 3: ADB -->
 			<fill color="#7A242D42">
-				<placement x="1392" y="276" w="306" h="168"/>
+				<placement x="1392" y="264" w="306" h="160"/>
 			</fill>
 			<fill color="#2EFFFFFF">
-				<placement x="1392" y="276" w="306" h="2"/>
+				<placement x="1392" y="264" w="306" h="2"/>
 			</fill>
 			<button>
 				<condition var1="qs_adb_off" op="!=" var2="1"/>
-				<placement x="1392" y="276" w="306" h="168"/>
+				<placement x="1392" y="264" w="306" h="160"/>
 				<fill color="#33ED7002"/>
 				<action function="cmd">setprop sys.usb.config none</action>
 				<action function="set">qs_adb_off=1</action>
 			</button>
 			<button>
 				<condition var1="qs_adb_off" var2="1"/>
-				<placement x="1392" y="276" w="306" h="168"/>
+				<placement x="1392" y="264" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="cmd">setprop sys.usb.config adb</action>
 				<action function="set">qs_adb_off=0</action>
 			</button>
 			<text style="text_body1">
-				<placement x="1420" y="316"/>
+				<placement x="1420" y="302"/>
 				<text>USB ADB</text>
 			</text>
 			<text style="caption">
 				<condition var1="qs_adb_off" op="!=" var2="1"/>
-				<placement x="1420" y="372"/>
+				<placement x="1420" y="358"/>
 				<text>Enabled</text>
 			</text>
 			<text style="caption">
 				<condition var1="qs_adb_off" var2="1"/>
-				<placement x="1420" y="372"/>
+				<placement x="1420" y="358"/>
 				<text>Off</text>
 			</text>
 
-			<!-- Tile 4: USB-OTG -->
 			<fill color="#7A242D42">
-				<placement x="1722" y="276" w="306" h="168"/>
+				<placement x="1722" y="264" w="306" h="160"/>
 			</fill>
 			<fill color="#2EFFFFFF">
-				<placement x="1722" y="276" w="306" h="2"/>
+				<placement x="1722" y="264" w="306" h="2"/>
 			</fill>
 			<button>
 				<condition var1="qs_otg_host" var2="1"/>
-				<placement x="1722" y="276" w="306" h="168"/>
+				<placement x="1722" y="264" w="306" h="160"/>
 				<fill color="#33ED7002"/>
 				<action function="cmd">/system/bin/otg-mode.sh device</action>
 				<action function="set">qs_otg_host=0</action>
 			</button>
 			<button>
 				<condition var1="qs_otg_host" op="!=" var2="1"/>
-				<placement x="1722" y="276" w="306" h="168"/>
+				<placement x="1722" y="264" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="cmd">/system/bin/otg-mode.sh host</action>
 				<action function="set">qs_otg_host=1</action>
 			</button>
 			<text style="text_body1">
-				<placement x="1750" y="316"/>
+				<placement x="1750" y="302"/>
 				<text>USB-OTG</text>
 			</text>
 			<text style="caption">
 				<condition var1="qs_otg_host" var2="1"/>
-				<placement x="1750" y="372"/>
+				<placement x="1750" y="358"/>
 				<text>Host mode</text>
 			</text>
 			<text style="caption">
 				<condition var1="qs_otg_host" op="!=" var2="1"/>
-				<placement x="1750" y="372"/>
+				<placement x="1750" y="358"/>
 				<text>Device mode</text>
 			</text>
 
-			<!-- Row 2: Save Logs | Screenshot | Reboot | Settings -->
+			<!-- Row 2: Flashlight | Logcat | Bluetooth | Mobile Data -->
 			<fill color="#7A242D42">
-				<placement x="732" y="468" w="306" h="168"/>
+				<placement x="732" y="446" w="306" h="160"/>
 			</fill>
 			<fill color="#2EFFFFFF">
-				<placement x="732" y="468" w="306" h="2"/>
+				<placement x="732" y="446" w="306" h="2"/>
 			</fill>
 			<button>
-				<placement x="732" y="468" w="306" h="168"/>
+				<condition var1="of_flash_on" var2="1"/>
+				<placement x="732" y="446" w="306" h="160"/>
+				<fill color="#33ED7002"/>
+				<action function="flashlight"/>
+			</button>
+			<button>
+				<condition var1="of_flash_on" op="!=" var2="1"/>
+				<placement x="732" y="446" w="306" h="160"/>
+				<fill color="#00000000"/>
+				<action function="flashlight"/>
+			</button>
+			<text style="text_body1">
+				<placement x="760" y="484"/>
+				<text>Flashlight</text>
+			</text>
+			<text style="caption">
+				<condition var1="of_flash_on" var2="1"/>
+				<placement x="760" y="540"/>
+				<text>On</text>
+			</text>
+			<text style="caption">
+				<condition var1="of_flash_on" op="!=" var2="1"/>
+				<placement x="760" y="540"/>
+				<text>Off</text>
+			</text>
+
+			<fill color="#7A242D42">
+				<placement x="1062" y="446" w="306" h="160"/>
+			</fill>
+			<fill color="#2EFFFFFF">
+				<placement x="1062" y="446" w="306" h="2"/>
+			</fill>
+			<button>
+				<condition var1="qs_logcat_on" var2="1"/>
+				<placement x="1062" y="446" w="306" h="160"/>
+				<fill color="#33ED7002"/>
+				<action function="cmd">killall logcat</action>
+				<action function="set">qs_logcat_on=0</action>
+			</button>
+			<button>
+				<condition var1="qs_logcat_on" op="!=" var2="1"/>
+				<placement x="1062" y="446" w="306" h="160"/>
+				<fill color="#00000000"/>
+				<action function="cmd">mkdir -p /sdcard/Fox/logs &amp;&amp; logcat -f /sdcard/Fox/logs/logcat.log &amp;</action>
+				<action function="set">qs_logcat_on=1</action>
+			</button>
+			<text style="text_body1">
+				<placement x="1090" y="484"/>
+				<text>Logcat</text>
+			</text>
+			<text style="caption">
+				<condition var1="qs_logcat_on" var2="1"/>
+				<placement x="1090" y="540"/>
+				<text>Logging...</text>
+			</text>
+			<text style="caption">
+				<condition var1="qs_logcat_on" op="!=" var2="1"/>
+				<placement x="1090" y="540"/>
+				<text>Start logging</text>
+			</text>
+
+			<fill color="#7A242D42">
+				<placement x="1392" y="446" w="306" h="160"/>
+			</fill>
+			<fill color="#2EFFFFFF">
+				<placement x="1392" y="446" w="306" h="2"/>
+			</fill>
+			<button>
+				<condition var1="qs_bt_on" var2="1"/>
+				<placement x="1392" y="446" w="306" h="160"/>
+				<fill color="#33ED7002"/>
+				<action function="set">qs_bt_on=0</action>
+			</button>
+			<button>
+				<condition var1="qs_bt_on" op="!=" var2="1"/>
+				<placement x="1392" y="446" w="306" h="160"/>
+				<fill color="#00000000"/>
+				<action function="set">qs_bt_on=1</action>
+			</button>
+			<text style="text_body1">
+				<placement x="1420" y="484"/>
+				<text>Bluetooth</text>
+			</text>
+			<text style="caption">
+				<condition var1="qs_bt_on" var2="1"/>
+				<placement x="1420" y="540"/>
+				<text>No recovery stack</text>
+			</text>
+			<text style="caption">
+				<condition var1="qs_bt_on" op="!=" var2="1"/>
+				<placement x="1420" y="540"/>
+				<text>Off</text>
+			</text>
+
+			<fill color="#7A242D42">
+				<placement x="1722" y="446" w="306" h="160"/>
+			</fill>
+			<fill color="#2EFFFFFF">
+				<placement x="1722" y="446" w="306" h="2"/>
+			</fill>
+			<button>
+				<condition var1="qs_sim_on" var2="1"/>
+				<placement x="1722" y="446" w="306" h="160"/>
+				<fill color="#33ED7002"/>
+				<action function="set">qs_sim_on=0</action>
+			</button>
+			<button>
+				<condition var1="qs_sim_on" op="!=" var2="1"/>
+				<placement x="1722" y="446" w="306" h="160"/>
+				<fill color="#00000000"/>
+				<action function="set">qs_sim_on=1</action>
+			</button>
+			<text style="text_body1">
+				<placement x="1750" y="484"/>
+				<text>Mobile Data</text>
+			</text>
+			<text style="caption">
+				<condition var1="qs_sim_on" var2="1"/>
+				<placement x="1750" y="540"/>
+				<text>No SIM stack</text>
+			</text>
+			<text style="caption">
+				<condition var1="qs_sim_on" op="!=" var2="1"/>
+				<placement x="1750" y="540"/>
+				<text>Off</text>
+			</text>
+
+			<!-- Row 3: Save Logs | Screenshot | Reboot | Settings -->
+			<fill color="#7A242D42">
+				<placement x="732" y="628" w="306" h="160"/>
+			</fill>
+			<fill color="#2EFFFFFF">
+				<placement x="732" y="628" w="306" h="2"/>
+			</fill>
+			<button>
+				<placement x="732" y="628" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="cmd">mkdir -p /sdcard/Fox/logs &amp;&amp; cp /tmp/recovery.log /sdcard/Fox/logs/recovery.log &amp;&amp; dmesg &gt; /sdcard/Fox/logs/dmesg.log</action>
 				<action function="overlay"/>
 			</button>
 			<text style="text_body1">
-				<placement x="760" y="508"/>
+				<placement x="760" y="666"/>
 				<text>Save Logs</text>
 			</text>
 			<text style="caption">
-				<placement x="760" y="564"/>
+				<placement x="760" y="722"/>
 				<text>/sdcard/Fox/logs</text>
 			</text>
 
 			<fill color="#7A242D42">
-				<placement x="1062" y="468" w="306" h="168"/>
+				<placement x="1062" y="628" w="306" h="160"/>
 			</fill>
 			<fill color="#2EFFFFFF">
-				<placement x="1062" y="468" w="306" h="2"/>
+				<placement x="1062" y="628" w="306" h="2"/>
 			</fill>
 			<button>
-				<placement x="1062" y="468" w="306" h="168"/>
+				<placement x="1062" y="628" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="overlay"/>
 				<action function="screenshot"/>
 			</button>
 			<text style="text_body1">
-				<placement x="1090" y="508"/>
+				<placement x="1090" y="666"/>
 				<text>Screenshot</text>
 			</text>
 			<text style="caption">
-				<placement x="1090" y="564"/>
+				<placement x="1090" y="722"/>
 				<text>Capture screen</text>
 			</text>
 
 			<fill color="#7A242D42">
-				<placement x="1392" y="468" w="306" h="168"/>
+				<placement x="1392" y="628" w="306" h="160"/>
 			</fill>
 			<fill color="#2EFFFFFF">
-				<placement x="1392" y="468" w="306" h="2"/>
+				<placement x="1392" y="628" w="306" h="2"/>
 			</fill>
 			<button>
-				<placement x="1392" y="468" w="306" h="168"/>
+				<placement x="1392" y="628" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="overlay">reboot</action>
 			</button>
 			<text style="text_body1">
-				<placement x="1420" y="508"/>
+				<placement x="1420" y="666"/>
 				<text>Reboot</text>
 			</text>
 			<text style="caption">
-				<placement x="1420" y="564"/>
+				<placement x="1420" y="722"/>
 				<text>Power menu</text>
 			</text>
 
 			<fill color="#7A242D42">
-				<placement x="1722" y="468" w="306" h="168"/>
+				<placement x="1722" y="628" w="306" h="160"/>
 			</fill>
 			<fill color="#2EFFFFFF">
-				<placement x="1722" y="468" w="306" h="2"/>
+				<placement x="1722" y="628" w="306" h="2"/>
 			</fill>
 			<button>
-				<placement x="1722" y="468" w="306" h="168"/>
+				<placement x="1722" y="628" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="overlay"/>
 				<action function="page">settings</action>
 			</button>
 			<text style="text_body1">
-				<placement x="1750" y="508"/>
+				<placement x="1750" y="666"/>
 				<text>Settings</text>
 			</text>
 			<text style="caption">
-				<placement x="1750" y="564"/>
+				<placement x="1750" y="722"/>
 				<text>Preferences</text>
 			</text>
 
 			<!-- Brightness slider -->
 			<text style="text_body1">
-				<placement x="732" y="684"/>
+				<placement x="732" y="838"/>
 				<text>Brightness</text>
 			</text>
 			<text style="caption">
-				<placement x="2028" y="688" placement="1"/>
+				<placement x="2028" y="842" placement="1"/>
 				<text>%tw_brightness_pct%%</text>
 			</text>
 			<slidervalue>
 				<condition var1="tw_has_brightnesss_file" var2="1"/>
-				<placement x="710" y="734" w="1340"/>
+				<placement x="710" y="888" w="1340"/>
 				<data variable="tw_brightness_pct" min="10" max="100" showrange="0" showcurr="0" changeondrag="1"/>
 				<action function="set">tw_brightness=%tw_brightness_max%</action>
 				<action function="compute">tw_brightness*%tw_brightness_pct%</action>
@@ -428,19 +559,19 @@
 
 			<!-- Bottom quick pills -->
 			<button style="btn_raised">
-				<placement x="732" y="848" w="400" h="76"/>
+				<placement x="732" y="1028" w="400" h="76"/>
 				<text>Mount</text>
 				<action function="overlay"/>
 				<action function="page">mount</action>
 			</button>
 			<button style="btn_raised">
-				<placement x="1182" y="848" w="400" h="76"/>
+				<placement x="1182" y="1028" w="400" h="76"/>
 				<text>Terminal</text>
 				<action function="overlay"/>
 				<action function="page">terminal</action>
 			</button>
 			<button style="btn_raised_hl">
-				<placement x="1632" y="848" w="396" h="76"/>
+				<placement x="1632" y="1028" w="396" h="76"/>
 				<text>Close</text>
 				<action function="overlay"/>
 			</button>
