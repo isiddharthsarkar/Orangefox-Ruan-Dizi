@@ -2,6 +2,7 @@
 <recovery>
 	<resources>
 		<image name="glass_bg" filename="glass_bg"/>
+		<image name="glass_right_bg" filename="glass_right_bg"/>
 		<image name="console_card" filename="console_card"/>
 		<image name="qs_panel" filename="qs_panel"/>
 		<image name="qs_tile" filename="qs_tile"/>

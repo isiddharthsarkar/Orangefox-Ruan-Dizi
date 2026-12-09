@@ -258,8 +258,14 @@
 			<template name="navbar_back_classic"/>
 		</template>
         
-        <!-- Tablet split-pane right side: frosted glass status strip + console card -->
+        <!-- Tablet split-pane right side: ambient backdrop + rounded terminal window -->
         <template name="tablet_right_pane">
+			<!-- Right-pane ambient mesh backdrop (1683x1728, never covers left pane) -->
+			<image>
+				<image resource="glass_right_bg"/>
+				<placement x="1082" y="0" w="1683" h="1728"/>
+			</image>
+
 			<!-- Frosted glass status bar backdrop + hairline rim -->
 			<fill color="#7A141A28">
 				<placement x="0" y="0" w="2765" h="84"/>
@@ -309,10 +315,6 @@
         <!-- Body (navbar+bg) -->
         <template name="body">
 			<background color="%background%"/>
-			<image>
-				<image resource="glass_bg"/>
-				<placement x="0" y="0" w="2765" h="1728"/>
-			</image>
 			<template name="keys"/>
 			<template name="navbar"/>
 			<template name="tablet_right_pane"/>
@@ -320,20 +322,12 @@
 		
 		<template name="body_nav">
 			<background color="%background%"/>
-			<image>
-				<image resource="glass_bg"/>
-				<placement x="0" y="0" w="2765" h="1728"/>
-			</image>
 			<template name="keys"/>
 			<template name="tablet_right_pane"/>
 		</template>
 		
 		<template name="body_key">
 			<background color="%background%"/>
-			<image>
-				<image resource="glass_bg"/>
-				<placement x="0" y="0" w="2765" h="1728"/>
-			</image>
 			<template name="keys"/>
 			<template name="keyboardtemplate"/>
 			<template name="navbar_home"/>
@@ -344,10 +338,6 @@
 		
 		<template name="body_num">
 			<background color="%background%"/>
-			<image>
-				<image resource="glass_bg"/>
-				<placement x="0" y="0" w="2765" h="1728"/>
-			</image>
 			<template name="keys"/>
 			<template name="keyboardnum"/>
 			<template name="navbar_home"/>
@@ -387,10 +377,6 @@
 
 		<template name="body_ct">
 			<background color="%background%"/>
-			<image>
-				<image resource="glass_bg"/>
-				<placement x="0" y="0" w="2765" h="1728"/>
-			</image>
 			<template name="keys"/>
 			<template name="statusbarinfo"/>
 			<template name="tablet_right_pane"/>

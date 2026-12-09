@@ -2,6 +2,8 @@
 <recovery>
 	<pages>
 		<page name="advanced">
+			<template name="base_nav"/>
+
 			<action>
 				<action function="set">nav_panel_id=3</action>
 				<action function="set">aroma_help=0</action>
@@ -13,7 +15,7 @@
 			</text>
 
 			<listbox style="group_list">
-				<placement x="0" y="%row1_1a_y%" w="%screen_w%" h="%files_np_w%"/>
+				<placement x="0" y="%row1_1a_y%" w="%screen_w%" h="480"/>
 				<listitem name="{@mount_btn}">
 					<icon res="mount_list"/>
 					<action function="page">mount</action>
@@ -36,12 +38,12 @@
 			</listbox>
 
 			<text style="caption">
-				<placement x="%gl_text_x%" y="%row4_3_y%"/>
+				<placement x="%gl_text_x%" y="775"/>
 				<text>{@listbox_group_additions}</text>
 			</text>
 
 			<listbox style="group_list">
-				<placement x="0" y="%row5_1_y%" w="%screen_w%" h="%adv_additions_h%"/>
+				<placement x="0" y="820" w="%screen_w%" h="520"/>
 				<listitem name="{@reflash_twrp}">
 					<icon res="wrench"/>
 					<condition var1="fox_branch" op="&gt;=" var2="11"/>
@@ -115,8 +117,6 @@
 					<action function="page">fox_other_additions</action>
 				</listitem>
 			</listbox>
-
-			<template name="base_nav"/>
 
 			<button style="actionbar">
 				<placement x="%ab_btn1_x%" y="%ab_y%" placement="4"/>
