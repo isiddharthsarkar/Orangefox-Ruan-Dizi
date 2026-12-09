@@ -300,6 +300,15 @@
 				<condition var1="use_fixed_font" var2="1"/>
 				<font resource="fixed"/>
 			</console>
+
+			<!-- Swipe down from anywhere on the full-width status bar to open Quick Settings -->
+			<gesture>
+				<condition var1="tw_busy" var2="0"/>
+				<placement x="0" y="0" w="2765" h="84"/>
+				<fill color="#00000000"/>
+				<settings side="3" sense="150"/>
+				<action function="overlay">quick_settings</action>
+			</gesture>
 		</template>
 
         <!-- Body (navbar+bg) -->
