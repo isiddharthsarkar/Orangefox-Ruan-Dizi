@@ -1,10 +1,14 @@
 # mount point   fstype  device                                          device2             flags
 # Logical partitions
-/system_ext     ext4    system_ext                                                          flags=display=System_EXT
-/vendor_dlkm    ext4    vendor_dlkm                                                         flags=display=Vendor_DLKM
+/system         ext4    system                                                              flags=display="System";logical;wipeingui
+/system_ext     ext4    system_ext                                                          flags=display="System_EXT";logical;wipeingui
+/product        ext4    product                                                             flags=display="Product";logical;wipeingui
+/vendor         ext4    vendor                                                              flags=display="Vendor";logical;wipeingui
+/vendor_dlkm    ext4    vendor_dlkm                                                         flags=display="Vendor_DLKM";logical;wipeingui
+/odm            ext4    odm                                                                 flags=display="ODM";logical;wipeingui
 
 # Userdata/Metadata partitions
-/metadata       ext4    /dev/block/by-name/metadata                                         flags=display=Metadata
+/metadata       ext4    /dev/block/by-name/metadata                                         flags=display="Metadata";wipeingui
 
 # Other partitions
 /boot           emmc    /dev/block/bootdevice/by-name/boot                                  flags=slotselect

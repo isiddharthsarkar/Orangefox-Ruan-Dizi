@@ -429,28 +429,11 @@
 
 			<text style="caption">
 				<placement x="%gl_text_x%" y="%row0_a_y%"/>
-				<text>Magisk</text>
+				<text>Miscellaneous</text>
 			</text>
 
 			<listbox style="group_list_compact">
-				<placement x="0" y="%row1_1a_y%" w="%screen_w%" h="230"/>
-				<listitem name="{@module_install} Magisk %magisk_ver%">
-					<icon res="archive"/>
-					<action function="page">mod_magisk</action>
-				</listitem>
-				<listitem name="{@module_uninstall} Magisk">
-					<icon res="archive"/>
-					<action function="page">mod_unmagisk</action>
-				</listitem>
-			</listbox>
-
-			<text style="caption">
-				<placement x="%gl_text_x%" y="535"/>
-				<text>{@cust_oth}</text>
-			</text>
-
-			<listbox style="group_list_compact">
-				<placement x="0" y="580" w="%screen_w%" h="640"/>
+				<placement x="0" y="%row1_1a_y%" w="%screen_w%" h="640"/>
 				<listitem name="{@module_of_set}">
 					<condition var1="fileexists" var2="/FFiles/OF_backup_settings/OF_backup_settings.zip"/>
 					<icon res="archive"/>
@@ -564,14 +547,14 @@
             <text style="caption">
                 <condition var1="fox_vab_device" var2="1"/>
                 <condition var1="fox_support_ksu" var2="1"/>
-                <placement x="%gl_text_x%" y="1250"/>
+                <placement x="%gl_text_x%" y="950"/>
                 <text>Other root: needs supported kernel</text>
             </text>
 
             <listbox style="group_list_compact">
                 <condition var1="fox_vab_device" var2="1"/>
                 <condition var1="fox_support_ksu" var2="1"/>
-                <placement x="0" y="1295" w="%screen_w%" h="340"/>
+                <placement x="0" y="995" w="%screen_w%" h="340"/>
 
                 <listitem name="{@module_install} KernelSU %ksu_ver%">
                     <condition var1="fileexists" var2="/FFiles/KernelSU/KernelSU_Installer.zip"/>
