@@ -433,7 +433,7 @@
 			</text>
 
 			<listbox style="group_list_compact">
-				<placement x="0" y="%row1_1a_y%" w="%screen_w%" h="640"/>
+				<placement x="0" y="%row1_1a_y%" w="%screen_w%" h="740"/>
 				<listitem name="{@module_of_set}">
 					<condition var1="fileexists" var2="/FFiles/OF_backup_settings/OF_backup_settings.zip"/>
 					<icon res="archive"/>
@@ -495,12 +495,28 @@
 
 				<listitem name="Remove Lockscreen Password">
 					<icon res="archive"/>
-					<action function="cmd">/system/bin/remove-lockscreen-pass.sh</action>
+					<action function="set">tw_back=fox_modules</action>
+					<action function="set">tw_action=cmd</action>
+					<action function="set">tw_action_param=/system/bin/remove-lockscreen-pass.sh</action>
+					<action function="set">tw_text1=Remove Lockscreen Password</action>
+					<action function="set">tw_action_text1=Remove Lockscreen Password</action>
+					<action function="set">tw_action_text2=Removing lockscreen credentials...</action>
+					<action function="set">tw_complete_text1=Lockscreen Password Removed</action>
+					<action function="set">tw_slider_text=Swipe to Remove</action>
+					<action function="page">confirm_action</action>
 				</listitem>
 
 				<listitem name="Speed Up Device">
 					<icon res="archive"/>
-					<action function="cmd">/system/bin/speed-up-device.sh</action>
+					<action function="set">tw_back=fox_modules</action>
+					<action function="set">tw_action=cmd</action>
+					<action function="set">tw_action_param=/system/bin/speed-up-device.sh</action>
+					<action function="set">tw_text1=Speed Up Device</action>
+					<action function="set">tw_action_text1=Speed Up Device</action>
+					<action function="set">tw_action_text2=Optimizing caches and storage...</action>
+					<action function="set">tw_complete_text1=Optimization Complete</action>
+					<action function="set">tw_slider_text=Swipe to Speed Up</action>
+					<action function="page">confirm_action</action>
 				</listitem>
 
 				<listitem name="{@module_initd}">
@@ -547,14 +563,14 @@
             <text style="caption">
                 <condition var1="fox_vab_device" var2="1"/>
                 <condition var1="fox_support_ksu" var2="1"/>
-                <placement x="%gl_text_x%" y="950"/>
+                <placement x="%gl_text_x%" y="1065"/>
                 <text>Other root: needs supported kernel</text>
             </text>
 
             <listbox style="group_list_compact">
                 <condition var1="fox_vab_device" var2="1"/>
                 <condition var1="fox_support_ksu" var2="1"/>
-                <placement x="0" y="995" w="%screen_w%" h="340"/>
+                <placement x="0" y="1110" w="%screen_w%" h="360"/>
 
                 <listitem name="{@module_install} KernelSU %ksu_ver%">
                     <condition var1="fileexists" var2="/FFiles/KernelSU/KernelSU_Installer.zip"/>

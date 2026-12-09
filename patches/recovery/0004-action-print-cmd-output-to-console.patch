@@ -1,0 +1,16 @@
+--- a/gui/action.cpp
++++ b/gui/action.cpp
+@@ -1906,9 +1906,12 @@
+     }
+   else
+     {
+-      op_status = TWFunc::Exec_Cmd(arg);
++      std::string cmd_output;
++      op_status = TWFunc::Exec_Cmd(arg, cmd_output, true);
+       if (op_status != 0)
+ 	op_status = 1;
++      if (!cmd_output.empty())
++	gui_print("%s\n", cmd_output.c_str());
+     }
+ 
+   operation_end(op_status);
