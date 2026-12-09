@@ -12,7 +12,7 @@
 		<image name="qs_settings" filename="SVG/Icons/wrench.svg" retainaspect="1" scale="2.4" tint="#FFFFFF"/>
 		<image name="qs_switch_on" filename="SVG/Controls/switch_on.svg" retainaspect="1" scale="0.65" tint="%accent%"/>
 		<image name="qs_switch_off" filename="SVG/Controls/switch_off.svg" retainaspect="1" scale="0.65" tint="#888888"/>
-		<shape name="qs_panel_bg" color="%cards_bg%" radius="36" w="1760" h="810"/>
+		<shape name="qs_panel_bg" color="%cards_bg%" radius="36" w="1760" h="640"/>
 		<shape name="qs_tile_bg" color="%background%" radius="24" w="392" h="180"/>
 		<shape name="qs_tile_bg_on" color="%highlight_color%" radius="24" w="392" h="180"/>
 		<shape name="qs_handle_pill" color="#888888" radius="-1" w="180" h="10"/>
@@ -165,82 +165,72 @@
 				<action function="overlay"/>
 			</button>
 
-			<!-- Rounded OrangeFox Quick Settings panel (1760x810 centered in 3360px) -->
+			<!-- Rounded OrangeFox Quick Settings panel (1760x640 centered in 3360px) -->
 			<image>
 				<placement x="800" y="120"/>
 				<image resource="qs_panel_bg"/>
 			</image>
 
-			<!-- Header -->
-			<text style="text_ab_title">
-				<placement x="848" y="156"/>
-				<text>Quick Settings</text>
-			</text>
-			<text style="caption">
-				<placement x="848" y="226"/>
-				<text>OrangeFox controls</text>
-			</text>
-
 			<!-- Row 1: MTP Storage | Terminal | Mount | Flashlight -->
 			<!-- Tile 1: MTP Storage (toggle) -->
 			<image>
 				<condition var1="tw_mtp_enabled" var2="1"/>
-				<placement x="848" y="292"/>
+				<placement x="848" y="168"/>
 				<image resource="qs_tile_bg_on"/>
 			</image>
 			<image>
 				<condition var1="tw_mtp_enabled" op="!=" var2="1"/>
-				<placement x="848" y="292"/>
+				<placement x="848" y="168"/>
 				<image resource="qs_tile_bg"/>
 			</image>
 			<button>
 				<condition var1="tw_mtp_enabled" var2="1"/>
-				<placement x="848" y="292" w="392" h="180"/>
+				<placement x="848" y="168" w="392" h="180"/>
 				<fill color="#00000000"/>
 				<action function="stopmtp"/>
 			</button>
 			<button>
 				<condition var1="tw_mtp_enabled" op="!=" var2="1"/>
-				<placement x="848" y="292" w="392" h="180"/>
+				<placement x="848" y="168" w="392" h="180"/>
 				<fill color="#00000000"/>
 				<action function="startmtp"/>
 			</button>
 			<image>
 				<image resource="qs_usb"/>
-				<placement x="872" y="314"/>
+				<placement x="872" y="190"/>
 			</image>
 			<image>
 				<condition var1="tw_mtp_enabled" var2="1"/>
 				<image resource="qs_switch_on"/>
-				<placement x="1216" y="306" placement="1"/>
+				<placement x="1216" y="182" placement="1"/>
 			</image>
 			<image>
 				<condition var1="tw_mtp_enabled" op="!=" var2="1"/>
 				<image resource="qs_switch_off"/>
-				<placement x="1216" y="306" placement="1"/>
+				<placement x="1216" y="182" placement="1"/>
 			</image>
 			<text style="menu_text">
-				<placement x="872" y="384"/>
+				<placement x="872" y="260"/>
 				<text>MTP Storage</text>
 			</text>
 			<text style="caption_hl">
 				<condition var1="tw_mtp_enabled" var2="1"/>
-				<placement x="872" y="428"/>
+				<placement x="872" y="304"/>
 				<text>ON</text>
 			</text>
 			<text style="caption">
 				<condition var1="tw_mtp_enabled" op="!=" var2="1"/>
-				<placement x="872" y="428"/>
+				<placement x="872" y="304"/>
 				<text>OFF</text>
 			</text>
 
 			<!-- Tile 2: Terminal -->
 			<image>
-				<placement x="1272" y="292"/>
+				<placement x="1272" y="168"/>
 				<image resource="qs_tile_bg"/>
 			</image>
 			<button>
-				<placement x="1272" y="292" w="392" h="180"/>
+				<placement x="1272" y="168" w="392" h="180"/>
 				<fill color="#00000000"/>
 				<highlight color="%highlight_color%"/>
 				<action function="overlay"/>
@@ -248,24 +238,24 @@
 			</button>
 			<image>
 				<image resource="qs_terminal"/>
-				<placement x="1296" y="314"/>
+				<placement x="1296" y="190"/>
 			</image>
 			<text style="menu_text">
-				<placement x="1296" y="384"/>
+				<placement x="1296" y="260"/>
 				<text>Terminal</text>
 			</text>
 			<text style="caption">
-				<placement x="1296" y="428"/>
+				<placement x="1296" y="304"/>
 				<text>Open shell</text>
 			</text>
 
 			<!-- Tile 3: Mount -->
 			<image>
-				<placement x="1696" y="292"/>
+				<placement x="1696" y="168"/>
 				<image resource="qs_tile_bg"/>
 			</image>
 			<button>
-				<placement x="1696" y="292" w="392" h="180"/>
+				<placement x="1696" y="168" w="392" h="180"/>
 				<fill color="#00000000"/>
 				<highlight color="%highlight_color%"/>
 				<action function="overlay"/>
@@ -273,83 +263,83 @@
 			</button>
 			<image>
 				<image resource="qs_mount"/>
-				<placement x="1720" y="314"/>
+				<placement x="1720" y="190"/>
 			</image>
 			<text style="menu_text">
-				<placement x="1720" y="384"/>
+				<placement x="1720" y="260"/>
 				<text>Mount</text>
 			</text>
 			<text style="caption">
-				<placement x="1720" y="428"/>
+				<placement x="1720" y="304"/>
 				<text>Mount points</text>
 			</text>
 
 			<!-- Tile 4: Flashlight (toggle) -->
 			<image>
 				<condition var1="of_flash_on" var2="1"/>
-				<placement x="2120" y="292"/>
+				<placement x="2120" y="168"/>
 				<image resource="qs_tile_bg_on"/>
 			</image>
 			<image>
 				<condition var1="of_flash_on" op="!=" var2="1"/>
-				<placement x="2120" y="292"/>
+				<placement x="2120" y="168"/>
 				<image resource="qs_tile_bg"/>
 			</image>
 			<button>
 				<condition var1="of_flash_on" var2="1"/>
-				<placement x="2120" y="292" w="392" h="180"/>
+				<placement x="2120" y="168" w="392" h="180"/>
 				<fill color="#00000000"/>
 				<action function="flashlight"/>
 			</button>
 			<button>
 				<condition var1="of_flash_on" op="!=" var2="1"/>
-				<placement x="2120" y="292" w="392" h="180"/>
+				<placement x="2120" y="168" w="392" h="180"/>
 				<fill color="#00000000"/>
 				<action function="flashlight"/>
 			</button>
 			<image>
 				<condition var1="of_flash_on" var2="1"/>
 				<image resource="qs_flash_on"/>
-				<placement x="2144" y="314"/>
+				<placement x="2144" y="190"/>
 			</image>
 			<image>
 				<condition var1="of_flash_on" op="!=" var2="1"/>
 				<image resource="qs_flash_off"/>
-				<placement x="2144" y="314"/>
+				<placement x="2144" y="190"/>
 			</image>
 			<image>
 				<condition var1="of_flash_on" var2="1"/>
 				<image resource="qs_switch_on"/>
-				<placement x="2488" y="306" placement="1"/>
+				<placement x="2488" y="182" placement="1"/>
 			</image>
 			<image>
 				<condition var1="of_flash_on" op="!=" var2="1"/>
 				<image resource="qs_switch_off"/>
-				<placement x="2488" y="306" placement="1"/>
+				<placement x="2488" y="182" placement="1"/>
 			</image>
 			<text style="menu_text">
-				<placement x="2144" y="384"/>
+				<placement x="2144" y="260"/>
 				<text>Flashlight</text>
 			</text>
 			<text style="caption_hl">
 				<condition var1="of_flash_on" var2="1"/>
-				<placement x="2144" y="428"/>
+				<placement x="2144" y="304"/>
 				<text>ON</text>
 			</text>
 			<text style="caption">
 				<condition var1="of_flash_on" op="!=" var2="1"/>
-				<placement x="2144" y="428"/>
+				<placement x="2144" y="304"/>
 				<text>OFF</text>
 			</text>
 
 			<!-- Row 2: Logcat | Screenshot | Reboot | Settings -->
 			<!-- Tile 5: Logcat -->
 			<image>
-				<placement x="848" y="500"/>
+				<placement x="848" y="376"/>
 				<image resource="qs_tile_bg"/>
 			</image>
 			<button>
-				<placement x="848" y="500" w="392" h="180"/>
+				<placement x="848" y="376" w="392" h="180"/>
 				<fill color="#00000000"/>
 				<highlight color="%highlight_color%"/>
 				<action function="cmd">/system/bin/dump-fox-logs.sh</action>
@@ -357,24 +347,24 @@
 			</button>
 			<image>
 				<image resource="qs_logcat"/>
-				<placement x="872" y="522"/>
+				<placement x="872" y="398"/>
 			</image>
 			<text style="menu_text">
-				<placement x="872" y="592"/>
+				<placement x="872" y="468"/>
 				<text>Logcat</text>
 			</text>
 			<text style="caption">
-				<placement x="872" y="636"/>
+				<placement x="872" y="512"/>
 				<text>Save to /Fox/logs</text>
 			</text>
 
 			<!-- Tile 6: Screenshot -->
 			<image>
-				<placement x="1272" y="500"/>
+				<placement x="1272" y="376"/>
 				<image resource="qs_tile_bg"/>
 			</image>
 			<button>
-				<placement x="1272" y="500" w="392" h="180"/>
+				<placement x="1272" y="376" w="392" h="180"/>
 				<fill color="#00000000"/>
 				<highlight color="%highlight_color%"/>
 				<action function="overlay"/>
@@ -382,48 +372,48 @@
 			</button>
 			<image>
 				<image resource="qs_screenshot"/>
-				<placement x="1296" y="522"/>
+				<placement x="1296" y="398"/>
 			</image>
 			<text style="menu_text">
-				<placement x="1296" y="592"/>
+				<placement x="1296" y="468"/>
 				<text>Screenshot</text>
 			</text>
 			<text style="caption">
-				<placement x="1296" y="636"/>
+				<placement x="1296" y="512"/>
 				<text>Capture screen</text>
 			</text>
 
 			<!-- Tile 7: Reboot -->
 			<image>
-				<placement x="1696" y="500"/>
+				<placement x="1696" y="376"/>
 				<image resource="qs_tile_bg"/>
 			</image>
 			<button>
-				<placement x="1696" y="500" w="392" h="180"/>
+				<placement x="1696" y="376" w="392" h="180"/>
 				<fill color="#00000000"/>
 				<highlight color="%highlight_color%"/>
 				<action function="overlay">reboot</action>
 			</button>
 			<image>
 				<image resource="qs_reboot"/>
-				<placement x="1720" y="522"/>
+				<placement x="1720" y="398"/>
 			</image>
 			<text style="menu_text">
-				<placement x="1720" y="592"/>
+				<placement x="1720" y="468"/>
 				<text>Reboot</text>
 			</text>
 			<text style="caption">
-				<placement x="1720" y="636"/>
+				<placement x="1720" y="512"/>
 				<text>Power menu</text>
 			</text>
 
 			<!-- Tile 8: Settings -->
 			<image>
-				<placement x="2120" y="500"/>
+				<placement x="2120" y="376"/>
 				<image resource="qs_tile_bg"/>
 			</image>
 			<button>
-				<placement x="2120" y="500" w="392" h="180"/>
+				<placement x="2120" y="376" w="392" h="180"/>
 				<fill color="#00000000"/>
 				<highlight color="%highlight_color%"/>
 				<action function="overlay"/>
@@ -431,29 +421,21 @@
 			</button>
 			<image>
 				<image resource="qs_settings"/>
-				<placement x="2144" y="522"/>
+				<placement x="2144" y="398"/>
 			</image>
 			<text style="menu_text">
-				<placement x="2144" y="592"/>
+				<placement x="2144" y="468"/>
 				<text>Settings</text>
 			</text>
 			<text style="caption">
-				<placement x="2144" y="636"/>
+				<placement x="2144" y="512"/>
 				<text>Preferences</text>
 			</text>
 
-			<!-- Full-width Brightness slider -->
-			<text style="menu_text">
-				<placement x="848" y="716"/>
-				<text>Brightness</text>
-			</text>
-			<text style="caption_hl">
-				<placement x="2512" y="720" placement="1"/>
-				<text>%tw_brightness_pct%%</text>
-			</text>
+			<!-- Brightness slider + percentage (no label) -->
 			<slidervalue>
 				<condition var1="tw_has_brightnesss_file" var2="1"/>
-				<placement x="848" y="758" w="1664" h="96"/>
+				<placement x="848" y="588" w="1520" h="96"/>
 				<resource handle="handle" handlehover="handle_h"/>
 				<font resource="caption" color="%text%"/>
 				<colors line="%text_dark%" slider="%accent%"/>
@@ -464,14 +446,18 @@
 				<action function="compute">tw_brightness/100</action>
 				<action function="setbrightness">%tw_brightness%</action>
 			</slidervalue>
+			<text style="caption_hl">
+				<placement x="2512" y="616" placement="1"/>
+				<text>%tw_brightness_pct%%</text>
+			</text>
 
 			<!-- Bottom rounded close handle bar -->
 			<image>
-				<placement x="1590" y="886"/>
+				<placement x="1590" y="714"/>
 				<image resource="qs_handle_pill"/>
 			</image>
 			<button>
-				<placement x="1440" y="852" w="480" h="74"/>
+				<placement x="1440" y="688" w="480" h="72"/>
 				<fill color="#00000000"/>
 				<action function="overlay"/>
 			</button>
