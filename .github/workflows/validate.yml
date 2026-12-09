@@ -18,6 +18,12 @@ jobs:
       - uses: actions/checkout@v7
       - name: Check tree
         run: ./scripts/check-tree.sh
+      - name: Verify recovery patches
+        run: |
+          for p in patches/recovery/*.patch; do
+            git apply --stat "$p" >/dev/null
+            echo "ok $p"
+          done
 
   shellcheck:
     name: Shellcheck

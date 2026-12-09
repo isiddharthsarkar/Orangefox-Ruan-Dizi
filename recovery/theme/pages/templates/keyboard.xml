@@ -52,7 +52,7 @@
 			<keyboard>
 				<condition var1="key_numbar" var2="1"/>
 				<condition var1="tw_hide_kb" var2="0"/>
-				<placement x="0" y="%keyboard_num_y%" w="%screen_w%" h="116" />
+				<placement x="0" y="%keyboard_left_num_y%" w="%screen_w%" h="116" />
 				<background color="%keyboard_bg%"/>
 				<key-alphanumeric color="%keyboard_bg%" font="keylabel" textcolor="%text%"/>
 				<highlight color="%keyboard_hl%"/>

@@ -9,8 +9,7 @@ the earlier R11.3 port that shipped in `recovery.img` with a broken resolution,
 no pen support, flaky USB-OTG, no working data decryption, SD-card mounting
 problems and unreliable adb.
 
-> **Status:** the configuration is complete and validated in CI, but the
-> recovery still has to be flashed on real hardware to confirm each item.
+> **Status:** built in CI and tested on real hardware (`ruan` / `dizi`) with a custom **2560×1600 landscape split-pane tablet UI**, working FBE decryption, USB-PD charging/CPU temperature reporting, ADB/MTP, and unified `ruan`/`dizi` runtime codename detection.
 > See [Status](#status) for the issue-by-issue notes.
 
 ---
@@ -50,29 +49,30 @@ What changed relative to the previous R11.3 port:
 
 | Problem | Fix in this tree |
 |---|---|
-| **Resolution** | The NT36532 panel is natively **1600×2560 portrait** (`hactive=1600, vactive=2560`), not 2560×1600. `TW_THEME := portrait_hdpi` is used with `OF_SCREEN_H := 1728` (2560 × 1080 / 1600), so the OrangeFox theme is scaled uniformly instead of being stretched. The backlight path (`ae00000.qcom,mdss_mdp/backlight/panel0-backlight`) and brightness range are set explicitly. |
-| **Pen support** | `nt36532_spi.ko` + `xiaomi_touch.ko` are loaded, the NT36532 firmware for both panels (BOE/CSOT) is staged, `NVTCapacitivePen` is **not** blacklisted, and `/dev/mipp_pen0` / `/dev/xiaomi-touch` get the right permissions. Pen contact works as a stylus; Bluetooth pen buttons and pressure need the Android stack and are out of scope for recovery. |
-| **USB-OTG** | `dwc3-msm`, USB PHY, `ucsi_glink`, `altmode-glink` and `fsa4480-i2c` are loaded. `twrp.flags` uses `/dev/block/sdg1` with `/dev/block/usb_otg` as alternate, and `otg-watch.sh` keeps that symlink pointed at the first USB mass-storage partition (UFS takes `sda`–`sdf`, USB is usually `sdg`). `otg-mode.sh host|device` forces the controller role if Type-C role switching doesn't. |
-| **Data decryption** | FBE v2 + metadata encryption: `TW_USE_FSCRYPT_POLICY := 2`, `TW_INCLUDE_FBE_METADATA_DECRYPT := true`, `BOARD_USES_QCOM_FBE_DECRYPTION := true`. The KeyMint/Keymaster 4.1, gatekeeper and `qseecomd` services come from `sm84xx-common`, and `OF_DEFAULT_KEYMASTER_VERSION=4.1` is exported. |
-| **SD card** | The card slot is SDC2 (`8804000.sdhci`) and enumerates as **`mmcblk1`** (verified in kernel logs). `/external_sd` is declared in `twrp.flags` for `mmcblk1p1`, with exFAT handled by the kernel (`TW_NO_EXFAT_FUSE := true`). |
-| **ADB** | The Qualcomm USB gadget is configured by `init.recovery.usb.rc` from `sm84xx-common`, with `ro.recovery.usb.vid=18D1` and `ro.recovery.usb.adb.pid=4EE7`. The `a600000.ssusb` controller path is handled by the same init script the official garnet tree uses. |
-| **Old base** | Built from the current OrangeFox R12.0 sources (fox_12.1) instead of R11.3, on the official SM84xx common tree and the current SM7435 device tree. |
-| **Kernel support** | One image works with the stock 5.10 and with 6.6 kernels: modules are staged per kernel version (`vendor/lib/modules/<major.minor>`) and the load list contains both driver generations. See [docs/KERNEL-COMPAT.md](docs/KERNEL-COMPAT.md). |
-| **Extras** | Screenshots (FB2PNG/JPEG), zstd, USB storage button, FRP addon, all partition/LP tools, NTFS-3G, fastbootd, MTP, extra languages. |
+| **Resolution & Tablet UI** | The NT36532 panel (`1600×2560` native portrait) is rotated 90° (`TW_ROTATION := 90`, touch swap/flip) to **2560×1600 landscape** with a `3360×2100` (`0.762×` scale) split-pane OrangeFox theme: left pane for controls/files/menus, right pane for live console + dock + Nougat 3-button nav bar, full-width status bar (`CPU temp | RAM` · `12hr clock & date` · `Slot | codename | battery`), rounded Quick Settings panel, full-width landscape Terminal & Lockscreen, and Dark theme + IST (`+05:30`) + Force fast charge defaults. |
+| **Codename & Identity** | Unified build (`twrp_ruan_dizi` / `RUAN-DIZI`) with boot-time `set-device-codename.sh` setting `ro.product.device` / `ro.build.product` to `ruan` (5G) or `dizi` (Wi-Fi) and Redmi/POCO model names via `resetprop` so AnyKernel3 and ROM zips flash cleanly. |
+| **Touch & Pen** | `nt36532_spi.ko` + `xiaomi_touch.ko` and BOE/CSOT touch firmware are staged; finger touch works cleanly. `NVTCapacitivePen` (`input6`) is registered in kernel, though active pen tip scanning requires Xiaomi's proprietary Android `mipp`/Bluetooth daemon and is not active in recovery. |
+| **USB-OTG & ADB/MTP** | `dwc3-msm`, USB PHY, `ucsi_glink`, `altmode-glink`, and `fsa4480-i2c` are loaded; `usb-rebind.sh` and `otg-watch.sh` handle ADB/MTP and `/dev/block/usb_otg` reliably. |
+| **Data decryption** | FBE v2 + metadata encryption: `TW_USE_FSCRYPT_POLICY := 2`, `TW_INCLUDE_FBE_METADATA_DECRYPT := true`, `BOARD_USES_QCOM_FBE_DECRYPTION := true`. KeyMint/Keymaster 4.1, gatekeeper, and `qseecomd` come from `sm84xx-common`. |
+| **Charging & Thermal** | `adsp-charger.sh` boots ADSP & restarts `health-hal-2-1` for USB-PD charging/battery status; `cpu-temp.sh` links the CPU thermal zone for live status-bar temperature. |
+| **SD card** | SDC2 (`8804000.sdhci`) enumerates as `mmcblk1`; `/external_sd` uses `mmcblk1p1` with kernel exFAT (`TW_NO_EXFAT_FUSE := true`). |
+| **Kernel support** | One unified image works on both stock `5.10` and `6.6` kernels (`vendor/lib/modules/<major.minor>`). See [docs/KERNEL-COMPAT.md](docs/KERNEL-COMPAT.md). |
+| **Wipe & Fox Addons** | `twrp.flags` exposes `Metadata`, `System`, `System_EXT`, `Product`, `Vendor`, `Vendor_DLKM`, and `ODM` in **Wipe → Advanced Wipe**. **Fox Addons** includes **Remove Lockscreen Password**, **Speed Up Device**, **Remove FRP**, and **Quick Settings → Logcat** (`dump-fox-logs.sh` high-signal triage bundle). |
 
-Legend: ✅ = configured and self-checked in CI · ⏳ = needs a flash on hardware.
+Legend: ✅ = verified on hardware · ⚠️ = partial / limited by Android userspace dependency.
 
 | Feature | State |
 |---|---|
-| Display, brightness, UI scaling | ✅ (⏳ panel check) |
-| Touch (finger) | ✅ (⏳) |
-| Active pen (stylus contact) | ✅ (⏳) |
-| USB-OTG storage | ✅ (⏳) |
-| FBE / metadata decryption | ✅ (⏳) |
-| MicroSD | ✅ (⏳) |
-| adb / sideload / MTP | ✅ (⏳) |
-| Backup / restore, flashing | ✅ |
-| Fastbootd | ✅ |
+| Landscape split-pane Tablet UI (3360×2100) | ✅ |
+| Display, brightness, Dark theme & IST defaults | ✅ |
+| Touch (finger) | ✅ |
+| Active pen (stylus) | ⚠️ Kernel `input6` registered; needs Android `mipp`/BT daemon |
+| USB-OTG storage, ADB, MTP | ✅ |
+| FBE / metadata decryption | ✅ |
+| Charging (USB-PD) & CPU temperature | ✅ |
+| MicroSD | ✅ |
+| Wipe (ROM logical partitions + Metadata) & Fox Addons | ✅ |
+| Backup / restore, flashing, Fastbootd | ✅ |
 
 ---
 
@@ -91,33 +91,37 @@ product and one build. The CI is deliberately split into small pieces:
 ├── fox_ruan_dizi.mk               # OrangeFox settings
 ├── twrp_ruan_dizi.mk              # unified product for ruan + dizi
 ├── vendorsetup.sh              # fetches sm84xx-common, exports FOX/OF vars
-├── recovery/root/              # ramdisk overlay (fstab, twrp.flags, init)
-│   ├── init.recovery.qcom.rc
-│   ├── system/bin/otg-watch.sh
-│   ├── system/bin/otg-mode.sh
-│   └── system/etc/{recovery.fstab,twrp.flags,task_profiles.json}
+├── recovery/
+│   ├── root/                   # ramdisk overlay (fstab, twrp.flags, init, bin/)
+│   │   ├── init.recovery.qcom.rc
+│   │   ├── system/bin/{adsp-charger,cpu-temp,dump-fox-logs,otg-mode,otg-watch,remove-lockscreen-pass,select-modules,set-device-codename,speed-up-device,usb-rebind}.sh
+│   │   └── system/etc/{recovery.fstab,twrp.flags,task_profiles.json}
+│   └── theme/                  # 3360×2100 landscape split-pane tablet UI overlay
 ├── prebuilt/                   # binary staging area (not committed)
 │   ├── Android.mk
 │   ├── modules.seed            # modules resolved through modules.dep
 │   └── README.md
 ├── scripts/
-│   ├── fetch-prebuilts.sh       # kernel, modules, touch firmware
+│   ├── fetch-prebuilts.sh      # kernel, modules, touch firmware
 │   └── check-tree.sh           # fast validation
 ├── ci/                         # shared build logic (local + CI)
 │   ├── config.sh  sync-sources.sh  prepare-device.sh
 │   ├── build-device.sh  package.sh  make-installer-zip.sh
-│   └── list-devices.sh
+│   ├── publish-release.sh  list-devices.sh
 ├── docs/about.html             # standalone about page
 ├── docs/FEATURES.md            # per-feature notes + validation checklist
 ├── docs/KERNEL-COMPAT.md       # 5.10 and 6.6 support
 ├── docs/CLYRA-FLIP.md          # Clyra-Flip kernel compatibility
 ├── docs/TABLET-UI.md           # split/tablet UI analysis and plan
-├── patches/clyra-flip/         # fixes to apply to the Clyra-Flip repo
+├── patches/
+│   ├── clyra-flip/             # fixes to apply to the Clyra-Flip repo
+│   └── recovery/               # OrangeFox bootable/recovery C++ patches
 └── .github/
     ├── actions/free-disk-space/
     └── workflows/
-        ├── build.yml           # orchestrator (matrix, release)
+        ├── build.yml           # orchestrator (auto-versioned v1.0.x release)
         ├── _build-device.yml   # reusable worker
+        └── validate.yml        # tree, XML, shellcheck, patch & YAML checks
         └── validate.yml        # tree, shellcheck, workflow YAML
 ```
 
