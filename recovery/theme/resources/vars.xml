@@ -162,8 +162,8 @@
 		<variable name="files_np_mm_y" value="408+%cutout_w%"/>
 		
 		<!-- UI w/ NavPanel -->
-		<variable name="slider_np_y" value="%screen_h%-534"/>
-		<variable name="slider_text_np_y" value="%screen_h%-642"/>
+		<variable name="slider_np_y" value="%screen_h%-210"/>
+		<variable name="slider_text_np_y" value="%screen_h%-300"/>
 		<variable name="slider_text_y_l" value="%screen_original_h%-281"/>
 		
 		<!-- Wait screens -->
@@ -176,7 +176,7 @@
 		<variable name="part_list_btns_h" value="%screen_min_cut%-1446"/> <!-- Backup parts -->
 		<variable name="part_backup_info_y" value="%screen_h%-678"/>
 		<variable name="part_backup_line_y" value="%screen_h%-696"/>
-		<variable name="part_list_btns_9_h" value="%screen_min_cut%-1188"/> <!-- Wipe parts -->
+		<variable name="part_list_btns_9_h" value="%screen_min_cut%-830"/> <!-- Wipe parts -->
 		<variable name="part_list_mount_h" value="%screen_min_cut%-654"/> <!-- Mount parts -->
 		
 		<!--variable name="flash_img_part_expanded" value="%screen_min_cut%-1122"/-->
