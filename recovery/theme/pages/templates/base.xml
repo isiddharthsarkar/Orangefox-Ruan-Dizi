@@ -338,7 +338,7 @@
 
 			<button>
 				<fill color="%darktransparent%"/>
-				<placement x="0" y="0" w="%screen_w%" h="%screen_h%"/>
+				<placement x="0" y="0" w="3360" h="%screen_h%"/>
 				<action function="key">back</action>
 			</button>
 
@@ -353,7 +353,7 @@
 			<template name="navbar_bkg"/>
 
 			<fill color="%darktransparent%">
-				<placement x="0" y="0" w="%screen_w%" h="%screen_h%"/>
+				<placement x="0" y="0" w="3360" h="%screen_h%"/>
 			</fill>
 
 			<template name="keys"/>

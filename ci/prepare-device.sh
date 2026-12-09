@@ -44,6 +44,7 @@ echo "I: device tree installed at $DEST"
 THEME_DEST="$FOX_SOURCE/bootable/recovery/gui/theme/portrait_hdpi"
 if [ -d "$ROOT/recovery/theme" ] && [ -d "$THEME_DEST" ]; then
     git -C "$FOX_SOURCE/bootable/recovery" checkout -- gui/theme/portrait_hdpi 2>/dev/null || true
+    git -C "$FOX_SOURCE/bootable/recovery" clean -fd gui/theme/portrait_hdpi 2>/dev/null || true
     cp -rf "$ROOT/recovery/theme/." "$THEME_DEST/"
     echo "I: tablet split-pane UI overlay applied to $THEME_DEST"
 fi

@@ -97,19 +97,19 @@
 			<template name="statusbarinfo"/>
 			
 			<console>
-				<placement x="%col1_x%" y="%ab_bc_y%" w="%console_width%" h="%console_height%"/> 
+				<placement x="48" y="%ab_bc_y%" w="3264" h="%console_height%"/>
 				<condition var1="use_fixed_font" var2="0"/>
 			</console>
 			
 			<console>
-				<placement x="%col1_x%" y="%ab_bc_y%" w="%console_width%" h="%console_height%"/> 
+				<placement x="48" y="%ab_bc_y%" w="3264" h="%console_height%"/>
 				<condition var1="use_fixed_font" var2="1"/>
 				<font resource="fixed"/>
 			</console>
 			
 			<slidervalue>
 				<condition var1="tw_has_brightnesss_file" var2="1"/>
-				<placement x="-24" y="%console_brightness_y%" w="%slidervalue_w%" />
+				<placement x="24" y="%console_brightness_y%" w="3140" />
 				<data variable="tw_brightness_pct" min="10" max="100" showrange="0" showcurr="0" changeondrag="1"/>
 				<action function="set">tw_brightness=%tw_brightness_max%</action>
 				<action function="compute">tw_brightness*%tw_brightness_pct%</action>
@@ -119,21 +119,21 @@
 			
 			<button style="actionbar">
 				<condition var1="of_flashlight_enable" var2="1"/>
-				<placement x="996" y="%console_flash_y%" placement="4"/>
+				<placement x="3264" y="%console_flash_y%" placement="4"/>
 				<action function="flashlight"/>
 			</button>
 
 			<image>
 				<condition var1="of_flashlight_enable" var2="1"/>
 				<condition var1="of_flash_on" op="!=" var2="1"/>
-				<placement x="996" y="%console_flash_y%" placement="4"/>
+				<placement x="3264" y="%console_flash_y%" placement="4"/>
 				<image resource="actionbar_flash"/>
 			</image>
 
 			<image>
 				<condition var1="of_flashlight_enable" var2="1"/>
 				<condition var1="of_flash_on" var2="1"/>
-				<placement x="996" y="%console_flash_y%" placement="4"/>
+				<placement x="3264" y="%console_flash_y%" placement="4"/>
 				<image resource="actionbar_flash_on"/>
 			</image>
 

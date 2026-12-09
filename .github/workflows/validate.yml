@@ -34,6 +34,22 @@ jobs:
             ci/*.sh \
             recovery/root/system/bin/*.sh
 
+  theme-xml:
+    name: Theme XML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Parse theme XML
+        run: |
+          python3 - <<'EOF'
+          import glob, xml.etree.ElementTree as ET
+          files = sorted(glob.glob('recovery/theme/**/*.xml', recursive=True))
+          assert files, 'No theme XML files found'
+          for f in files:
+              ET.parse(f)
+              print('ok', f)
+          EOF
+
   workflow-yaml:
     name: Workflow YAML
     runs-on: ubuntu-latest
