@@ -1,5 +1,15 @@
 <?xml version="1.0"?>
 <recovery>
+	<styles>
+		<style name="group_list_compact">
+			<background color="%background%"/>
+			<group arrowresource="arrow_r" color="%groupitems_clr%"/>
+			<highlight color="%highlight_color_full%"/>
+			<fastscroll rectcolor="%accent%" w="%fastscroll_w%" rectw="%fastscroll_rectw%" recth="%fastscroll_recth%" />
+			<iconsize w="180" h="104" padding="20"/>
+			<font resource="button" spacing="%fileselector_spacing%" color="%text_menu%"/>
+		</style>
+	</styles>
 	<pages>
 		<page name="advanced">
 			<template name="base_nav"/>
@@ -14,8 +24,8 @@
 				<text>{@listbox_group_main}</text>
 			</text>
 
-			<listbox style="group_list">
-				<placement x="0" y="%row1_1a_y%" w="%screen_w%" h="600"/>
+			<listbox style="group_list_compact">
+				<placement x="0" y="%row1_1a_y%" w="%screen_w%" h="440"/>
 				<listitem name="{@mount_btn}">
 					<icon res="mount_list"/>
 					<action function="page">mount</action>
@@ -38,12 +48,12 @@
 			</listbox>
 
 			<text style="caption">
-				<placement x="%gl_text_x%" y="910"/>
+				<placement x="%gl_text_x%" y="760"/>
 				<text>{@listbox_group_additions}</text>
 			</text>
 
-			<listbox style="group_list">
-				<placement x="0" y="960" w="%screen_w%" h="1100"/>
+			<listbox style="group_list_compact">
+				<placement x="0" y="805" w="%screen_w%" h="760"/>
 				<listitem name="{@reflash_twrp}">
 					<icon res="wrench"/>
 					<condition var1="fox_branch" op="&gt;=" var2="11"/>
