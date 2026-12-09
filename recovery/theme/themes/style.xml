@@ -2,6 +2,9 @@
 <recovery>
 	<resources>
 		<image name="glass_bg" filename="glass_bg"/>
+		<image name="console_card" filename="console_card"/>
+		<image name="qs_panel" filename="qs_panel"/>
+		<image name="qs_tile" filename="qs_tile"/>
 		<image name="bolt" filename="SVG/Icons/bolt.svg" retainaspect="1" scale="1.00" tint="#FFFFFF"/>
 
 		<!-- Battery -->

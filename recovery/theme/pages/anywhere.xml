@@ -148,22 +148,11 @@
 				<action function="overlay"/>
 			</button>
 
-			<!-- Frosted glass Quick Settings panel -->
-			<fill color="#D4161D2C">
+			<!-- Rounded frosted glass Quick Settings panel -->
+			<image>
+				<image resource="qs_panel"/>
 				<placement x="682" y="108" w="1400" h="860"/>
-			</fill>
-			<fill color="#38FFFFFF">
-				<placement x="682" y="108" w="1400" h="2"/>
-			</fill>
-			<fill color="#1EFFFFFF">
-				<placement x="682" y="966" w="1400" h="2"/>
-			</fill>
-			<fill color="#38FFFFFF">
-				<placement x="682" y="108" w="2" h="860"/>
-			</fill>
-			<fill color="#1EFFFFFF">
-				<placement x="2080" y="108" w="2" h="860"/>
-			</fill>
+			</image>
 
 			<!-- Header -->
 			<text style="text_ab_title">
@@ -181,12 +170,10 @@
 			</button>
 
 			<!-- Row 1: MTP Storage | USB ADB | Mount | Flashlight -->
-			<fill color="#7A242D42">
+			<image>
+				<image resource="qs_tile"/>
 				<placement x="732" y="276" w="306" h="160"/>
-			</fill>
-			<fill color="#2EFFFFFF">
-				<placement x="732" y="276" w="306" h="2"/>
-			</fill>
+			</image>
 			<button>
 				<condition var1="tw_mtp_enabled" var2="1"/>
 				<placement x="732" y="276" w="306" h="160"/>
@@ -214,12 +201,10 @@
 				<text>Off</text>
 			</text>
 
-			<fill color="#7A242D42">
+			<image>
+				<image resource="qs_tile"/>
 				<placement x="1062" y="276" w="306" h="160"/>
-			</fill>
-			<fill color="#2EFFFFFF">
-				<placement x="1062" y="276" w="306" h="2"/>
-			</fill>
+			</image>
 			<button>
 				<condition var1="qs_adb_off" op="!=" var2="1"/>
 				<placement x="1062" y="276" w="306" h="160"/>
@@ -249,12 +234,10 @@
 				<text>Off</text>
 			</text>
 
-			<fill color="#7A242D42">
+			<image>
+				<image resource="qs_tile"/>
 				<placement x="1392" y="276" w="306" h="160"/>
-			</fill>
-			<fill color="#2EFFFFFF">
-				<placement x="1392" y="276" w="306" h="2"/>
-			</fill>
+			</image>
 			<button>
 				<placement x="1392" y="276" w="306" h="160"/>
 				<fill color="#00000000"/>
@@ -270,12 +253,10 @@
 				<text>Mount points</text>
 			</text>
 
-			<fill color="#7A242D42">
+			<image>
+				<image resource="qs_tile"/>
 				<placement x="1722" y="276" w="306" h="160"/>
-			</fill>
-			<fill color="#2EFFFFFF">
-				<placement x="1722" y="276" w="306" h="2"/>
-			</fill>
+			</image>
 			<button>
 				<condition var1="of_flash_on" var2="1"/>
 				<placement x="1722" y="276" w="306" h="160"/>
@@ -304,12 +285,10 @@
 			</text>
 
 			<!-- Row 2: Logcat | Screenshot | Reboot | Settings -->
-			<fill color="#7A242D42">
+			<image>
+				<image resource="qs_tile"/>
 				<placement x="732" y="458" w="306" h="160"/>
-			</fill>
-			<fill color="#2EFFFFFF">
-				<placement x="732" y="458" w="306" h="2"/>
-			</fill>
+			</image>
 			<button>
 				<condition var1="qs_logcat_on" var2="1"/>
 				<placement x="732" y="458" w="306" h="160"/>
@@ -339,12 +318,10 @@
 				<text>Start logging</text>
 			</text>
 
-			<fill color="#7A242D42">
+			<image>
+				<image resource="qs_tile"/>
 				<placement x="1062" y="458" w="306" h="160"/>
-			</fill>
-			<fill color="#2EFFFFFF">
-				<placement x="1062" y="458" w="306" h="2"/>
-			</fill>
+			</image>
 			<button>
 				<placement x="1062" y="458" w="306" h="160"/>
 				<fill color="#00000000"/>
@@ -360,12 +337,10 @@
 				<text>Capture screen</text>
 			</text>
 
-			<fill color="#7A242D42">
+			<image>
+				<image resource="qs_tile"/>
 				<placement x="1392" y="458" w="306" h="160"/>
-			</fill>
-			<fill color="#2EFFFFFF">
-				<placement x="1392" y="458" w="306" h="2"/>
-			</fill>
+			</image>
 			<button>
 				<placement x="1392" y="458" w="306" h="160"/>
 				<fill color="#00000000"/>
@@ -380,12 +355,10 @@
 				<text>Power menu</text>
 			</text>
 
-			<fill color="#7A242D42">
+			<image>
+				<image resource="qs_tile"/>
 				<placement x="1722" y="458" w="306" h="160"/>
-			</fill>
-			<fill color="#2EFFFFFF">
-				<placement x="1722" y="458" w="306" h="2"/>
-			</fill>
+			</image>
 			<button>
 				<placement x="1722" y="458" w="306" h="160"/>
 				<fill color="#00000000"/>
