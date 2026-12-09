@@ -301,7 +301,13 @@
 				<font resource="fixed"/>
 			</console>
 
-			<!-- Swipe down from anywhere on the full-width status bar to open Quick Settings -->
+			<!-- Swipe down or tap anywhere on the full-width status bar to open Quick Settings -->
+			<button>
+				<condition var1="tw_busy" var2="0"/>
+				<placement x="0" y="0" w="2765" h="84"/>
+				<fill color="#00000000"/>
+				<action function="overlay">quick_settings</action>
+			</button>
 			<gesture>
 				<condition var1="tw_busy" var2="0"/>
 				<placement x="0" y="0" w="2765" h="84"/>
