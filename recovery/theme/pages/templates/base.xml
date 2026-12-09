@@ -273,12 +273,14 @@
 			<console>
 				<placement x="1120" y="108" w="1605" h="1580"/>
 				<condition var1="use_fixed_font" var2="0"/>
+				<fastscroll rectcolor="%accent%" w="28" rectw="24" recth="96"/>
 			</console>
 
 			<console>
 				<placement x="1120" y="108" w="1605" h="1580"/>
 				<condition var1="use_fixed_font" var2="1"/>
 				<font resource="fixed"/>
+				<fastscroll rectcolor="%accent%" w="28" rectw="24" recth="96"/>
 			</console>
 
 			<!-- Swipe down or tap anywhere on the full-width status bar to open Quick Settings -->
