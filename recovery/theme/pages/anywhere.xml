@@ -144,255 +144,255 @@
 			<!-- Tap outside to close -->
 			<button>
 				<fill color="%darktransparent%"/>
-				<placement x="0" y="0" w="2765" h="1728"/>
+				<placement x="0" y="0" w="3360" h="2100"/>
 				<action function="overlay"/>
 			</button>
 
 			<!-- Minimal OrangeFox Quick Settings panel -->
 			<fill color="%cards_bg%">
-				<placement x="682" y="108" w="1400" h="860"/>
+				<placement x="980" y="108" w="1400" h="860"/>
 			</fill>
 			<fill color="%linecolor%">
-				<placement x="682" y="108" w="1400" h="2"/>
+				<placement x="980" y="108" w="1400" h="2"/>
 			</fill>
 			<fill color="%linecolor%">
-				<placement x="682" y="966" w="1400" h="2"/>
+				<placement x="980" y="966" w="1400" h="2"/>
 			</fill>
 
 			<!-- Header -->
 			<text style="text_ab_title">
-				<placement x="732" y="152"/>
+				<placement x="1030" y="152"/>
 				<text>Quick Settings</text>
 			</text>
 			<text style="caption">
-				<placement x="732" y="212"/>
+				<placement x="1030" y="212"/>
 				<text>OrangeFox controls</text>
 			</text>
 			<button style="btn_raised">
-				<placement x="1950" y="144" w="90" h="64"/>
+				<placement x="2248" y="144" w="90" h="64"/>
 				<text>X</text>
 				<action function="overlay"/>
 			</button>
 
 			<!-- Row 1: MTP Storage | USB ADB | Mount | Flashlight -->
 			<fill color="%background%">
-				<placement x="732" y="276" w="306" h="160"/>
+				<placement x="1030" y="276" w="306" h="160"/>
 			</fill>
 			<fill color="%linecolor%">
-				<placement x="732" y="276" w="306" h="2"/>
+				<placement x="1030" y="276" w="306" h="2"/>
 			</fill>
 			<button>
 				<condition var1="tw_mtp_enabled" var2="1"/>
-				<placement x="732" y="276" w="306" h="160"/>
+				<placement x="1030" y="276" w="306" h="160"/>
 				<fill color="%highlight_color%"/>
 				<action function="stopmtp"/>
 			</button>
 			<button>
 				<condition var1="tw_mtp_enabled" op="!=" var2="1"/>
-				<placement x="732" y="276" w="306" h="160"/>
+				<placement x="1030" y="276" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="startmtp"/>
 			</button>
 			<text style="text_body1">
-				<placement x="760" y="314"/>
+				<placement x="1058" y="314"/>
 				<text>MTP Storage</text>
 			</text>
 			<text style="caption">
 				<condition var1="tw_mtp_enabled" var2="1"/>
-				<placement x="760" y="370"/>
+				<placement x="1058" y="370"/>
 				<text>Enabled</text>
 			</text>
 			<text style="caption">
 				<condition var1="tw_mtp_enabled" op="!=" var2="1"/>
-				<placement x="760" y="370"/>
+				<placement x="1058" y="370"/>
 				<text>Off</text>
 			</text>
 
 			<fill color="%background%">
-				<placement x="1062" y="276" w="306" h="160"/>
+				<placement x="1360" y="276" w="306" h="160"/>
 			</fill>
 			<fill color="%linecolor%">
-				<placement x="1062" y="276" w="306" h="2"/>
+				<placement x="1360" y="276" w="306" h="2"/>
 			</fill>
 			<button>
 				<condition var1="qs_adb_off" op="!=" var2="1"/>
-				<placement x="1062" y="276" w="306" h="160"/>
+				<placement x="1360" y="276" w="306" h="160"/>
 				<fill color="%highlight_color%"/>
 				<action function="cmd">setprop sys.usb.config none</action>
 				<action function="set">qs_adb_off=1</action>
 			</button>
 			<button>
 				<condition var1="qs_adb_off" var2="1"/>
-				<placement x="1062" y="276" w="306" h="160"/>
+				<placement x="1360" y="276" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="cmd">setprop sys.usb.config adb</action>
 				<action function="set">qs_adb_off=0</action>
 			</button>
 			<text style="text_body1">
-				<placement x="1090" y="314"/>
+				<placement x="1388" y="314"/>
 				<text>USB ADB</text>
 			</text>
 			<text style="caption">
 				<condition var1="qs_adb_off" op="!=" var2="1"/>
-				<placement x="1090" y="370"/>
+				<placement x="1388" y="370"/>
 				<text>Enabled</text>
 			</text>
 			<text style="caption">
 				<condition var1="qs_adb_off" var2="1"/>
-				<placement x="1090" y="370"/>
+				<placement x="1388" y="370"/>
 				<text>Off</text>
 			</text>
 
 			<fill color="%background%">
-				<placement x="1392" y="276" w="306" h="160"/>
+				<placement x="1690" y="276" w="306" h="160"/>
 			</fill>
 			<fill color="%linecolor%">
-				<placement x="1392" y="276" w="306" h="2"/>
+				<placement x="1690" y="276" w="306" h="2"/>
 			</fill>
 			<button>
-				<placement x="1392" y="276" w="306" h="160"/>
+				<placement x="1690" y="276" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="overlay"/>
 				<action function="page">mount</action>
 			</button>
 			<text style="text_body1">
-				<placement x="1420" y="314"/>
+				<placement x="1718" y="314"/>
 				<text>Mount</text>
 			</text>
 			<text style="caption">
-				<placement x="1420" y="370"/>
+				<placement x="1718" y="370"/>
 				<text>Mount points</text>
 			</text>
 
 			<fill color="%background%">
-				<placement x="1722" y="276" w="306" h="160"/>
+				<placement x="2020" y="276" w="306" h="160"/>
 			</fill>
 			<fill color="%linecolor%">
-				<placement x="1722" y="276" w="306" h="2"/>
+				<placement x="2020" y="276" w="306" h="2"/>
 			</fill>
 			<button>
 				<condition var1="of_flash_on" var2="1"/>
-				<placement x="1722" y="276" w="306" h="160"/>
+				<placement x="2020" y="276" w="306" h="160"/>
 				<fill color="%highlight_color%"/>
 				<action function="flashlight"/>
 			</button>
 			<button>
 				<condition var1="of_flash_on" op="!=" var2="1"/>
-				<placement x="1722" y="276" w="306" h="160"/>
+				<placement x="2020" y="276" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="flashlight"/>
 			</button>
 			<text style="text_body1">
-				<placement x="1750" y="314"/>
+				<placement x="2048" y="314"/>
 				<text>Flashlight</text>
 			</text>
 			<text style="caption">
 				<condition var1="of_flash_on" var2="1"/>
-				<placement x="1750" y="370"/>
+				<placement x="2048" y="370"/>
 				<text>On</text>
 			</text>
 			<text style="caption">
 				<condition var1="of_flash_on" op="!=" var2="1"/>
-				<placement x="1750" y="370"/>
+				<placement x="2048" y="370"/>
 				<text>Off</text>
 			</text>
 
 			<!-- Row 2: Logcat | Screenshot | Reboot | Settings -->
 			<fill color="%background%">
-				<placement x="732" y="458" w="306" h="160"/>
+				<placement x="1030" y="458" w="306" h="160"/>
 			</fill>
 			<fill color="%linecolor%">
-				<placement x="732" y="458" w="306" h="2"/>
+				<placement x="1030" y="458" w="306" h="2"/>
 			</fill>
 			<button>
-				<placement x="732" y="458" w="306" h="160"/>
+				<placement x="1030" y="458" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="cmd">mkdir -p /sdcard/Fox/logs &amp;&amp; logcat -d -f /sdcard/Fox/logs/logcat.log</action>
 				<action function="overlay"/>
 			</button>
 			<text style="text_body1">
-				<placement x="760" y="496"/>
+				<placement x="1058" y="496"/>
 				<text>Logcat</text>
 			</text>
 			<text style="caption">
-				<placement x="760" y="552"/>
+				<placement x="1058" y="552"/>
 				<text>Dump to /Fox/logs</text>
 			</text>
 
 			<fill color="%background%">
-				<placement x="1062" y="458" w="306" h="160"/>
+				<placement x="1360" y="458" w="306" h="160"/>
 			</fill>
 			<fill color="%linecolor%">
-				<placement x="1062" y="458" w="306" h="2"/>
+				<placement x="1360" y="458" w="306" h="2"/>
 			</fill>
 			<button>
-				<placement x="1062" y="458" w="306" h="160"/>
+				<placement x="1360" y="458" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="overlay"/>
 				<action function="screenshot"/>
 			</button>
 			<text style="text_body1">
-				<placement x="1090" y="496"/>
+				<placement x="1388" y="496"/>
 				<text>Screenshot</text>
 			</text>
 			<text style="caption">
-				<placement x="1090" y="552"/>
+				<placement x="1388" y="552"/>
 				<text>Capture screen</text>
 			</text>
 
 			<fill color="%background%">
-				<placement x="1392" y="458" w="306" h="160"/>
+				<placement x="1690" y="458" w="306" h="160"/>
 			</fill>
 			<fill color="%linecolor%">
-				<placement x="1392" y="458" w="306" h="2"/>
+				<placement x="1690" y="458" w="306" h="2"/>
 			</fill>
 			<button>
-				<placement x="1392" y="458" w="306" h="160"/>
+				<placement x="1690" y="458" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="overlay">reboot</action>
 			</button>
 			<text style="text_body1">
-				<placement x="1420" y="496"/>
+				<placement x="1718" y="496"/>
 				<text>Reboot</text>
 			</text>
 			<text style="caption">
-				<placement x="1420" y="552"/>
+				<placement x="1718" y="552"/>
 				<text>Power menu</text>
 			</text>
 
 			<fill color="%background%">
-				<placement x="1722" y="458" w="306" h="160"/>
+				<placement x="2020" y="458" w="306" h="160"/>
 			</fill>
 			<fill color="%linecolor%">
-				<placement x="1722" y="458" w="306" h="2"/>
+				<placement x="2020" y="458" w="306" h="2"/>
 			</fill>
 			<button>
-				<placement x="1722" y="458" w="306" h="160"/>
+				<placement x="2020" y="458" w="306" h="160"/>
 				<fill color="#00000000"/>
 				<action function="overlay"/>
 				<action function="page">settings</action>
 			</button>
 			<text style="text_body1">
-				<placement x="1750" y="496"/>
+				<placement x="2048" y="496"/>
 				<text>Settings</text>
 			</text>
 			<text style="caption">
-				<placement x="1750" y="552"/>
+				<placement x="2048" y="552"/>
 				<text>Preferences</text>
 			</text>
 
 			<!-- Brightness slider -->
 			<text style="text_body1">
-				<placement x="732" y="668"/>
+				<placement x="1030" y="668"/>
 				<text>Brightness</text>
 			</text>
 			<text style="caption">
-				<placement x="2028" y="672" placement="1"/>
+				<placement x="2326" y="672" placement="1"/>
 				<text>%tw_brightness_pct%%</text>
 			</text>
 			<slidervalue>
 				<condition var1="tw_has_brightnesss_file" var2="1"/>
-				<placement x="710" y="718" w="1340"/>
+				<placement x="1008" y="718" w="1340"/>
 				<data variable="tw_brightness_pct" min="10" max="100" showrange="0" showcurr="0" changeondrag="1"/>
 				<action function="set">tw_brightness=%tw_brightness_max%</action>
 				<action function="compute">tw_brightness*%tw_brightness_pct%</action>
@@ -402,19 +402,19 @@
 
 			<!-- Bottom quick pills -->
 			<button style="btn_raised">
-				<placement x="732" y="846" w="400" h="76"/>
+				<placement x="1030" y="846" w="400" h="76"/>
 				<text>Save Logs</text>
 				<action function="cmd">mkdir -p /sdcard/Fox/logs &amp;&amp; cp /tmp/recovery.log /sdcard/Fox/logs/recovery.log &amp;&amp; dmesg &gt; /sdcard/Fox/logs/dmesg.log</action>
 				<action function="overlay"/>
 			</button>
 			<button style="btn_raised">
-				<placement x="1182" y="846" w="400" h="76"/>
+				<placement x="1480" y="846" w="400" h="76"/>
 				<text>Terminal</text>
 				<action function="overlay"/>
 				<action function="page">terminal</action>
 			</button>
 			<button style="btn_raised_hl">
-				<placement x="1632" y="846" w="396" h="76"/>
+				<placement x="1930" y="846" w="396" h="76"/>
 				<text>Close</text>
 				<action function="overlay"/>
 			</button>

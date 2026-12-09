@@ -262,22 +262,22 @@
         <template name="tablet_right_pane">
 			<!-- Status bar hairline divider -->
 			<fill color="%linecolor%">
-				<placement x="0" y="84" w="2765" h="2"/>
+				<placement x="0" y="84" w="3360" h="2"/>
 			</fill>
 
 			<!-- Split divider -->
 			<fill color="%linecolor%">
-				<placement x="1080" y="86" w="2" h="1642"/>
+				<placement x="1080" y="86" w="2" h="2014"/>
 			</fill>
 
 			<console>
-				<placement x="1120" y="108" w="1605" h="1580"/>
+				<placement x="1120" y="108" w="2200" h="1952"/>
 				<condition var1="use_fixed_font" var2="0"/>
 				<fastscroll rectcolor="%accent%" w="28" rectw="24" recth="96"/>
 			</console>
 
 			<console>
-				<placement x="1120" y="108" w="1605" h="1580"/>
+				<placement x="1120" y="108" w="2200" h="1952"/>
 				<condition var1="use_fixed_font" var2="1"/>
 				<font resource="fixed"/>
 				<fastscroll rectcolor="%accent%" w="28" rectw="24" recth="96"/>
@@ -286,13 +286,13 @@
 			<!-- Swipe down or tap anywhere on the full-width status bar to open Quick Settings -->
 			<button>
 				<condition var1="tw_busy" var2="0"/>
-				<placement x="0" y="0" w="2765" h="84"/>
+				<placement x="0" y="0" w="3360" h="84"/>
 				<fill color="#00000000"/>
 				<action function="overlay">quick_settings</action>
 			</button>
 			<gesture>
 				<condition var1="tw_busy" var2="0"/>
-				<placement x="0" y="0" w="2765" h="84"/>
+				<placement x="0" y="0" w="3360" h="84"/>
 				<fill color="#00000000"/>
 				<settings side="3" sense="150"/>
 				<action function="overlay">quick_settings</action>
@@ -373,7 +373,7 @@
         <template name="status_bg">			
 			<fill color="#000000">
 				<condition var1="hide_notch" var2="1"/>
-				<placement x="0" y="0" w="2765" h="%status_h%"/>
+				<placement x="0" y="0" w="3360" h="%status_h%"/>
 			</fill>
 		</template>
 

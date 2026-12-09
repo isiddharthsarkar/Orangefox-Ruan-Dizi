@@ -5,7 +5,7 @@
 -->
 <recovery>
 	<details>
-		<resolution width="2765" h="1728"/>
+		<resolution width="3360" h="2100"/>
 		<themeversion>3</themeversion>
 	</details>
 	
@@ -19,8 +19,8 @@
 	<variables>
 		<variable name="of" value="%screen_h%-400"/>
 		<variable name="rec" value="%screen_h%-320"/>
-		<variable name="screen_width" value="2765"/>
-		<variable name="screen_height" value="1728"/>
+		<variable name="screen_width" value="3360"/>
+		<variable name="screen_height" value="2100"/>
 		<variable name="header_color" value="#000000"/>
 		<variable name="background_color" value="#000000"/>
 	</variables>
@@ -35,22 +35,22 @@
 
 			<image>
 				<image resource="splash_bg"/>
-				<placement x="1382" y="%center_y%" placement="4"/>
+				<placement x="1680" y="%center_y%" placement="4"/>
 			</image>
 
 			<image>
 				<image resource="splash_logo"/>
-				<placement x="1382" y="%center_y%" placement="4"/>
+				<placement x="1680" y="%center_y%" placement="4"/>
 			</image>
 
 			<text style="menu_text">
-				<placement x="1382" y="%of%" placement="4"/>
+				<placement x="1680" y="%of%" placement="4"/>
 				<font resource="of" color="#ffffff"/>
 				<text>OrangeFox</text>
 			</text>
 
 			<text style="menu_text">
-				<placement x="1382" y="%rec%" placement="4"/>
+				<placement x="1680" y="%rec%" placement="4"/>
 				<font resource="recovery" color="#ffffff"/>
 				<text>Recovery</text>
 			</text>

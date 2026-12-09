@@ -781,18 +781,18 @@
 		<page name="terminal">
 			<background color="%background%"/>
 			<fill color="%linecolor%">
-				<placement x="0" y="84" w="2765" h="2"/>
+				<placement x="0" y="84" w="3360" h="2"/>
 			</fill>
 			<template name="statusbarinfo"/>
 			<button>
 				<condition var1="tw_busy" var2="0"/>
-				<placement x="0" y="0" w="2765" h="84"/>
+				<placement x="0" y="0" w="3360" h="84"/>
 				<fill color="#00000000"/>
 				<action function="overlay">quick_settings</action>
 			</button>
 			<gesture>
 				<condition var1="tw_busy" var2="0"/>
-				<placement x="0" y="0" w="2765" h="84"/>
+				<placement x="0" y="0" w="3360" h="84"/>
 				<fill color="#00000000"/>
 				<settings side="3" sense="150"/>
 				<action function="overlay">quick_settings</action>
@@ -801,18 +801,18 @@
 			<terminal>
 				<condition var1="tw_hide_kb" var2="0"/>
 				<condition var1="key_numbar" op="!=" var2="1"/>
-				<placement x="48" y="%terminal_y%" w="2669" h="%terminal_height%"/>
+				<placement x="48" y="%terminal_y%" w="3264" h="%terminal_height%"/>
 			</terminal>
 
 			<terminal>
 				<condition var1="tw_hide_kb" var2="1"/>
-				<placement x="48" y="%terminal_y%" w="2669" h="%terminal_nokb_height%"/>
+				<placement x="48" y="%terminal_y%" w="3264" h="%terminal_nokb_height%"/>
 			</terminal>
 
 			<terminal>
 				<condition var1="tw_hide_kb" var2="0"/>
 				<condition var1="key_numbar" var2="1"/>
-				<placement x="48" y="%terminal_y%" w="2669" h="%terminal_num_height%"/>
+				<placement x="48" y="%terminal_y%" w="3264" h="%terminal_num_height%"/>
 			</terminal>
 
 			<template name="keyboard_land"/>

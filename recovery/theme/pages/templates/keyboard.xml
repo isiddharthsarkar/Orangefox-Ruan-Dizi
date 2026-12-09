@@ -144,12 +144,12 @@
 			</fill>
 		</template>
 
-		<!-- Full-width 2765px landscape terminal modifier bar -->
+		<!-- Full-width 3360px landscape terminal modifier bar -->
 		<template name="keyboard_terminal_land">
 			<keyboard>
 				<condition var1="key_numbar" op="!=" var2="1"/>
 				<condition var1="tw_hide_kb" var2="0"/>
-				<placement x="0" y="%keyboard_terminal_y%" w="2765" h="96"/>
+				<placement x="0" y="%keyboard_terminal_y%" w="3360" h="96"/>
 				<background color="%keyboard_bg%"/>
 				<key-alphanumeric color="%keyboard_bg%" font="keylabel-bold" textcolor="%text%"/>
 				<key-other color="%keyboard_bg%" font="keylabel-bold" textcolor="%text_light%"/>
@@ -164,14 +164,14 @@
 				<highlight color="%keyboard_hl%"/>
 				<ctrlhighlight color="%keyboard_hl%"/>
 				<layout1>
-					<keysize height="96" width="395"/>
-					<row1 key01="395:k:29" key02="395:c:27" long02=":c:3" key03="395:c:9" key04="395:k:105" key05="395:k:108" key06="395:k:103" key07="395:k:106"/>
+					<keysize height="96" width="480"/>
+					<row1 key01="480:k:29" key02="480:c:27" long02=":c:3" key03="480:c:9" key04="480:k:105" key05="480:k:108" key06="480:k:103" key07="480:k:106"/>
 				</layout1>
 			</keyboard>
 			<keyboard>
 				<condition var1="key_numbar" var2="1"/>
 				<condition var1="tw_hide_kb" var2="0"/>
-				<placement x="0" y="%keyboard_term_num_y%" w="2765" h="96"/>
+				<placement x="0" y="%keyboard_term_num_y%" w="3360" h="96"/>
 				<background color="%keyboard_bg%"/>
 				<key-alphanumeric color="%keyboard_bg%" font="keylabel-bold" textcolor="%text%"/>
 				<key-other color="%keyboard_bg%" font="keylabel-bold" textcolor="%text_light%"/>
@@ -186,72 +186,72 @@
 				<highlight color="%keyboard_hl%"/>
 				<ctrlhighlight color="%keyboard_hl%"/>
 				<layout1>
-					<keysize height="96" width="395"/>
-					<row1 key01="395:k:29" key02="395:c:27" long02=":c:3" key03="395:c:9" key04="395:k:105" key05="395:k:108" key06="395:k:103" key07="395:k:106"/>
+					<keysize height="96" width="480"/>
+					<row1 key01="480:k:29" key02="480:c:27" long02=":c:3" key03="480:c:9" key04="480:k:105" key05="480:k:108" key06="480:k:103" key07="480:k:106"/>
 				</layout1>
 			</keyboard>
 		</template>
 
-		<!-- Full-width 2765px landscape keyboard for Terminal -->
+		<!-- Full-width 3360px landscape keyboard for Terminal -->
 		<template name="keyboard_land">
 			<keyboard>
 				<condition var1="key_numbar" var2="1"/>
 				<condition var1="tw_hide_kb" var2="0"/>
-				<placement x="0" y="%keyboard_num_y%" w="2765" h="116"/>
+				<placement x="0" y="%keyboard_num_y%" w="3360" h="116"/>
 				<background color="%keyboard_bg%"/>
 				<key-alphanumeric color="%keyboard_bg%" font="keylabel" textcolor="%text%"/>
 				<highlight color="%keyboard_hl%"/>
 				<layout1>
-					<keysize height="116" width="276"/>
-					<row1 key01="278:1" key02="277:2" key03="277:3" key04="277:4" key05="277:5" key06="276:6" key07="276:7" key08="276:8" key09="276:9" key10="275:0"/>
+					<keysize height="116" width="336"/>
+					<row1 key01="336:1" key02="336:2" key03="336:3" key04="336:4" key05="336:5" key06="336:6" key07="336:7" key08="336:8" key09="336:9" key10="336:0"/>
 				</layout1>
 			</keyboard>
 
 			<keyboard>
 				<condition var1="tw_hide_kb" var2="0"/>
-				<placement x="2" y="%keyboard_y%" w="2760"/>
+				<placement x="0" y="%keyboard_y%" w="3360"/>
 				<background color="%keyboard_bg%"/>
 				<key-alphanumeric color="%keyboard_bg%" font="keylabel" textcolor="%text%"/>
 				<key-other color="%keyboard_bg%" font="keylabel-bold" textcolor="%text_light%"/>
 				<longpress font="keylabel-longpress" textcolor="%text_light%" x="18" y="12"/>
 				<keylabel key="0:c:8" text="" resource="backspace"/>
 				<keylabel key=" " text="" resource="space" noalt="1"/>
-				<keylabel key="414:action" text="" resource="enter" alt="enter_new"/>
+				<keylabel key="504:action" text="" resource="enter" alt="enter_new"/>
 				<highlight color="%keyboard_hl%"/>
 				<capshighlight color="%keyboard_hl%"/>
 				<layout1>
-					<keysize height="160" width="276"/>
+					<keysize height="160" width="336"/>
 					<row1 key01="q" long01="1" key02="w" long02="2" key03="e" long03="3" key04="r" long04="4" key05="t" long05="5" key06="y" long06="6" key07="u" long07="7" key08="i" long08="8" key09="o" long09="9" key10="p" long10="0"/>
-					<row2 key01="138:" key02="a" long02="@" key03="s" long03="#" key04="d" long04="$" key05="f" long05="%" key06="g" long06="&amp;" key07="h" long07="*" key08="j" long08="-" key09="k" long09="+" key10="l" long10="_" key11="138:"/>
-					<row3 key01="414:layout2" key02="z" long02="!" key03="x" long03="&quot;" key04="c" long04="'" key05="v" long05=":" key06="b" long06=";" key07="n" long07="," key08="m" long08="?" key09="414:c:8"/>
-					<row4 key01="414:layout3" key02="/" key03="1380: " key04="." key05="414:action"/>
+					<row2 key01="168:" key02="a" long02="@" key03="s" long03="#" key04="d" long04="$" key05="f" long05="%" key06="g" long06="&amp;" key07="h" long07="*" key08="j" long08="-" key09="k" long09="+" key10="l" long10="_" key11="168:"/>
+					<row3 key01="504:layout2" key02="z" long02="!" key03="x" long03="&quot;" key04="c" long04="'" key05="v" long05=":" key06="b" long06=";" key07="n" long07="," key08="m" long08="?" key09="504:c:8"/>
+					<row4 key01="504:layout3" key02="/" key03="1680: " key04="." key05="504:action"/>
 					<keylabel key="0:layout2" text="" resource="shift"/>
 					<keylabel key="0:layout3" text="?123"/>
 				</layout1>
 				<layout2>
-					<keysize height="161" width="276" capslock="0" revert_layout="1"/>
+					<keysize height="161" width="336" capslock="0" revert_layout="1"/>
 					<row1 key01="Q" long01="1" key02="W" long02="2" key03="E" long03="3" key04="R" long04="4" key05="T" long05="5" key06="Y" long06="6" key07="U" long07="7" key08="I" long08="8" key09="O" long09="9" key10="P" long10="0"/>
-					<row2 key01="138:" key02="A" long02="@" key03="S" long03="#" key04="D" long04="$" key05="F" long05="%" key06="G" long06="&amp;" key07="H" long07="*" key08="J" long08="-" key09="K" long09="+" key10="L" long10="_" key11="138:"/>
-					<row3 key01="414:layout1" key02="Z" long02="!" key03="X" long03="&quot;" key04="C" long04="'" key05="V" long05=":" key06="B" long06=";" key07="N" long07="," key08="M" long08="?" key09="414:c:8"/>
-					<row4 key01="414:layout3" key02="/" key03="1380: " key04="." key05="414:action"/>
+					<row2 key01="168:" key02="A" long02="@" key03="S" long03="#" key04="D" long04="$" key05="F" long05="%" key06="G" long06="&amp;" key07="H" long07="*" key08="J" long08="-" key09="K" long09="+" key10="L" long10="_" key11="168:"/>
+					<row3 key01="504:layout1" key02="Z" long02="!" key03="X" long03="&quot;" key04="C" long04="'" key05="V" long05=":" key06="B" long06=";" key07="N" long07="," key08="M" long08="?" key09="504:c:8"/>
+					<row4 key01="504:layout3" key02="/" key03="1680: " key04="." key05="504:action"/>
 					<keylabel key="0:layout1" text="" resource="shift_fill"/>
 					<keylabel key="0:layout3" text="?123"/>
 				</layout2>
 				<layout3>
-					<keysize height="161" width="276"/>
+					<keysize height="161" width="336"/>
 					<row1 key01="1" key02="2" key03="3" key04="4" key05="5" key06="6" key07="7" key08="8" key09="9" key10="0"/>
-					<row2 key01="138:" key02="@" key03="#" key04="$" key05="%" key06="&amp;" key07="*" key08="-" key09="+" key10="_" key11="138:"/>
-					<row3 key01="414:layout4" key02="!" key03="276:c:34" key04="'" key05=":" key06=";" key07="," key08="?" key09="414:c:8"/>
-					<row4 key01="414:layout1" key02="/" key03="1380: " key04="." key05="414:action"/>
+					<row2 key01="168:" key02="@" key03="#" key04="$" key05="%" key06="&amp;" key07="*" key08="-" key09="+" key10="_" key11="168:"/>
+					<row3 key01="504:layout4" key02="!" key03="336:c:34" key04="'" key05=":" key06=";" key07="," key08="?" key09="504:c:8"/>
+					<row4 key01="504:layout1" key02="/" key03="1680: " key04="." key05="504:action"/>
 					<keylabel key="0:layout1" text="ABC"/>
 					<keylabel key="0:layout4" text="~\{"/>
 				</layout3>
 				<layout4>
-					<keysize height="161" width="276"/>
+					<keysize height="161" width="336"/>
 					<row1 key01="1" key02="2" key03="3" key04="4" key05="5" key06="6" key07="7" key08="8" key09="9" key10="0"/>
-					<row2 key01="138:" key02="{" key03="}" key04="[" key05="]" key06="(" key07=")" key08="&lt;" key09="&gt;" key10="|" key11="138:"/>
-					<row3 key01="414:layout3" key02="%" key03="^" key04="=" key05="\" key06="~" key07="`" key08="?" key09="414:c:8"/>
-					<row4 key01="414:layout1" key02="/" key03="1380: " key04="." key05="414:action"/>
+					<row2 key01="168:" key02="{" key03="}" key04="[" key05="]" key06="(" key07=")" key08="&lt;" key09="&gt;" key10="|" key11="168:"/>
+					<row3 key01="504:layout3" key02="%" key03="^" key04="=" key05="\" key06="~" key07="`" key08="?" key09="504:c:8"/>
+					<row4 key01="504:layout1" key02="/" key03="1680: " key04="." key05="504:action"/>
 					<keylabel key="0:layout1" text="ABC"/>
 					<keylabel key="0:layout3" text="?123"/>
 				</layout4>
@@ -259,7 +259,7 @@
 
 			<fill color="%keyboard_bg%">
 				<condition var1="tw_hide_kb" var2="0"/>
-				<placement x="0" y="%row_nav_y%" w="2765" h="%nav_h%"/>
+				<placement x="0" y="%row_nav_y%" w="3360" h="%nav_h%"/>
 			</fill>
 		</template>
 	</templates>

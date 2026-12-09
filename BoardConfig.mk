@@ -58,8 +58,8 @@ TARGET_OTA_ASSERT_DEVICE := ruan,dizi,ruan_dizi,Redmi Pad Pro,Redmi Pad Pro 5G,P
 # ---------------------------------------------------------------------------
 # The NT36532 panel is natively 1600x2560 (portrait). Rotate 90 degrees
 # clockwise to 2560x1600 landscape for the tablet split-pane UI (and swap/flip
-# touch coordinates to match), with a 2765x1728 theme resolution (0.926x scale,
-# down from 1.48x) so controls and text are crisp and tablet-sized.
+# touch coordinates to match), with a 3360x2100 theme resolution (0.762x scale,
+# down from 1.48x) so controls and text are crisp and compact for the tablet.
 TARGET_SCREEN_WIDTH := 1600
 TARGET_SCREEN_HEIGHT := 2560
 TARGET_SCREEN_DENSITY := 320
