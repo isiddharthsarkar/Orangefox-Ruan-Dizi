@@ -271,13 +271,13 @@
 			</fill>
 
 			<console>
-				<placement x="1120" y="108" w="2200" h="1952"/>
+				<placement x="1120" y="108" w="2200" h="1612"/>
 				<condition var1="use_fixed_font" var2="0"/>
 				<fastscroll rectcolor="%accent%" w="28" rectw="24" recth="96"/>
 			</console>
 
 			<console>
-				<placement x="1120" y="108" w="2200" h="1952"/>
+				<placement x="1120" y="108" w="2200" h="1612"/>
 				<condition var1="use_fixed_font" var2="1"/>
 				<font resource="fixed"/>
 				<fastscroll rectcolor="%accent%" w="28" rectw="24" recth="96"/>

@@ -137,25 +137,25 @@
 		<variable name="nav_panel_full_h" value="%screen_w%-360"/>
 		<variable name="nav_panel_id" value="0"/>
 		<variable name="nav_panel_w" value="%screen_w%-96"/>
-		<variable name="nav_panel_x" value="48"/>
+		<variable name="nav_panel_x" value="1729"/>
 		<variable name="nav_panel_y" value="%screen_h%-360"/>
 		<variable name="nav_icon_y" value="%screen_h%-282"/>
 		<variable name="nav_text_y" value="%screen_h%-202"/>
 		<variable name="nav_item_y" value="%screen_h%-252"/>
-		<variable name="nav_item_1" value="171"/>
-		<variable name="nav_item_2" value="417"/>
-		<variable name="nav_item_3" value="663"/>
-		<variable name="nav_item_4" value="909"/>
+		<variable name="nav_item_1" value="1852"/>
+		<variable name="nav_item_2" value="2098"/>
+		<variable name="nav_item_3" value="2344"/>
+		<variable name="nav_item_4" value="2590"/>
 		<variable name="nav_path_w" value="648"/>
 
 		
 		<variable name="np_pill_w" value="192"/>
 		<variable name="np_pill_h" value="96"/>
 		<variable name="np_pill_y" value="%screen_h%-330"/>
-		<variable name="np_pill_x1" value="75"/> <!-- 48 + 27 -->
-		<variable name="np_pill_x2" value="321"/> <!-- 48 + 27 + np_pill_w + 27 + 27 -->
-		<variable name="np_pill_x3" value="567"/>
-		<variable name="np_pill_x4" value="813"/>
+		<variable name="np_pill_x1" value="1756"/>
+		<variable name="np_pill_x2" value="2002"/>
+		<variable name="np_pill_x3" value="2248"/>
+		<variable name="np_pill_x4" value="2494"/>
 		
 		<!-- File Selector w/ NavPanel -->
 		<variable name="files_np_w" value="%screen_min_cut%-600"/>
@@ -341,8 +341,8 @@
 		<variable name="row_nav_y" value="%screen_h%-144"/>
 		<variable name="row_navbtn_w" value="318"/>
 		<variable name="row_navbtn_y" value="%screen_h%-72"/>
-		<variable name="back_button_x" value="237"/>
-		<variable name="slideout_button_x" value="843"/>
+		<variable name="back_button_x" value="1918"/>
+		<variable name="slideout_button_x" value="2524"/>
 		<variable name="nav_h" value="144"/>
 		
 		<!-- Status Bar -->

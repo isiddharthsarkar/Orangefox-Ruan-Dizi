@@ -5,34 +5,34 @@
 			<!-- Left: CPU temp | RAM usage / total RAM -->
 			<text style="text_status">
 				<condition var1="show_cpu_temp" var2="0"/>
-				<placement x="%status_indent_left%" y="%status_info_y%"/>
+				<placement x="%status_indent_left%" y="22"/>
 				<text>RAM: %tw_ram_usage%</text>
 			</text>
 			<text style="text_status">
 				<condition var1="show_cpu_temp" var2="1"/>
-				<placement x="%status_indent_left%" y="%status_info_y%"/>
+				<placement x="%status_indent_left%" y="22"/>
 				<text>{@cpu_temp} | RAM: %tw_ram_usage%</text>
 			</text>
 
 			<!-- Middle: 12hr clock with seconds, full day, date, full month, year -->
 			<text style="text_status">
 				<condition var1="tw_simulate_actions" var2="1"/>
-				<placement x="1680" y="%status_info_y%" placement="5"/>
+				<placement x="1680" y="22" placement="5"/>
 				<text>{@simulating}</text>
 			</text>
 			<text style="text_status">
 				<condition var1="tw_simulate_actions" op="!=" var2="1"/>
-				<placement x="1680" y="%status_info_y%" placement="5"/>
+				<placement x="1680" y="22" placement="5"/>
 				<text>%tw_time_full%</text>
 			</text>
 
 			<!-- Right: Active A/B slot | Codename | Landscape battery icon + % -->
 			<text style="text_status">
-				<placement x="3125" y="%status_info_y%" placement="1"/>
+				<placement x="3115" y="22" placement="1"/>
 				<text>Slot %tw_active_slot% | %property.ro.product.device% |</text>
 			</text>
 			<battery style="battery_style_2">
-				<placement x="3312" y="%battery_2_y%" w="63" h="32"/>
+				<placement x="3150" y="26" w="63" h="32"/>
 			</battery>
 		</template>
 	</templates>

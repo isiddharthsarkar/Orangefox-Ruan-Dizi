@@ -1,0 +1,31 @@
+--- a/twrp-functions.cpp
++++ b/twrp-functions.cpp
+@@ -2691,28 +2691,6 @@
+ #endif
+     gui_msg(Msg("fox_build_date=[Build date]: {1}")(DataManager::GetStrValue("FOX_BUILD_DATE_REAL").c_str()));
+     
+-    if (uppercase(FOX_BUILD) == "UNOFFICIAL")
+-      	gui_msg(Msg(msg::kWarning, "fox_build_type_unofficial=[Build type]: Unofficial. No official support for unofficial builds"));
+-    else {
+-    	gui_msg(Msg("fox_build_type=[Build type]: {1}")(FOX_BUILD_TYPE));
+-    	if (uppercase(FOX_BUILD_TYPE) == "BETA" || uppercase(FOX_BUILD_TYPE) == "STABLE") {
+-    	    string tg_link = "https://t.me/OrangeFoxChat";
+-    	    gui_msg(Msg("fox_support=[Support]   : {1}")(tg_link.c_str()));
+-    	} else {
+-    	    gui_msg(Msg(msg::kWarning, "fox_nosupport=[Support]   : No official support for unknown builds"));
+-    	}
+-    }
+-#ifdef OF_ENABLE_LAB
+-    gui_print_color("error", "\n*** CONFIDENTIAL ALPHA. NOT FOR RELEASE!! ***\n\n");
+-#endif
+-
+-    gui_print("\n");
+-    gui_msg(Msg(msg::kGreen, "fox_websites=OrangeFox websites:"));
+-    string download_link = "https://orangefox.download/";
+-    string faq_link = "https://wiki.orangefox.tech/guides/";
+-    gui_msg(Msg("fox_downloads=[Downloads] : {1}")(download_link.c_str()));
+-    gui_msg(Msg("fox_faq=[Guides/FAQ]: {1}")(faq_link.c_str()));
+-
+     gui_print("--------------------------\n");
+     Fox_Has_Welcomed++;
+ }
