@@ -450,7 +450,7 @@
 			</text>
 
 			<listbox style="group_list_compact">
-				<placement x="0" y="580" w="%screen_w%" h="560"/>
+				<placement x="0" y="580" w="%screen_w%" h="640"/>
 				<listitem name="{@module_of_set}">
 					<condition var1="fileexists" var2="/FFiles/OF_backup_settings/OF_backup_settings.zip"/>
 					<icon res="archive"/>
@@ -515,6 +515,11 @@
 					<action function="cmd">/system/bin/remove-lockscreen-pass.sh</action>
 				</listitem>
 
+				<listitem name="Speed Up Device">
+					<icon res="archive"/>
+					<action function="cmd">/system/bin/speed-up-device.sh</action>
+				</listitem>
+
 				<listitem name="{@module_initd}">
 					<condition var1="fox_vab_device" op="!=" var2="1"/>
 					<condition var1="fileexists" var2="%of_initd_zip%"/>
@@ -559,14 +564,14 @@
             <text style="caption">
                 <condition var1="fox_vab_device" var2="1"/>
                 <condition var1="fox_support_ksu" var2="1"/>
-                <placement x="%gl_text_x%" y="1170"/>
+                <placement x="%gl_text_x%" y="1250"/>
                 <text>Other root: needs supported kernel</text>
             </text>
 
             <listbox style="group_list_compact">
                 <condition var1="fox_vab_device" var2="1"/>
                 <condition var1="fox_support_ksu" var2="1"/>
-                <placement x="0" y="1215" w="%screen_w%" h="340"/>
+                <placement x="0" y="1295" w="%screen_w%" h="340"/>
 
                 <listitem name="{@module_install} KernelSU %ksu_ver%">
                     <condition var1="fileexists" var2="/FFiles/KernelSU/KernelSU_Installer.zip"/>
