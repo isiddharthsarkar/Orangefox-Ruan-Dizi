@@ -10,7 +10,10 @@ no pen support, flaky USB-OTG, no working data decryption, SD-card mounting
 problems and unreliable adb.
 
 > **Status:** built in CI and tested on real hardware (`ruan` / `dizi`) with a custom **2560×1600 landscape split-pane tablet UI**, working FBE decryption, USB-PD charging/CPU temperature reporting, ADB/MTP, and unified `ruan`/`dizi` runtime codename detection.
-> See [Status](#status) for the issue-by-issue notes.
+>
+> **Latest Release (`v1.0.4`):** [GitHub Releases](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/tag/v1.0.4) · [Recovery `.img`](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.0.4/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.4-20261209.img) · [Flashable `.zip`](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.0.4/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.4-20261209.zip)
+>
+> See [Status](#status) for the issue-by-issue notes and [docs/XDA-POST.md](docs/XDA-POST.md) for the XDA thread template.
 
 ---
 
