@@ -15,7 +15,7 @@
 			</text>
 
 			<listbox style="group_list">
-				<placement x="0" y="%row1_1a_y%" w="%screen_w%" h="480"/>
+				<placement x="0" y="%row1_1a_y%" w="%screen_w%" h="600"/>
 				<listitem name="{@mount_btn}">
 					<icon res="mount_list"/>
 					<action function="page">mount</action>
@@ -38,12 +38,12 @@
 			</listbox>
 
 			<text style="caption">
-				<placement x="%gl_text_x%" y="775"/>
+				<placement x="%gl_text_x%" y="910"/>
 				<text>{@listbox_group_additions}</text>
 			</text>
 
 			<listbox style="group_list">
-				<placement x="0" y="820" w="%screen_w%" h="520"/>
+				<placement x="0" y="960" w="%screen_w%" h="1100"/>
 				<listitem name="{@reflash_twrp}">
 					<icon res="wrench"/>
 					<condition var1="fox_branch" op="&gt;=" var2="11"/>
