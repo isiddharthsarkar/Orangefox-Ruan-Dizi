@@ -1,0 +1,41 @@
+diff --git a/gui/action.cpp b/gui/action.cpp
+index 293dd16..998873f 100755
+--- a/gui/action.cpp
++++ b/gui/action.cpp
+@@ -1659,6 +1659,19 @@ int GUIAction::wipe(std::string arg)
+ 			  skip = true;
+ 			}
+ 		    }
++		  else if (wipe_path == "SPEEDUP")
++		    {
++		      std::string cmd_output;
++		      int rc = TWFunc::Exec_Cmd("/system/bin/speed-up-device.sh", cmd_output, true);
++		      if (!cmd_output.empty())
++			gui_print("%s\n", cmd_output.c_str());
++		      if (rc != 0)
++			{
++			  ret_val = false;
++			  break;
++			}
++		      skip = true;
++		    }
+ 		  if (!skip)
+ 		    {
+ 		      if (!PartitionManager.Wipe_By_Path(wipe_path))
+diff --git a/partitionmanager.cpp b/partitionmanager.cpp
+index b52a7d4..f21348d 100755
+--- a/partitionmanager.cpp
++++ b/partitionmanager.cpp
+@@ -3000,6 +3000,12 @@ void TWPartitionManager::Get_Partition_List(string ListType,
+ 				datamedia.Mount_Point = "INTERNAL";
+ 				datamedia.selected = 0;
+ 				Partition_List->push_back(datamedia);
++
++				struct PartitionList speedup;
++				speedup.Display_Name = "Speed Up Device";
++				speedup.Mount_Point = "SPEEDUP";
++				speedup.selected = 0;
++				Partition_List->push_back(speedup);
+ 			}
+ 		}
+ 	} else if (ListType == "flashimg") {
