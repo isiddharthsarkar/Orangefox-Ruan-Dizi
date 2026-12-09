@@ -352,7 +352,7 @@
 				<placement x="848" y="500" w="392" h="180"/>
 				<fill color="#00000000"/>
 				<highlight color="%highlight_color%"/>
-				<action function="cmd">mkdir -p /sdcard/Fox/logs &amp;&amp; logcat -d -f /sdcard/Fox/logs/logcat.log</action>
+				<action function="cmd">/system/bin/dump-fox-logs.sh</action>
 				<action function="overlay"/>
 			</button>
 			<image>
