@@ -511,7 +511,7 @@
 				</listitem>
 
 				<listitem name="Remove Lockscreen Password">
-					<icon res="lockscreen"/>
+					<icon res="archive"/>
 					<action function="cmd">/system/bin/remove-lockscreen-pass.sh</action>
 				</listitem>
 
