@@ -290,32 +290,18 @@
 				<placement x="732" y="458" w="306" h="160"/>
 			</image>
 			<button>
-				<condition var1="qs_logcat_on" var2="1"/>
-				<placement x="732" y="458" w="306" h="160"/>
-				<fill color="#33ED7002"/>
-				<action function="cmd">killall logcat</action>
-				<action function="set">qs_logcat_on=0</action>
-			</button>
-			<button>
-				<condition var1="qs_logcat_on" op="!=" var2="1"/>
 				<placement x="732" y="458" w="306" h="160"/>
 				<fill color="#00000000"/>
-				<action function="cmd">mkdir -p /sdcard/Fox/logs &amp;&amp; logcat -f /sdcard/Fox/logs/logcat.log &amp;</action>
-				<action function="set">qs_logcat_on=1</action>
+				<action function="cmd">mkdir -p /sdcard/Fox/logs &amp;&amp; logcat -d -f /sdcard/Fox/logs/logcat.log</action>
+				<action function="overlay"/>
 			</button>
 			<text style="text_body1">
 				<placement x="760" y="496"/>
 				<text>Logcat</text>
 			</text>
 			<text style="caption">
-				<condition var1="qs_logcat_on" var2="1"/>
 				<placement x="760" y="552"/>
-				<text>Logging...</text>
-			</text>
-			<text style="caption">
-				<condition var1="qs_logcat_on" op="!=" var2="1"/>
-				<placement x="760" y="552"/>
-				<text>Start logging</text>
+				<text>Dump to /Fox/logs</text>
 			</text>
 
 			<image>

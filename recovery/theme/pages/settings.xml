@@ -967,7 +967,7 @@
 
 			<image>
 				<image resource="logo_about"/>
-				<placement x="%about_logo_x%" y="%row2_1a_y%" placement="2"/>
+				<placement x="%about_logo_x%" y="360" placement="2"/>
 			</image>
 
 			<button style="actionbar">
@@ -984,31 +984,31 @@
 
 			<text>
 				<font resource="about" color="%text%"/>
-				<placement x="%about_logo_x%" y="540"/>
+				<placement x="%about_logo_x%" y="520"/>
 				<text>OrangeFox Recovery</text>
 			</text>
 
 			<text>
 				<font resource="orangefont" color="%text%"/>
-				<placement x="%about_logo_x%" y="630"/>
+				<placement x="%about_logo_x%" y="610"/>
 				<text>{@version}: %fox_actual_build%</text>
 			</text>
 
 			<text>
 				<font resource="orangefont" color="%text%"/>
-				<placement x="%about_logo_x%" y="690"/>
+				<placement x="%about_logo_x%" y="670"/>
 				<text>{@build_type}: %fox_build_type1%</text>
 			</text>
 
 			<text>
 				<font resource="orangefont" color="%text%"/>
-				<placement x="%about_logo_x%" y="750"/>
+				<placement x="%about_logo_x%" y="730"/>
 				<text>{@abt_device}: %fox_compatibility_fox_device%</text>
 			</text>
 
 			<text>
 				<font resource="orangefont" color="%text%"/>
-				<placement x="%about_logo_x%" y="810"/>
+				<placement x="%about_logo_x%" y="790"/>
 				<text>{@abt_maintainer}: Siddharth_Sarkar</text>
 			</text>
 
