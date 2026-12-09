@@ -103,7 +103,8 @@ done
 
 sync
 rm -rf "$TMP"
-ui_print "Done. Reboot to recovery."
+ui_print "Done. Rebooting to recovery..."
+(sleep 1; reboot recovery) >/dev/null 2>&1 &
 exit 0
 EOF
 
