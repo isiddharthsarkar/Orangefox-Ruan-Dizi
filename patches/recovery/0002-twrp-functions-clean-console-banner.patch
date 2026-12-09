@@ -1,8 +1,16 @@
 --- a/twrp-functions.cpp
 +++ b/twrp-functions.cpp
-@@ -2691,28 +2691,6 @@
+@@ -2690,29 +2690,14 @@
+     gui_msg(Msg("fox_misc=[Misc]      : {1}")(Fox_Home.c_str()));
  #endif
      gui_msg(Msg("fox_build_date=[Build date]: {1}")(DataManager::GetStrValue("FOX_BUILD_DATE_REAL").c_str()));
++    {
++        std::string git_rel;
++        std::ifstream rel_file("/system/etc/fox_git_release");
++        if (rel_file.is_open() && std::getline(rel_file, git_rel) && !git_rel.empty()) {
++            gui_print("[Git Release]: %s\n", git_rel.c_str());
++        }
++    }
      
 -    if (uppercase(FOX_BUILD) == "UNOFFICIAL")
 -      	gui_msg(Msg(msg::kWarning, "fox_build_type_unofficial=[Build type]: Unofficial. No official support for unofficial builds"));

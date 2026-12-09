@@ -40,6 +40,7 @@ else
 fi
 
 echo "I: device tree installed at $DEST"
+printf '%s\n' "${RUAN_RELEASE_VERSION:-v1.0.0}" > "$DEST/recovery/root/system/etc/fox_git_release"
 
 THEME_DEST="$FOX_SOURCE/bootable/recovery/gui/theme/portrait_hdpi"
 if [ -d "$ROOT/recovery/theme" ] && [ -d "$THEME_DEST" ]; then
