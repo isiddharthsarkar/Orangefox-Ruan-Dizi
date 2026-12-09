@@ -12,7 +12,7 @@
 		<image name="qs_settings" filename="SVG/Icons/wrench.svg" retainaspect="1" scale="2.4" tint="#FFFFFF"/>
 		<image name="qs_switch_on" filename="SVG/Controls/switch_on.svg" retainaspect="1" scale="0.65" tint="%accent%"/>
 		<image name="qs_switch_off" filename="SVG/Controls/switch_off.svg" retainaspect="1" scale="0.65" tint="#888888"/>
-		<shape name="qs_panel_bg" color="%cards_bg%" radius="36" w="1760" h="688"/>
+		<shape name="qs_panel_bg" color="%cards_bg%" radius="36" w="1760" h="708"/>
 		<shape name="qs_tile_bg" color="%background%" radius="24" w="392" h="204"/>
 		<shape name="qs_tile_bg_on" color="%highlight_color%" radius="24" w="392" h="204"/>
 		<shape name="qs_handle_pill" color="#888888" radius="-1" w="180" h="10"/>
@@ -435,11 +435,11 @@
 			<!-- Brightness slider + percentage (no label) -->
 			<slidervalue>
 				<condition var1="tw_has_brightnesss_file" var2="1"/>
-				<placement x="848" y="632" w="1520" h="96"/>
+				<placement x="848" y="632" w="1500" h="96"/>
 				<resource handle="handle" handlehover="handle_h"/>
 				<font resource="caption" color="%text%"/>
 				<colors line="%text_dark%" slider="%accent%"/>
-				<dimensions lineh="8" linepadding="0" sliderw="96" sliderh="96"/>
+				<dimensions lineh="6" linepadding="0" sliderw="64" sliderh="64"/>
 				<data variable="tw_brightness_pct" min="10" max="100" showrange="0" showcurr="0" changeondrag="1"/>
 				<action function="set">tw_brightness=%tw_brightness_max%</action>
 				<action function="compute">tw_brightness*%tw_brightness_pct%</action>
@@ -447,17 +447,17 @@
 				<action function="setbrightness">%tw_brightness%</action>
 			</slidervalue>
 			<text style="caption_hl">
-				<placement x="2512" y="660" placement="1"/>
+				<placement x="2512" y="662" placement="1"/>
 				<text>%tw_brightness_pct%%</text>
 			</text>
 
 			<!-- Bottom rounded close handle bar -->
 			<image>
-				<placement x="1590" y="758"/>
+				<placement x="1590" y="778"/>
 				<image resource="qs_handle_pill"/>
 			</image>
 			<button>
-				<placement x="1440" y="732" w="480" h="72"/>
+				<placement x="1440" y="748" w="480" h="80"/>
 				<fill color="#00000000"/>
 				<action function="overlay"/>
 			</button>

@@ -53,4 +53,5 @@ lsmod > "$OUT/state/lsmod.txt" 2>&1
     fi
 } > "$OUT/summary.txt" 2>&1
 
-echo "Saved Fox diagnostics to $OUT"
+echo "Logcat & diagnostics saved to $OUT"
+echo "Summary: $OUT/summary.txt"
