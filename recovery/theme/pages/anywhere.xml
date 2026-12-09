@@ -143,16 +143,21 @@
 
 			<!-- Tap outside to close -->
 			<button>
-				<fill color="#88080B12"/>
+				<fill color="%darktransparent%"/>
 				<placement x="0" y="0" w="2765" h="1728"/>
 				<action function="overlay"/>
 			</button>
 
-			<!-- Rounded frosted glass Quick Settings panel -->
-			<image>
-				<image resource="qs_panel"/>
+			<!-- Minimal OrangeFox Quick Settings panel -->
+			<fill color="%cards_bg%">
 				<placement x="682" y="108" w="1400" h="860"/>
-			</image>
+			</fill>
+			<fill color="%linecolor%">
+				<placement x="682" y="108" w="1400" h="2"/>
+			</fill>
+			<fill color="%linecolor%">
+				<placement x="682" y="966" w="1400" h="2"/>
+			</fill>
 
 			<!-- Header -->
 			<text style="text_ab_title">
@@ -170,14 +175,16 @@
 			</button>
 
 			<!-- Row 1: MTP Storage | USB ADB | Mount | Flashlight -->
-			<image>
-				<image resource="qs_tile"/>
+			<fill color="%background%">
 				<placement x="732" y="276" w="306" h="160"/>
-			</image>
+			</fill>
+			<fill color="%linecolor%">
+				<placement x="732" y="276" w="306" h="2"/>
+			</fill>
 			<button>
 				<condition var1="tw_mtp_enabled" var2="1"/>
 				<placement x="732" y="276" w="306" h="160"/>
-				<fill color="#33ED7002"/>
+				<fill color="%highlight_color%"/>
 				<action function="stopmtp"/>
 			</button>
 			<button>
@@ -201,14 +208,16 @@
 				<text>Off</text>
 			</text>
 
-			<image>
-				<image resource="qs_tile"/>
+			<fill color="%background%">
 				<placement x="1062" y="276" w="306" h="160"/>
-			</image>
+			</fill>
+			<fill color="%linecolor%">
+				<placement x="1062" y="276" w="306" h="2"/>
+			</fill>
 			<button>
 				<condition var1="qs_adb_off" op="!=" var2="1"/>
 				<placement x="1062" y="276" w="306" h="160"/>
-				<fill color="#33ED7002"/>
+				<fill color="%highlight_color%"/>
 				<action function="cmd">setprop sys.usb.config none</action>
 				<action function="set">qs_adb_off=1</action>
 			</button>
@@ -234,10 +243,12 @@
 				<text>Off</text>
 			</text>
 
-			<image>
-				<image resource="qs_tile"/>
+			<fill color="%background%">
 				<placement x="1392" y="276" w="306" h="160"/>
-			</image>
+			</fill>
+			<fill color="%linecolor%">
+				<placement x="1392" y="276" w="306" h="2"/>
+			</fill>
 			<button>
 				<placement x="1392" y="276" w="306" h="160"/>
 				<fill color="#00000000"/>
@@ -253,14 +264,16 @@
 				<text>Mount points</text>
 			</text>
 
-			<image>
-				<image resource="qs_tile"/>
+			<fill color="%background%">
 				<placement x="1722" y="276" w="306" h="160"/>
-			</image>
+			</fill>
+			<fill color="%linecolor%">
+				<placement x="1722" y="276" w="306" h="2"/>
+			</fill>
 			<button>
 				<condition var1="of_flash_on" var2="1"/>
 				<placement x="1722" y="276" w="306" h="160"/>
-				<fill color="#33ED7002"/>
+				<fill color="%highlight_color%"/>
 				<action function="flashlight"/>
 			</button>
 			<button>
@@ -285,10 +298,12 @@
 			</text>
 
 			<!-- Row 2: Logcat | Screenshot | Reboot | Settings -->
-			<image>
-				<image resource="qs_tile"/>
+			<fill color="%background%">
 				<placement x="732" y="458" w="306" h="160"/>
-			</image>
+			</fill>
+			<fill color="%linecolor%">
+				<placement x="732" y="458" w="306" h="2"/>
+			</fill>
 			<button>
 				<placement x="732" y="458" w="306" h="160"/>
 				<fill color="#00000000"/>
@@ -304,10 +319,12 @@
 				<text>Dump to /Fox/logs</text>
 			</text>
 
-			<image>
-				<image resource="qs_tile"/>
+			<fill color="%background%">
 				<placement x="1062" y="458" w="306" h="160"/>
-			</image>
+			</fill>
+			<fill color="%linecolor%">
+				<placement x="1062" y="458" w="306" h="2"/>
+			</fill>
 			<button>
 				<placement x="1062" y="458" w="306" h="160"/>
 				<fill color="#00000000"/>
@@ -323,10 +340,12 @@
 				<text>Capture screen</text>
 			</text>
 
-			<image>
-				<image resource="qs_tile"/>
+			<fill color="%background%">
 				<placement x="1392" y="458" w="306" h="160"/>
-			</image>
+			</fill>
+			<fill color="%linecolor%">
+				<placement x="1392" y="458" w="306" h="2"/>
+			</fill>
 			<button>
 				<placement x="1392" y="458" w="306" h="160"/>
 				<fill color="#00000000"/>
@@ -341,10 +360,12 @@
 				<text>Power menu</text>
 			</text>
 
-			<image>
-				<image resource="qs_tile"/>
+			<fill color="%background%">
 				<placement x="1722" y="458" w="306" h="160"/>
-			</image>
+			</fill>
+			<fill color="%linecolor%">
+				<placement x="1722" y="458" w="306" h="2"/>
+			</fill>
 			<button>
 				<placement x="1722" y="458" w="306" h="160"/>
 				<fill color="#00000000"/>

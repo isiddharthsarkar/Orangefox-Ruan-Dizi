@@ -258,40 +258,25 @@
 			<template name="navbar_back_classic"/>
 		</template>
         
-        <!-- Tablet split-pane right side: ambient backdrop + rounded terminal window -->
+        <!-- Tablet split-pane right side: minimal divider + live console -->
         <template name="tablet_right_pane">
-			<!-- Right-pane ambient mesh backdrop (1683x1728, never covers left pane) -->
-			<image>
-				<image resource="glass_right_bg"/>
-				<placement x="1082" y="0" w="1683" h="1728"/>
-			</image>
-
-			<!-- Frosted glass status bar backdrop + hairline rim -->
-			<fill color="#7A141A28">
-				<placement x="0" y="0" w="2765" h="84"/>
-			</fill>
-			<fill color="#2EFFFFFF">
+			<!-- Status bar hairline divider -->
+			<fill color="%linecolor%">
 				<placement x="0" y="84" w="2765" h="2"/>
 			</fill>
 
 			<!-- Split divider -->
-			<fill color="#2EFFFFFF">
+			<fill color="%linecolor%">
 				<placement x="1080" y="86" w="2" h="1642"/>
 			</fill>
 
-			<!-- Right-pane rounded frosted glass terminal window -->
-			<image>
-				<image resource="console_card"/>
-				<placement x="1104" y="104" w="1636" h="1598"/>
-			</image>
-
 			<console>
-				<placement x="1132" y="188" w="1580" h="1494"/>
+				<placement x="1120" y="108" w="1605" h="1580"/>
 				<condition var1="use_fixed_font" var2="0"/>
 			</console>
 
 			<console>
-				<placement x="1132" y="188" w="1580" h="1494"/>
+				<placement x="1120" y="108" w="1605" h="1580"/>
 				<condition var1="use_fixed_font" var2="1"/>
 				<font resource="fixed"/>
 			</console>

@@ -780,14 +780,7 @@
 
 		<page name="terminal">
 			<background color="%background%"/>
-			<image>
-				<image resource="glass_bg"/>
-				<placement x="0" y="0" w="2765" h="1728"/>
-			</image>
-			<fill color="#7A141A28">
-				<placement x="0" y="0" w="2765" h="84"/>
-			</fill>
-			<fill color="#2EFFFFFF">
+			<fill color="%linecolor%">
 				<placement x="0" y="84" w="2765" h="2"/>
 			</fill>
 			<template name="statusbarinfo"/>
