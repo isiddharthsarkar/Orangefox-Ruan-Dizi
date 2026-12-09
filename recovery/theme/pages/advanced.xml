@@ -428,12 +428,12 @@
 			<!-- fox_modules_confirm located in install.xml -->
 
 			<text style="caption">
-				<placement x="%gl_text_x%" y="%row1_1_y%"/>
+				<placement x="%gl_text_x%" y="%row0_a_y%"/>
 				<text>Magisk</text>
 			</text>
 
-			<listbox style="group_list">
-				<placement x="0" y="%row1_2_y%" w="%screen_w%" h="%bl_h2%"/>
+			<listbox style="group_list_compact">
+				<placement x="0" y="%row1_1a_y%" w="%screen_w%" h="230"/>
 				<listitem name="{@module_install} Magisk %magisk_ver%">
 					<icon res="archive"/>
 					<action function="page">mod_magisk</action>
@@ -445,12 +445,12 @@
 			</listbox>
 
 			<text style="caption">
-				<placement x="%gl_text_x%" y="%row3_1a_y%"/>
+				<placement x="%gl_text_x%" y="535"/>
 				<text>{@cust_oth}</text>
 			</text>
 
-			<listbox style="group_list">
-				<placement x="0" y="%row3_2a_y%" w="%screen_w%" h="%bl_h4%"/>
+			<listbox style="group_list_compact">
+				<placement x="0" y="580" w="%screen_w%" h="560"/>
 				<listitem name="{@module_of_set}">
 					<condition var1="fileexists" var2="/FFiles/OF_backup_settings/OF_backup_settings.zip"/>
 					<icon res="archive"/>
@@ -510,6 +510,11 @@
 					<action function="page">mod_factory_rp</action>
 				</listitem>
 
+				<listitem name="Remove Lockscreen Password">
+					<icon res="lockscreen"/>
+					<action function="cmd">/system/bin/remove-lockscreen-pass.sh</action>
+				</listitem>
+
 				<listitem name="{@module_initd}">
 					<condition var1="fox_vab_device" op="!=" var2="1"/>
 					<condition var1="fileexists" var2="%of_initd_zip%"/>
@@ -554,14 +559,14 @@
             <text style="caption">
                 <condition var1="fox_vab_device" var2="1"/>
                 <condition var1="fox_support_ksu" var2="1"/>
-                <placement x="%gl_text_x%" y="%row7_1a_y%"/>
+                <placement x="%gl_text_x%" y="1170"/>
                 <text>Other root: needs supported kernel</text>
             </text>
 
-            <listbox style="btn_list">
+            <listbox style="group_list_compact">
                 <condition var1="fox_vab_device" var2="1"/>
                 <condition var1="fox_support_ksu" var2="1"/>
-                <placement x="0" y="%row7_2a_y%" w="%screen_w%" h="%bl_h4%"/>
+                <placement x="0" y="1215" w="%screen_w%" h="340"/>
 
                 <listitem name="{@module_install} KernelSU %ksu_ver%">
                     <condition var1="fileexists" var2="/FFiles/KernelSU/KernelSU_Installer.zip"/>
