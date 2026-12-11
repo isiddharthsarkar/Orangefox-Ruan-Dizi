@@ -7,6 +7,22 @@ thread) and fill in PASS / FAIL / N/A.
 Baseline: `v1.0.4` is the current working release. Remaining known issues are
 cosmetic UI glitches.
 
+## Automated evidence
+
+Most rows below can be evidenced without eyeballing: in recovery, open the
+Terminal (or use `adb shell`) and run
+
+```sh
+/system/bin/dump-fox-logs.sh
+```
+
+then attach the generated `summary.txt` (under `/sdcard/Fox/logs/`, falling
+back to `/tmp/`) to the test report. It records battery capacity/status, USB
+gadget state, KeyMint properties, loaded vs staged kernel modules, CPU
+thermal zones and storage mounts - i.e. rows 7, 8, 12, 13, 19, 20 and 21.
+The remaining rows (display, touch, pen, brightness, flashing) still need a
+human at the device; attach a photo/screenshot for UI failures.
+
 | # | Test | Expected | ruan | dizi |
 |---|---|---|---|---|
 | 1 | Boot to recovery from power off | OrangeFox UI appears | | |

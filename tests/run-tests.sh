@@ -79,6 +79,76 @@ test_next_version() {
 
 test_tree() {
     bash scripts/check-tree.sh >/dev/null
+    bash scripts/check-deps.sh >/dev/null
+}
+
+test_verify_image() {
+    # Craft a minimal v0 boot image: 2048-byte page, kernel/ramdisk sizes
+    # in the standard header offsets (8 / 16 / 36).
+    python3 - "$TMP/boot.img" <<'EOF'
+import struct, sys
+page = 2048
+hdr = bytearray(1632)
+hdr[0:8] = b"ANDROID!"
+struct.pack_into("<I", hdr, 8, 100)     # kernel_size
+struct.pack_into("<I", hdr, 16, 200)    # ramdisk_size
+struct.pack_into("<I", hdr, 36, page)   # page_size
+out = bytes(hdr).ljust(page, b"\0") + b"K" * 100
+out = out.ljust(page * 2, b"\0") + b"R" * 200
+out = out.ljust(page * 3, b"\0")
+open(sys.argv[1], "wb").write(out)
+EOF
+    bash ci/make-installer-zip.sh "$TMP/boot.img" "$TMP/boot.zip" >/dev/null
+    bash ci/verify-image.sh "$TMP/boot.img" "$TMP/boot.zip" >/dev/null
+    # Bad magic must be rejected.
+    head -c 8192 /dev/zero > "$TMP/bad.img"
+    if bash ci/verify-image.sh "$TMP/bad.img" >/dev/null 2>&1; then
+        echo "verify-image accepted a non-boot image" >&2
+        return 1
+    fi
+    # An image larger than the 100 MiB recovery partition must be rejected.
+    cp "$TMP/boot.img" "$TMP/big.img"
+    truncate -s 104857601 "$TMP/big.img"
+    if bash ci/verify-image.sh "$TMP/big.img" >/dev/null 2>&1; then
+        echo "verify-image accepted an oversize image" >&2
+        return 1
+    fi
+}
+
+test_theme_canvas() {
+    python3 - <<'EOF'
+import glob
+import xml.etree.ElementTree as ET
+from collections import Counter
+
+ui = ET.parse("recovery/theme/ui.xml").getroot()
+res = ui.find("./details/resolution")
+W, H = int(res.get("width")), int(res.get("height"))
+
+pages = Counter()
+bad = []
+for f in sorted(glob.glob("recovery/theme/**/*.xml", recursive=True)):
+    root = ET.parse(f).getroot()
+    for p in root.iter("page"):
+        pages[p.get("name")] += 1
+    for el in root.iter():
+        for child in el:
+            if child.tag != "placement":
+                continue
+            try:
+                x, y = int(child.get("x")), int(child.get("y"))
+                w, h = int(child.get("w", 0)), int(child.get("h", 0))
+            except (TypeError, ValueError):
+                continue  # %var% placements are resolved at runtime
+            if x < 0 or y < 0 or x + w > W or y + h > H:
+                bad.append(f"{f}: {el.tag} at ({x},{y}) {w}x{h} overflows {W}x{H}")
+assert not bad, "\n".join(bad)
+dups = [n for n, c in pages.items() if c > 1]
+assert not dups, f"duplicate overlay pages: {dups}"
+vars_ = Counter(v.get("name") for v in ET.parse("recovery/theme/resources/vars.xml").getroot().iter("variable"))
+vdups = [n for n, c in vars_.items() if c > 1]
+assert not vdups, f"duplicate theme variables: {vdups}"
+EOF
 }
 
 test_xml_yaml() {
@@ -107,8 +177,10 @@ run "device matrix JSON" test_list_devices
 run "installer zip" test_installer_zip
 run "package img + zip (no sha256)" test_package
 run "next-version auto tag" test_next_version
-run "device tree checks" test_tree
+run "device tree + deps checks" test_tree
+run "verify-image (boot header/size)" test_verify_image
 run "theme XML / workflow YAML" test_xml_yaml
+run "theme canvas bounds" test_theme_canvas
 
 echo
 echo "$PASS passed, $FAIL failed"

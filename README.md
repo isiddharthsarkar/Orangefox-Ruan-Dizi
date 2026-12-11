@@ -146,7 +146,10 @@ product and one build. The CI is deliberately split into small pieces:
 
 - the build runs in its own reusable job, separate from validation and release;
 - the job syncs, prepares, builds and uploads its artifacts;
-- ccache and the kernel/vendor checkouts are cached;
+- ccache and the kernel/vendor checkouts are cached; the kernel/vendor
+  checkouts are pinned to the commits in `deps.lock` (`--no-pin` in
+  `scripts/fetch-prebuilts.sh` tracks branch tips instead), and every
+  packaged image/zip must pass `ci/verify-image.sh` before upload;
 - every successful build publishes its assets to GitHub Releases with an
   auto-incremented version: a tag (`v*`) creates a release for that tag,
   while manual/scheduled runs bump the patch of the highest existing
@@ -250,7 +253,8 @@ incremented release, never a single permanent number:
 
 - `./tests/run-tests.sh` - self-contained tests for the device matrix, the
   installer zip, packaging (img + zip, no sha256), the auto-version bump
-  (`ci/next-version.sh`), the device tree checks and the theme XML /
+  (`ci/next-version.sh`), boot-image verification (`ci/verify-image.sh`),
+  theme canvas bounds, `deps.lock` consistency and the theme XML /
   workflow YAML. CI runs it in the `Validate device tree` workflow.
 - `docs/REGRESSION.md` - the hardware checklist to run on both `ruan` and
   `dizi` after a release candidate; report results with the

@@ -34,3 +34,4 @@ pin() {
 } > "$OUT"
 
 echo "I: wrote $OUT"
+bash "$ROOT/scripts/check-deps.sh"

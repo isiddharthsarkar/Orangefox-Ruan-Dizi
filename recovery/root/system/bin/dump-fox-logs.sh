@@ -41,6 +41,18 @@ lsmod > "$OUT/state/lsmod.txt" 2>&1
     echo "Crypto   : $(getprop ro.crypto.state)"
     echo "USB      : cfg=$(getprop sys.usb.config) state=$(getprop sys.usb.state)"
     echo ""
+    echo "=== Hardware checklist evidence (docs/REGRESSION.md) ==="
+    echo "Battery  : $(cat /sys/class/power_supply/battery/capacity 2>/dev/null)% $(cat /sys/class/power_supply/battery/status 2>/dev/null) (type=$(cat /sys/class/power_supply/battery/type 2>/dev/null))"
+    echo "USB UDCs : $(ls /sys/class/udc 2>/dev/null | tr '\n' ' ')"
+    echo "KeyMint  : $(getprop | grep -i keymint | head -n 3 | tr '\n' ';')"
+    echo "Modules  : loaded=$(grep -c . /proc/modules 2>/dev/null) staged=[$(ls /vendor/lib/modules 2>/dev/null | tr '\n' ' ')]"
+    echo "CPU temp : $(cat /tmp/cpu_temp 2>/dev/null)"
+    for zone in /sys/class/thermal/thermal_zone*; do
+        [ -f "$zone/type" ] && [ -f "$zone/temp" ] && echo "  $zone $(cat "$zone/type" 2>/dev/null)=$(cat "$zone/temp" 2>/dev/null)"
+    done
+    echo "Storage mounts:"
+    grep -E 'sdcard|media_rw|fuse' "$OUT/state/mounts.txt" 2>/dev/null | head -n 10
+    echo ""
     echo "=== Logcat Errors (*:E) ==="
     logcat -b all -d -v threadtime '*:E' 2>/dev/null | tail -n 120
     echo ""

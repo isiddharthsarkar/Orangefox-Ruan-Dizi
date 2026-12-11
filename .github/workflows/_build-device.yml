@@ -147,6 +147,12 @@ jobs:
         id: package
         run: ./ci/package.sh
 
+      # Fail the build (no upload, no release) if the image is not a valid
+      # boot image, does not fit the recovery partition, or the zip layout
+      # is wrong.
+      - name: Verify image and zip
+        run: ./ci/verify-image.sh "${{ steps.package.outputs.artifact }}" "${{ steps.package.outputs.zip_artifact }}"
+
       - name: Upload recovery image
         uses: actions/upload-artifact@v7
         with:
