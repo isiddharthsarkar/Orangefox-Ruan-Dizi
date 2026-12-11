@@ -147,9 +147,10 @@ product and one build. The CI is deliberately split into small pieces:
 - the build runs in its own reusable job, separate from validation and release;
 - the job syncs, prepares, builds and uploads its artifacts;
 - ccache and the kernel/vendor checkouts are cached;
-- every successful build publishes its assets to GitHub Releases: a tag
-  (`v*`) creates a release for that tag, manual/scheduled runs update the
-  rolling `latest` pre-release;
+- every successful build publishes its assets to GitHub Releases with an
+  auto-incremented version: a tag (`v*`) creates a release for that tag,
+  while manual/scheduled runs bump the patch of the highest existing
+  `vX.Y.Z` tag (`v1.0.4` → `v1.0.5` → …) via `ci/next-version.sh`;
 - `validate.yml` is a separate fast gate (tree checks, shellcheck, YAML).
 
 The same `ci/` scripts run locally, so CI and a developer build do exactly the
@@ -226,25 +227,31 @@ not touch `boot`, `vendor_boot` or `vbmeta`.
 ### CI
 
 Run **Actions → OrangeFox Recovery → Run workflow** and choose the branch.
-There is one unified build for ruan and dizi. It uploads the `.img`, the
-flashable `.zip` and their `.sha256` files.
-The version comes from the `release_version` workflow input (default `1.0`,
-also settable as `RUAN_RELEASE_VERSION` for local builds). On a tag build the
-tag is used instead (`v2.5` becomes `2.5`).
+There is one unified build for ruan and dizi. It uploads the `.img` and the
+flashable `.zip`. No `.sha256` files are published (deliberately, for user
+convenience).
+The version comes from the `release_version` workflow input (default
+`auto`): the highest existing `vX.Y.Z` release tag gets its patch bumped
+(`v1.0.4` → `v1.0.5`), computed by `ci/next-version.sh`. An explicit
+`vX.Y.Z` can be entered instead (also settable as `RUAN_RELEASE_VERSION`
+for local builds). On a tag build the pushed tag is used as-is.
 
-After a successful build the assets are also attached to **Releases**:
+After a successful build the assets are attached to **Releases** as a new
+stable release at that version - every successful build gets its own
+incremented release, never a single permanent number:
 
 - a tag push (`v*`) creates a release for that tag;
-- a manual or scheduled run recreates the rolling **`latest`** pre-release,
-  so its assets always match the most recent successful build.
+- a manual or scheduled run creates the next auto-incremented `vX.Y.Z`
+  release, so the newest successful build is always the latest release.
 
 ---
 
 ## Testing
 
 - `./tests/run-tests.sh` - self-contained tests for the device matrix, the
-  installer zip, packaging (img + zip + sha256), the device tree checks and the
-  theme XML / workflow YAML. CI runs it in the `Validate device tree` workflow.
+  installer zip, packaging (img + zip, no sha256), the auto-version bump
+  (`ci/next-version.sh`), the device tree checks and the theme XML /
+  workflow YAML. CI runs it in the `Validate device tree` workflow.
 - `docs/REGRESSION.md` - the hardware checklist to run on both `ruan` and
   `dizi` after a release candidate; report results with the
   "Device test report" issue template.

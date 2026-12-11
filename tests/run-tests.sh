@@ -58,7 +58,23 @@ test_package() {
         bash ci/package.sh >/dev/null
     ls "$TMP/artifacts"/*UNOFFICIAL-9.9*.img >/dev/null
     ls "$TMP/artifacts"/*UNOFFICIAL-9.9*.zip >/dev/null
-    (cd "$TMP/artifacts" && sha256sum -c ./*.sha256) >/dev/null
+    # sha256 files are deliberately not published (user convenience).
+    if ls "$TMP/artifacts"/*.sha256 >/dev/null 2>&1; then
+        echo "unexpected .sha256 file(s) in artifacts:" >&2
+        ls "$TMP/artifacts" >&2
+        return 1
+    fi
+}
+
+test_next_version() {
+    # No tags yet -> first release.
+    [ "$(printf '' | bash ci/next-version.sh)" = "v1.0.0" ]
+    # Highest vX.Y.Z wins by version sort (v1.0.10 > v1.0.9); non-semver
+    # tags such as v2.5 / latest are ignored.
+    [ "$(printf 'v1.0.4\nv1.0.9\nv1.0.10\nv2.5\nlatest\n' | bash ci/next-version.sh)" = "v1.0.11" ]
+    [ "$(printf 'v1.0.4\nv2.0.0\nv1.9.9\n' | bash ci/next-version.sh)" = "v2.0.1" ]
+    # Current repo state: v1.0.4 is the latest tag, so next is v1.0.5.
+    [ "$(printf 'v1.0.0\nv1.0.1\nv1.0.2\nv1.0.3\nv1.0.4\n' | bash ci/next-version.sh)" = "v1.0.5" ]
 }
 
 test_tree() {
@@ -89,7 +105,8 @@ EOF
 echo "== script/config tests =="
 run "device matrix JSON" test_list_devices
 run "installer zip" test_installer_zip
-run "package img + zip + sha256" test_package
+run "package img + zip (no sha256)" test_package
+run "next-version auto tag" test_next_version
 run "device tree checks" test_tree
 run "theme XML / workflow YAML" test_xml_yaml
 

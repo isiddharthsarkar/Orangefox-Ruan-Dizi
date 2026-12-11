@@ -12,7 +12,7 @@ source "$ROOT/ci/config.sh"
 
 cd "$FOX_SOURCE"
 
-if [ "$USE_CCACHE" = 1 ] && [ -x "$CCACHE_EXEC" ]; then
+if { [ "$USE_CCACHE" = 1 ] || [ "$USE_CCACHE" = true ]; } && [ -x "$CCACHE_EXEC" ]; then
     "$CCACHE_EXEC" -M "$CCACHE_MAXSIZE"
 fi
 

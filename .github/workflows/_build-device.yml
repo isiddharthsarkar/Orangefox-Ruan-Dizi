@@ -57,10 +57,14 @@ jobs:
       FOX_BUILD_DEVICE: ${{ inputs.device }}
       BUILD_TARGETS: ${{ inputs.build_targets }}
       RUAN_RELEASE_VERSION: ${{ inputs.release_version }}
-      # ccache cannot write to the sandboxed build filesystem reliably; leave
-      # it off until the build is green. Note: AOSP's ccache.mk only disables
-      # it for an empty value or the literal "false" - "0" still enables it.
-      USE_CCACHE: false
+      # ccache is re-enabled now that the build is green and tested on
+      # device. AOSP's ccache.mk only disables it for an empty value or the
+      # literal "false" - "0" still enables it - so use "1" here. The
+      # "Prepare ccache" / "Verify ccache" steps below fall back to
+      # USE_CCACHE=false if the compiler cache is not writable, so ccache
+      # can never break the build again (see the EROFS failures of Dec 8).
+      USE_CCACHE: "1"
+      CCACHE_MAXSIZE: "8G"
     steps:
       - name: Checkout device tree
         uses: actions/checkout@v7
@@ -72,6 +76,55 @@ jobs:
         run: |
           git clone --depth 1 https://gitlab.com/OrangeFox/misc/scripts.git "$RUNNER_TEMP/orangefox-scripts"
           sudo bash "$RUNNER_TEMP/orangefox-scripts/setup/android_build_env.sh"
+
+      # ccache lives in $RUNNER_TEMP (writable runner disk, not the
+      # workspace) and is restored/saved by the cache step below, so
+      # incremental builds skip recompilation. Cache key includes the
+      # device/branch; restore-keys falls back to the most recent entry.
+      - name: Prepare ccache
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/.ccache"
+          mkdir -p "$dir" "$dir/tmp"
+          echo "CCACHE_DIR=$dir" >> "$GITHUB_ENV"
+          echo "CCACHE_TEMPDIR=$dir/tmp" >> "$GITHUB_ENV"
+          if ! command -v ccache >/dev/null 2>&1; then
+            echo "::warning::ccache binary not found - disabling ccache for this build"
+            echo "USE_CCACHE=false" >> "$GITHUB_ENV"
+          fi
+
+      - name: Restore ccache
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/.ccache
+          key: ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-${{ github.sha }}
+          restore-keys: |
+            ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-
+            ccache-${{ inputs.device }}-
+
+      # A restored cache can come back with read-only permissions (this is
+      # what broke the build on Dec 8). Prove ccache can actually compile
+      # before the real build; if not, disable it for this run only.
+      - name: Verify ccache
+        run: |
+          set -euo pipefail
+          if [ "${USE_CCACHE:-}" = "false" ]; then
+            echo "I: ccache already disabled in Prepare step, skipping verification"
+            exit 0
+          fi
+          dir="${CCACHE_DIR:-$RUNNER_TEMP/.ccache}"
+          mkdir -p "$dir" "$dir/tmp" || true
+          chmod -R u+rwX "$dir" 2>/dev/null || true
+          probe="$(mktemp -d)"
+          printf 'int ruan_ccache_probe(void) { return 42; }\n' > "$probe/probe.c"
+          if CCACHE_DIR="$dir" CCACHE_TEMPDIR="$dir/tmp" ccache gcc -c "$probe/probe.c" -o "$probe/probe.o" && [ -f "$probe/probe.o" ]; then
+            echo "I: ccache OK ($dir)"
+            CCACHE_DIR="$dir" ccache -s 2>/dev/null | head -5 || true
+          else
+            echo "::warning::ccache cannot compile in $dir - disabling ccache for this build"
+            echo "USE_CCACHE=false" >> "$GITHUB_ENV"
+          fi
+          rm -rf "$probe"
 
       - name: Cache kernel/vendor sources
         uses: actions/cache@v6

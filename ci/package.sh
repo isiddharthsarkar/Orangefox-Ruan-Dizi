@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# Collect the built recovery image, rename it, build the flashable zip and
-# write sha256 files.
+# Collect the built recovery image, rename it and build the flashable zip.
+# No .sha256 files are published (deliberately, for user convenience).
 #
 set -euo pipefail
 
@@ -21,10 +21,8 @@ NAME="$(printf '%s' "$NAME" | tr ' /:' '___')"
 ZIP_NAME="${NAME%.img}.zip"
 
 cp "$IMG" "$DEST/$NAME"
-(cd "$DEST" && sha256sum "$NAME" > "$NAME.sha256")
 
 bash "$ROOT/ci/make-installer-zip.sh" "$DEST/$NAME" "$DEST/$ZIP_NAME"
-(cd "$DEST" && sha256sum "$ZIP_NAME" > "$ZIP_NAME.sha256")
 
 echo "I: packaged $DEST/$NAME"
 echo "I: packaged $DEST/$ZIP_NAME"
