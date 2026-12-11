@@ -13,7 +13,7 @@ problems and unreliable adb.
 >
 > **Latest Release (`v1.0.4`):** [GitHub Releases](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/tag/v1.0.4) · [Recovery `.img`](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.0.4/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.4-20261209.img) · [Flashable `.zip`](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.0.4/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.4-20261209.zip)
 >
-> See [Status](#status) for the issue-by-issue notes and [docs/XDA-POST.md](docs/XDA-POST.md) for the XDA thread template.
+> See [Status](#status) for the issue-by-issue notes and [docs/XDA-POST.md](docs/XDA-POST.md) for the XDA thread template. XDA thread: [OrangeFox Recovery Revamped R12.0 for RUAN-DIZI](https://xdaforums.com/t/recovery-unofficial-orangefox-recovery-revamped-r12-0-ruan-dizi.4812131/).
 
 ---
 
@@ -106,7 +106,10 @@ product and one build. The CI is deliberately split into small pieces:
 │   └── README.md
 ├── scripts/
 │   ├── fetch-prebuilts.sh      # kernel, modules, touch firmware
+│   ├── record-deps.sh          # pin upstream revisions into deps.lock
 │   └── check-tree.sh           # fast validation
+├── tests/run-tests.sh          # self-contained script/config tests
+├── deps.lock                   # recorded upstream revisions
 ├── ci/                         # shared build logic (local + CI)
 │   ├── config.sh  sync-sources.sh  prepare-device.sh
 │   ├── build-device.sh  package.sh  make-installer-zip.sh
@@ -116,10 +119,12 @@ product and one build. The CI is deliberately split into small pieces:
 ├── docs/KERNEL-COMPAT.md       # 5.10 and 6.6 support
 ├── docs/CLYRA-FLIP.md          # Clyra-Flip kernel compatibility
 ├── docs/TABLET-UI.md           # split/tablet UI analysis and plan
+├── docs/REGRESSION.md          # hardware checklist for ruan/dizi
 ├── patches/
 │   ├── clyra-flip/             # fixes to apply to the Clyra-Flip repo
 │   └── recovery/               # OrangeFox bootable/recovery C++ patches
 └── .github/
+    ├── ISSUE_TEMPLATE/device-test-report.md
     ├── actions/free-disk-space/
     └── workflows/
         ├── build.yml           # orchestrator (auto-versioned v1.0.x release)
@@ -228,6 +233,16 @@ After a successful build the assets are also attached to **Releases**:
   so its assets always match the most recent successful build.
 
 ---
+
+## Testing
+
+- `./tests/run-tests.sh` - self-contained tests for the device matrix, the
+  installer zip, packaging (img + zip + sha256), the device tree checks and the
+  theme XML / workflow YAML. CI runs it in the `Validate device tree` workflow.
+- `docs/REGRESSION.md` - the hardware checklist to run on both `ruan` and
+  `dizi` after a release candidate; report results with the
+  "Device test report" issue template.
+- `deps.lock` - upstream revisions recorded by `scripts/record-deps.sh`.
 
 ## Notes
 

@@ -25,6 +25,16 @@ jobs:
             echo "ok $p"
           done
 
+  tests:
+    name: Script tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y zip unzip python3-yaml
+      - name: Run tests
+        run: ./tests/run-tests.sh
+
   shellcheck:
     name: Shellcheck
     runs-on: ubuntu-latest
@@ -38,6 +48,7 @@ jobs:
             vendorsetup.sh \
             scripts/*.sh \
             ci/*.sh \
+            tests/*.sh \
             recovery/root/system/bin/*.sh
 
   theme-xml:

@@ -21,8 +21,10 @@ NAME="$(printf '%s' "$NAME" | tr ' /:' '___')"
 ZIP_NAME="${NAME%.img}.zip"
 
 cp "$IMG" "$DEST/$NAME"
+(cd "$DEST" && sha256sum "$NAME" > "$NAME.sha256")
 
 bash "$ROOT/ci/make-installer-zip.sh" "$DEST/$NAME" "$DEST/$ZIP_NAME"
+(cd "$DEST" && sha256sum "$ZIP_NAME" > "$ZIP_NAME.sha256")
 
 echo "I: packaged $DEST/$NAME"
 echo "I: packaged $DEST/$ZIP_NAME"
