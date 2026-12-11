@@ -77,6 +77,12 @@ Legend: ✅ = verified on hardware · ⚠️ = partial / limited by Android user
 | Wipe (ROM logical partitions + Metadata) & Fox Addons | ✅ |
 | Backup / restore, flashing, Fastbootd | ✅ |
 
+**Known issues (v1.0.4):** a few cosmetic UI glitches remain. Everything
+functional - boot, tablet UI, touch, decryption, charging, CPU temperature,
+ADB/MTP, MicroSD and flashing - is working. Report UI problems on the
+[XDA thread](https://xdaforums.com/t/recovery-unofficial-orangefox-recovery-revamped-r12-0-ruan-dizi.4812131/)
+or with the "Device test report" issue template.
+
 ---
 
 ## Repository layout
