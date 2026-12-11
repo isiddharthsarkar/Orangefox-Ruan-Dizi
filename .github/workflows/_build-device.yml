@@ -77,17 +77,18 @@ jobs:
           git clone --depth 1 https://gitlab.com/OrangeFox/misc/scripts.git "$RUNNER_TEMP/orangefox-scripts"
           sudo bash "$RUNNER_TEMP/orangefox-scripts/setup/android_build_env.sh"
 
-      # ccache lives in $RUNNER_TEMP (writable runner disk, not the
-      # workspace) and is restored/saved by the cache step below, so
-      # incremental builds skip recompilation. Cache key includes the
-      # device/branch; restore-keys falls back to the most recent entry.
+      # ccache lives in $GITHUB_WORKSPACE/.ccache: the workspace filesystem
+      # stays writable for the whole build (out/ is written there), unlike
+      # $RUNNER_TEMP where ccache temp files failed EROFS mid-ninja on
+      # 2026-12-11 (run 48889182367) despite a passing pre-build probe.
+      # prepare-device.sh already excludes '.ccache' from its rsync.
+      # No CCACHE_TEMPDIR override: ccache's default temp handling is used.
       - name: Prepare ccache
         run: |
           set -euo pipefail
-          dir="$RUNNER_TEMP/.ccache"
+          dir="$GITHUB_WORKSPACE/.ccache"
           mkdir -p "$dir" "$dir/tmp"
           echo "CCACHE_DIR=$dir" >> "$GITHUB_ENV"
-          echo "CCACHE_TEMPDIR=$dir/tmp" >> "$GITHUB_ENV"
           if ! command -v ccache >/dev/null 2>&1; then
             echo "::warning::ccache binary not found - disabling ccache for this build"
             echo "USE_CCACHE=false" >> "$GITHUB_ENV"
@@ -96,35 +97,11 @@ jobs:
       - name: Restore ccache
         uses: actions/cache@v6
         with:
-          path: ${{ runner.temp }}/.ccache
+          path: .ccache
           key: ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-${{ github.sha }}
           restore-keys: |
             ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-
             ccache-${{ inputs.device }}-
-
-      # A restored cache can come back with read-only permissions (this is
-      # what broke the build on Dec 8). Prove ccache can actually compile
-      # before the real build; if not, disable it for this run only.
-      - name: Verify ccache
-        run: |
-          set -euo pipefail
-          if [ "${USE_CCACHE:-}" = "false" ]; then
-            echo "I: ccache already disabled in Prepare step, skipping verification"
-            exit 0
-          fi
-          dir="${CCACHE_DIR:-$RUNNER_TEMP/.ccache}"
-          mkdir -p "$dir" "$dir/tmp" || true
-          chmod -R u+rwX "$dir" 2>/dev/null || true
-          probe="$(mktemp -d)"
-          printf 'int ruan_ccache_probe(void) { return 42; }\n' > "$probe/probe.c"
-          if CCACHE_DIR="$dir" CCACHE_TEMPDIR="$dir/tmp" ccache gcc -c "$probe/probe.c" -o "$probe/probe.o" && [ -f "$probe/probe.o" ]; then
-            echo "I: ccache OK ($dir)"
-            CCACHE_DIR="$dir" ccache -s 2>/dev/null | head -5 || true
-          else
-            echo "::warning::ccache cannot compile in $dir - disabling ccache for this build"
-            echo "USE_CCACHE=false" >> "$GITHUB_ENV"
-          fi
-          rm -rf "$probe"
 
       - name: Cache kernel/vendor sources
         uses: actions/cache@v6
@@ -139,6 +116,44 @@ jobs:
 
       - name: Prepare device tree and prebuilts
         run: ./ci/prepare-device.sh
+
+      # Last gate before the real build. Run 48889182367 showed a plain
+      # probe compile passing while ninja's `-MD -MF depfile` compiles
+      # failed EROFS in the ccache temp dir, so the probe now mirrors
+      # ninja (twice: miss + hit paths, with depfile generation) and runs
+      # after sync/prepare, immediately before Build. On failure ccache
+      # is disabled for this run only and the build proceeds uncached.
+      - name: Verify ccache
+        run: |
+          set -euo pipefail
+          if [ "${USE_CCACHE:-}" = "false" ]; then
+            echo "I: ccache already disabled in Prepare step, skipping verification"
+            exit 0
+          fi
+          dir="${CCACHE_DIR:-$GITHUB_WORKSPACE/.ccache}"
+          mkdir -p "$dir" "$dir/tmp" || true
+          chmod -R u+rwX "$dir" 2>/dev/null || true
+          echo "--- ccache diagnostics ---"
+          df -h "$dir" 2>/dev/null || true
+          stat -c '%A %U %n' "$dir" "$dir/tmp" 2>/dev/null || true
+          mount 2>/dev/null | grep -E 'runner|work' || true
+          probe="$(mktemp -d)"
+          printf 'int ruan_ccache_probe(void) { return 42; }\n' > "$probe/probe.c"
+          probe_ok=1
+          for i in 1 2; do
+            if ! CCACHE_DIR="$dir" ccache gcc -MD -MF "$probe/probe.d" -c "$probe/probe.c" -o "$probe/probe.o" || [ ! -f "$probe/probe.o" ]; then
+              probe_ok=0
+              break
+            fi
+          done
+          if [ "$probe_ok" = 1 ]; then
+            echo "I: ccache OK ($dir, -MD probe x2)"
+            CCACHE_DIR="$dir" ccache -s 2>/dev/null | head -8 || true
+          else
+            echo "::warning::ccache cannot compile with -MD in $dir - disabling ccache for this build"
+            echo "USE_CCACHE=false" >> "$GITHUB_ENV"
+          fi
+          rm -rf "$probe"
 
       - name: Build
         run: ./ci/build-device.sh
