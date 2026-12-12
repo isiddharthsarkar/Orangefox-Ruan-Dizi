@@ -179,7 +179,8 @@ assert 'var1="style_battery"' in statusbar, "style_battery conditions missing"
 # the pane's console rect covers the button row, so navbar-first order
 # hid the navbar on Settings and every other base/body page.
 base_root = ET.parse("recovery/theme/pages/templates/base.xml").getroot()
-for t in base_root.iter("template"):
+# Only definitions (direct children of <templates>), not <template/> usages.
+for t in base_root.find("templates"):
     name = t.get("name")
     if name not in ("body", "body_key", "body_num", "body_ct", "tabs"):
         continue
