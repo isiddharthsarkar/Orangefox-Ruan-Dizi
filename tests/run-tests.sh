@@ -174,6 +174,21 @@ assert 'style="battery_circle"' in statusbar, "battery_circle (Circle) block mis
 assert 'style="battery_style_2"' in statusbar, "battery_style_2 (Material You) block missing"
 assert statusbar.count("<battery") >= 3, "default Pie <battery> block missing"
 assert 'var1="style_battery"' in statusbar, "style_battery conditions missing"
+
+# Navbar must render AFTER tablet_right_pane in every body variant:
+# the pane's console rect covers the button row, so navbar-first order
+# hid the navbar on Settings and every other base/body page.
+base_root = ET.parse("recovery/theme/pages/templates/base.xml").getroot()
+for t in base_root.iter("template"):
+    name = t.get("name")
+    if name not in ("body", "body_key", "body_num", "body_ct", "tabs"):
+        continue
+    kids = [c.get("name") for c in t if c.tag == "template"]
+    nav_idx = [i for i, k in enumerate(kids) if k and "navbar" in k]
+    assert nav_idx, f"{name} template has no navbar"
+    if "tablet_right_pane" in kids:
+        assert min(nav_idx) > kids.index("tablet_right_pane"), \
+            f"{name}: navbar must come after tablet_right_pane"
 dups = [n for n, c in pages.items() if c > 1]
 assert not dups, f"duplicate overlay pages: {dups}"
 vars_ = Counter(v.get("name") for v in ET.parse("recovery/theme/resources/vars.xml").getroot().iter("variable"))

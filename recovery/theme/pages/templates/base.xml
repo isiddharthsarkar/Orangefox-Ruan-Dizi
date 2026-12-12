@@ -11,6 +11,7 @@
         <template name="tabs">
 			<template name="status_bg"/>
 			<template name="statusbarinfo"/>
+			<template name="navbar"/>
 		</template>
 
 		<template name="base_key">
@@ -303,8 +304,8 @@
         <template name="body">
 			<background color="%background%"/>
 			<template name="keys"/>
-			<template name="navbar"/>
 			<template name="tablet_right_pane"/>
+			<template name="navbar"/>
 		</template>
 		
 		<template name="body_nav">
@@ -317,20 +318,20 @@
 			<background color="%background%"/>
 			<template name="keys"/>
 			<template name="keyboardtemplate"/>
+			<template name="tablet_right_pane"/>
 			<template name="navbar_home"/>
 			<template name="navbar_console"/>
 			<template name="navbar_key"/>
-			<template name="tablet_right_pane"/>
 		</template>
 		
 		<template name="body_num">
 			<background color="%background%"/>
 			<template name="keys"/>
 			<template name="keyboardnum"/>
+			<template name="tablet_right_pane"/>
 			<template name="navbar_home"/>
 			<template name="navbar_console"/>
 			<template name="navbar_key"/>
-			<template name="tablet_right_pane"/>
 		</template>
 		
 		<template name="dialog_body">
@@ -367,6 +368,7 @@
 			<template name="keys"/>
 			<template name="statusbarinfo"/>
 			<template name="tablet_right_pane"/>
+			<template name="navbar"/>
 		</template>
         
         <!-- Basic UI elements -->
