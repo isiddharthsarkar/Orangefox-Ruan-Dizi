@@ -66,10 +66,10 @@ jobs:
       USE_CCACHE: "1"
       CCACHE_MAXSIZE: "8G"
       # Free runner has 2 cores / ~7 GB RAM. fox_14.1 (Android 14) is much
-      # heavier than fox_12.1; -j2 keeps compile memory pressure low while
+      # heavier than fox_12.1; -j1 keeps compile memory pressure low while
       # ccache handles incrementality across stages. fox_12.1 inherits
       # -j$NPROC (-j2 on this runner) from ci/config.sh.
-      J_VAL: "-j2"
+      J_VAL: "-j1"
     steps:
       - name: Checkout device tree
         uses: actions/checkout@v7
@@ -164,6 +164,17 @@ jobs:
             echo "USE_CCACHE=false" >> "$GITHUB_ENV"
           fi
           rm -rf "$probe"
+
+      - name: Create swap file (fox_14.1 compile needs more RAM)
+        run: |
+          set -euo pipefail
+          sudo swapoff -a 2>/dev/null || true
+          sudo fallocate -l 4G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=4096
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          echo "I: swap added"
+          free -h
 
       - name: Build stage 1/3 (envsetup + lunch)
         run: ./ci/build-stage-envsetup.sh
