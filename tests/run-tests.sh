@@ -274,6 +274,15 @@ assert 'lineh="40"' in qs and 'sliderw="112"' in qs, 'swipe-bar dimensions missi
 assert '<dimensions lineh="6"' not in qs, 'old thin line bar still in quick_settings'
 assert 'w="2560"' in anywhere, 'QS panel not widened to 2560'
 assert 'w="2304"' in qs, 'brightness swipe bar not widened to 2304'
+
+# NTFS mount path: kernel ntfs3 preferred over ntfs-3g (which exits 16
+# EBUSY on volumes claimed by the kernel driver), ntfs3.ko staged, and
+# init must not pre-create the storage mountpoints TWRP creates itself.
+patch = open('patches/recovery/0007-partition-ntfs3-kernel-mount.patch').read()
+assert '/sys/module/ntfs3' in patch and '"ntfs3"' in patch
+assert 'ntfs3.ko' in open('prebuilt/modules.seed').read()
+init_rc = open('recovery/root/init.recovery.qcom.rc').read()
+assert 'mkdir /external_sd' not in init_rc and 'mkdir /usb_otg' not in init_rc
 EOF
 }
 

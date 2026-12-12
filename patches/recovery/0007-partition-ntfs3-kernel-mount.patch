@@ -1,0 +1,22 @@
+diff --git a/partition.cpp b/partition.cpp
+index ef691b5..fc24c45 100644
+--- a/partition.cpp
++++ b/partition.cpp
+@@ -1654,7 +1654,7 @@ bool TWPartition::Mount(bool Display_Error) {
+ 		}
+ 	}
+ 
+-	if (Current_File_System == "ntfs" && !TWFunc::Path_Exists("/sys/module/tntfs") && (TWFunc::Path_Exists("/system/bin/ntfs-3g") || TWFunc::Path_Exists("/system/bin/mount.ntfs"))) {
++	if (Current_File_System == "ntfs" && !TWFunc::Path_Exists("/sys/module/tntfs") && !TWFunc::Path_Exists("/sys/module/ntfs3") && (TWFunc::Path_Exists("/system/bin/ntfs-3g") || TWFunc::Path_Exists("/system/bin/mount.ntfs"))) {
+ 		string cmd;
+ 		string Ntfsmount_Binary = "";
+ 
+@@ -1677,6 +1677,8 @@ bool TWPartition::Mount(bool Display_Error) {
+ 	} else {
+ 		if (Current_File_System == "ntfs" && TWFunc::Path_Exists("/sys/module/tntfs"))
+ 			Current_File_System = "tntfs";
++		else if (Current_File_System == "ntfs" && TWFunc::Path_Exists("/sys/module/ntfs3"))
++			Current_File_System = "ntfs3";
+ 	}
+ 
+ 	if (Mount_Read_Only)

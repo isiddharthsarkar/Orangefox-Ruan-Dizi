@@ -20,5 +20,9 @@ qseecom-mod.ko
 qseecom_dlkm.ko
 # USB / OTG
 dwc3-msm.ko
+# NTFS kernel driver: partition.cpp patch 0007 mounts NTFS via the
+# kernel ntfs3 driver when present (ntfs-3g FUSE exits 16/EBUSY on
+# volumes the kernel driver has claimed). Skipped if absent.
+ntfs3.ko
 # Battery / charging UI
 qti_battery_charger_main.ko
