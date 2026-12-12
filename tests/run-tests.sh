@@ -219,6 +219,54 @@ if yaml:
 EOF
 }
 
+test_nav_customization() {
+    python3 - <<'EOF'
+import xml.etree.ElementTree as ET
+
+# Forced navbar behaviour: Nougat style always, gestures off, console
+# button always shown - none of them may be persist-backed, otherwise a
+# previously saved user setting would override the forced values.
+vars_root = ET.parse('recovery/theme/resources/vars.xml').getroot()
+vmap = {v.get('name'): v for v in vars_root.iter('variable')}
+assert vmap['navbar_style'].get('value') == '0', 'navbar_style must be 0 (Nougat)'
+assert vmap['navbar_style'].get('persist') is None, 'navbar_style must not persist'
+assert vmap['navbar_sams'].get('persist') is None, 'navbar_sams must not persist'
+assert vmap['show_slideout'].get('value') == '1' and vmap['show_slideout'].get('persist') is None
+
+nav_root = ET.parse('recovery/theme/themes/navbar.xml').getroot()
+nmap = {v.get('name'): v for v in nav_root.iter('variable')}
+assert nmap['real_gestures_enable'].get('value') == '0', 'gestures must be forced off'
+assert nmap['real_gestures_enable'].get('persist') is None
+
+# Customization overlay: gesture/nav/splash pages and the brand-theme
+# selector removed; battery style selector and dark-forced theme kept.
+cust = open('recovery/theme/pages/customization.xml').read()
+for gone in ('ext_custom_gest', 'ext_custom_nav', 'ext_custom_splash',
+             'apply_splash', 'get_splash_info', 'Fox brand themes',
+             'theme_style_tmp=Cream', 'theme_style_tmp=Black'):
+    assert gone not in cust, f'customization still references {gone}'
+cust_root = ET.parse('recovery/theme/pages/customization.xml').getroot()
+pages = {p.get('name') for p in cust_root.iter('page')}
+assert 'ext_custom_status' in pages and 'apply_changes' in pages
+assert 'style_battery' in cust, 'battery style selector must stay'
+assert 'tw_action_thread_running' in cust, 'apply_changes ftls guard missing'
+
+style_root = ET.parse('recovery/theme/themes/style.xml').getroot()
+smap = {v.get('name'): v for v in style_root.iter('variable')}
+assert smap['theme_style'].get('value') == 'Dark', 'theme must be forced Dark'
+assert smap['theme_style'].get('persist') is None
+
+# Advanced -> ADB Sideload: no ftls in the tap chain (a threaded action
+# anywhere makes the whole chain threaded and droppable); the probe
+# lives on the sideload page load instead, guarded by thread state.
+adv = open('recovery/theme/pages/advanced.xml').read()
+listitem = adv[adv.index('{@adb_sideload_btn}'):adv.index('{@adb_sideload_btn}') + 400]
+assert 'function="ftls"' not in listitem.split('</listitem>')[0], 'ftls still in sideload tap chain'
+sideload = adv[adv.index('<page name="sideload">'):]
+assert 'tw_action_thread_running' in sideload[:600], 'sideload page-load probe guard missing'
+EOF
+}
+
 echo "== script/config tests =="
 run "device matrix JSON" test_list_devices
 run "installer zip" test_installer_zip
@@ -228,6 +276,7 @@ run "device tree + deps checks" test_tree
 run "verify-image (boot header/size)" test_verify_image
 run "theme XML / workflow YAML" test_xml_yaml
 run "theme canvas bounds" test_theme_canvas
+run "navbar forced + customization removals" test_nav_customization
 
 echo
 echo "$PASS passed, $FAIL failed"

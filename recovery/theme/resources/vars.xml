@@ -57,14 +57,16 @@
 		
 		<!-- Design -->
 		<variable name="enable_battery" value="1" persist="1"/>
-		<variable name="navbar_style" value="1" persist="1"/>
+		<!-- Navbar style is always Nougat (classic 3-button): forced, not persisted -->
+		<variable name="navbar_style" value="0"/>
 		<variable name="key_buttons" value="1" persist="1"/>
 		<variable name="key_numbar" value="0" persist="1"/>
 		<variable name="use_fixed_font" value="1" persist="1"/>
 		<variable name="show_cpu_temp" value="1" persist="1"/>
 		<variable name="list_font" value="1" persist="1"/>
-		<variable name="navbar_sams" value="0" persist="1"/>
-		<variable name="show_slideout" value="1" persist="1"/>
+		<!-- Forced (not persisted): stock button order, console button always shown -->
+		<variable name="navbar_sams" value="0"/>
+		<variable name="show_slideout" value="1"/>
 		<variable name="style_battery" value="2" persist="1"/>
 		<variable name="hide_notch" value="0" persist="1"/> 
 		<variable name="auto_show_btns" value="1" persist="1"/>

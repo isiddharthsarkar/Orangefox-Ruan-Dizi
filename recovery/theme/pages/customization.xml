@@ -1,0 +1,1286 @@
+<?xml version="1.0"?>
+<recovery>
+	<pages>
+		<!-- Customization -->
+		<page name="ext_custom_reset">
+			<action>
+				<action function="set">needs_repack=0</action>
+				<action function="set">update_fonts=0</action>
+				<action function="set">remove_theme=0</action>
+				<action function="set">update_navbar=0</action>
+				<action function="set">update_accent=0</action>
+				<action function="set">update_style=0</action>
+				<action function="set">update_action=0</action>
+				
+				<action function="set">navbar_disable_tmp=%navbar_disable%</action>
+				<action function="set">navbar_disable_add_tmp=%navbar_disable_add%</action>
+				<action function="set">real_gestures_enable_tmp=%real_gestures_enable%</action>
+				
+				<action function="set">theme_font_tmp=%theme_font%</action>
+				<action function="set">theme_sec_font_tmp=%theme_sec_font%</action>
+				<action function="set">theme_font_size_tmp=%theme_font_size%</action>
+				<action function="set">theme_font_weight_tmp=%theme_font_weight%</action>
+				
+				<action function="set">theme_accent_tmp=%theme_accent%</action>
+				<action function="set">theme_accent_light_tmp=%theme_accent_light%</action>
+				<action function="set">theme_accent_dark_tmp=%theme_accent_dark%</action>
+				<action function="set">theme_style_tmp=%theme_style%</action>
+				<action function="set">theme_style_act_tmp=%theme_style_act%</action>
+				
+				<action function="page">ext_custom</action>
+			</action>
+		</page>
+
+
+		<page name="ext_custom">
+			<action>
+				<action function="set">of_reload_back=ext_custom</action>
+			</action>
+
+			<listbox style="group_list">
+				<placement x="0" y="%ab_h%" w="%screen_w%" h="%bl_fullscreen_h%"/>
+				<listitem name="{@theme_hdr}">
+					<icon res="style"/>
+					<action function="page">ext_custom_theme</action>
+				</listitem>
+				<listitem name="{@settings_ui_status}">
+					<icon res="statusbar"/>
+					<action function="page">ext_custom_status</action>
+				</listitem>
+				<listitem name="{@lockscreen_title}">
+					<icon res="lockscreen"/>
+					<action function="page">ext_custom_lock</action>
+				</listitem>
+				<listitem name="{@keyboard_title}">
+					<icon res="keyboard"/>
+					<action function="page">ext_custom_key</action>
+				</listitem>
+				<listitem name="{@theme_fonts}">
+					<icon res="brand_family"/>
+					<action function="set">font_block=0</action>
+					<action function="page">ext_custom_fonts_check</action>
+				</listitem>
+				<listitem name="{@cust_oth}">
+					<icon res="other"/>
+					<action function="page">ext_custom_other</action>
+				</listitem>
+			</listbox>
+			
+			<template name="base"/>
+
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>{@settings_ui}</text>
+			</text>
+			
+			<button style="actionbar">
+				<condition var1="needs_repack" var2="1"/>
+				<placement x="%ab_btn1_x%" y="%ab_y%" placement="4"/>
+				<action function="page">ext_custom_reset</action>
+			</button>
+
+			<image>
+				<condition var1="needs_repack" var2="1"/>
+				<placement x="%ab_btn1_x%" y="%ab_y%" placement="4"/>
+				<image resource="actionbar_reset"/>
+			</image>
+			
+			<button style="actionbar">
+				<condition var1="fileexists" var2="fox_theme_path"/>
+				<condition var1="needs_repack" var2="1"/>
+				<placement x="%ab_btn2_x%" y="%ab_y%" placement="4"/>
+				<action function="set">remove_theme=1</action>
+				<action function="set">needs_repack=1</action>
+			</button>
+
+			<image>
+				<condition var1="fileexists" var2="fox_theme_path"/>
+				<condition var1="needs_repack" var2="1"/>
+				<placement x="%ab_btn2_x%" y="%ab_y%" placement="4"/>
+				<image resource="actionbar_delete"/>
+			</image>
+			
+			<button style="actionbar">
+				<condition var1="fileexists" var2="fox_theme_path"/>
+				<condition var1="needs_repack" op="!=" var2="1"/>
+				<placement x="%ab_btn1_x%" y="%ab_y%" placement="4"/>
+				<action function="set">remove_theme=1</action>
+				<action function="set">needs_repack=1</action>
+			</button>
+
+			<image>
+				<condition var1="fileexists" var2="fox_theme_path"/>
+				<condition var1="needs_repack" op="!=" var2="1"/>
+				<placement x="%ab_btn1_x%" y="%ab_y%" placement="4"/>
+				<image resource="actionbar_delete"/>
+			</image>
+			
+			<template name="snackbar_update"/>
+
+			<template name="gestures"/>
+			
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">settings</action>
+			</action>
+		</page>
+
+		<!-- Statusbar -->
+		<page name="ext_custom_status">
+			<template name="base"/>
+
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>{@settings_ui_status}</text>
+			</text>
+
+			<text style="caption">
+				<placement x="%gl_text_x%" y="%row1_1_y%"/>
+				<text>{@status_clock_pos}</text>
+			</text>
+
+			<listbox style="radiobox_group">
+				<placement x="0" y="%row1_2_y%" w="%screen_w%" h="%lb_group_l3%"/>
+				<data name="center_clock"/>
+				<listitem name="{@status_clock_left}">2</listitem>
+				<listitem name="{@status_clock_center}">1<condition var1="cutout_clock" var2="0"/></listitem>
+				<listitem name="{@status_clock_right}">0<condition var1="cutout_clock" op="&lt;=" var2="1"/></listitem>
+			</listbox>
+
+			<text style="caption">
+				<placement x="%gl_text_x%" y="%row3_2a_y%"/>
+				<text>{@status_battery_style}</text>
+			</text>
+
+			<listbox style="radiobox_group">
+				<placement x="0" y="%row3_3a_y%" w="%screen_w%" h="%lb_group_l3%"/>
+				<data name="style_battery"/>
+				<listitem name="Pie">0</listitem>
+				<listitem name="{@status_battery_circle}">1</listitem>
+				<listitem name="Material You">2</listitem>
+			</listbox>
+
+			<text style="caption">
+				<placement x="%gl_text_x%" y="%row6_1a_y%"/>
+				<text>{@settings_ui_status}</text>
+			</text>
+
+			<listbox style="settingslist_group">
+				<placement x="0" y="%row6_2a_y%" w="%screen_w%" h="%options_list_num_group%"/>
+				<listitem name="{@hide_notch}">
+					<data variable="hide_notch"/>
+					<condition var1="allow_hide_notch" var2="1"/>
+				</listitem>
+				<listitem name="{@show_cpu_temp_bar}">
+					<data variable="show_cpu_temp"/>
+					<condition var1="center_clock" op="!=" var2="2"/>
+				</listitem>
+				<listitem name="{@settings_ui_battery}">
+					<data variable="enable_battery"/>
+				</listitem>
+			</listbox>
+
+			<template name="gestures"/>
+
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">ext_custom</action>
+			</action>
+		</page>
+
+		<!-- Keyboard -->
+		<page name="ext_custom_key">
+			<!-- Enabled -->
+			<image>
+				<condition var1="key_buttons" var2="1"/>
+				<placement x="40" y="%ab_h%"/>
+				<image resource="main_switch_card_active" />
+			</image>
+
+			<image style="switch_on">
+				<condition var1="key_buttons" var2="1"/>
+				<placement x="%main_switch_icon_x%" y="%ab2_y%" placement="4"/>
+			</image>
+
+			<text style="text_ab_switch_on">
+				<condition var1="key_buttons" var2="1"/>
+				<placement x="%switch_text_x%" y="%ab_bc2_y%"/>
+				<text>{@keyboard_newstyle}</text>
+			</text>
+
+			<button style="bs_btn">
+				<condition var1="key_buttons" var2="1"/>
+				<placement x="0" y="%ab_h%" w="%screen_w%" h="%ab_btn_h%"/>
+				<action function="set">key_buttons=0</action>
+			</button>
+
+			<!-- Disabled -->
+			<image>
+				<condition var1="key_buttons" op="!=" var2="1"/>
+				<placement x="40" y="%ab_h%"/>
+				<image resource="main_switch_card_not_active" />
+			</image>
+
+			<image style="switch_off">
+				<condition var1="key_buttons" op="!=" var2="1"/>
+				<placement x="%main_switch_icon_x%" y="%ab2_y%" placement="4"/>
+			</image>
+
+			<text style="text_ab_switch_off">
+				<condition var1="key_buttons" op="!=" var2="1"/>
+				<placement x="%gl_text_x%" y="%ab_bc2_y%"/>
+				<text>{@keyboard_newstyle}</text>
+			</text>
+
+			<button style="bs_btn">
+				<condition var1="key_buttons" op="!=" var2="1"/>
+				<placement x="0" y="%ab_h%" w="%screen_w%" h="%ab_btn_h%"/>
+				<action function="set">key_buttons=1</action>
+			</button>
+
+			<template name="base_key"/>
+
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>{@keyboard_title}</text>
+			</text>
+
+			<listbox style="settingslist_group">
+				<placement x="0" y="%row1_3a_y%" w="%screen_w%" h="%lb_group_l2%"/>
+				<listitem name="{@keyboard_nums}">
+					<data variable="key_numbar"/>
+				</listitem>
+				<listitem name="{@key_swipe}">
+					<data variable="key_allow_swipe"/>
+				</listitem>
+			</listbox>
+
+			<template name="gestures_key"/>
+
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">ext_custom</action>
+			</action>
+		</page>
+
+		<!-- Lockscreen -->
+		<page name="ext_custom_lock">
+			<template name="body"/>
+
+			<template name="status_bg"/>
+			
+			<template name="actionbar_back"/>
+
+			<template name="statusbarinfo"/>
+
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>{@lockscreen_title}</text>
+			</text>
+
+			<!-- Lockscreen preview -->
+			<image>
+				<condition var1="clock_style" var2="0"/>
+				<image resource="unlock_icon"/>
+				<placement x="%center_x%" y="%row2_2_y%" placement="4"/>
+			</image>
+
+			<text color="%text%">
+				<condition var1="clock_style" var2="1"/>
+				<font resource="clock"/>
+				<placement x="%center_x%" y="%row1_3a_y%" placement="4"/>
+				<text>%tw_time%</text>
+			</text>
+
+			<text color="%text%">
+				<condition var1="clock_style" var2="1"/>
+				<condition var1="lock_info" var2="1"/>
+				<font resource="info"/>
+				<placement x="%center_x%" y="%row2_3a_y%" placement="4"/>
+				<text>{@cpu_temp} | %tw_battery_charge%</text>
+			</text>
+			<!-- -->
+
+			<text style="caption">
+				<placement x="%gl_text_x%" y="%row4_2_y%"/>
+				<text>{@lockscreen_style}</text>
+			</text>
+
+			<listbox style="radiobox_group">
+				<placement x="0" y="%row4_3_y%" w="%screen_w%" h="%lb_group_l2%"/>
+				<data name="clock_style"/>
+				<listitem name="{@lockscreen_icon}">0</listitem>
+				<listitem name="{@lockscreen_clock}">1</listitem>
+			</listbox>
+
+			<text style="caption">
+				<placement x="%gl_text_x%" y="%row6_2_y%"/>
+				<text>{@cust_oth}</text>
+			</text>
+
+			<listbox style="settingslist_group">
+				<placement x="0" y="%row6_3_y%" w="%screen_w%" h="%lb_group_l3%"/>
+				<listitem name="{@lockscreen_info}">
+					<condition var1="clock_style" var2="1"/>
+					<data variable="lock_info"/>
+				</listitem>
+				<listitem name="{@lockscreen_quicklock}">
+					<condition var1="clock_style" var2="0"/>
+					<data variable="lock_action"/>
+				</listitem>
+				<listitem name="{@lockscreen_btn}">
+					<data variable="lock_btn"/>
+				</listitem>
+			</listbox>
+
+			<template name="gestures"/>
+
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">ext_custom</action>
+			</action>
+		</page>
+
+
+		<page name="ext_custom_other">
+			<template name="base"/>
+
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>{@cust_oth}</text>
+			</text>
+
+			<text style="caption">
+				<placement x="%gl_text_x%" y="%row1_1_y%"/>
+				<text>{@options_hdr}</text>
+			</text>
+
+			<listbox style="settingslist_group">
+				<placement x="0" y="%row1_2_y%" w="%screen_w%" h="%lb_group_l5%"/>
+				<listitem name="{@use_fixed_font}"> <!-- also in ext_context -->
+					<data variable="use_fixed_font"/>
+				</listitem>
+				<listitem name="{@fm_icons_simple}">
+					<data variable="list_font"/>
+				</listitem>
+				<listitem name="{@cust_expand_list}">
+					<data variable="auto_show_btns"/>
+				</listitem>
+<!--				<listitem name="{@cust_autoapply}">-->
+<!--					<data variable="instant_apply"/>-->
+<!--				</listitem>-->
+				<listitem name="{@navpan_new_design}">
+					<data variable="floating_panel"/>
+				</listitem>
+			</listbox>
+
+			<template name="gestures"/>
+
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">ext_custom</action>
+			</action>
+		</page>
+
+
+		<page name="ext_custom_fonts_check">
+			<action>
+				<condition var1="tw_language" op="!=" var2="ar"/>
+				<condition var1="tw_language" op="!=" var2="es-ES"/>
+				<condition var1="tw_language" op="!=" var2="hu"/>
+				<condition var1="tw_language" op="!=" var2="zh_CH"/>
+				<condition var1="tw_language" op="!=" var2="zh_TW"/>
+				<condition var1="tw_language" op="!=" var2="vn"/>
+				<action function="set">font_block=1</action>
+				<action function="page">ext_custom_fonts</action>
+			</action>
+
+			<action>
+				<condition var1="font_block" op="!=" var2="1"/>
+				<action function="page">ext_custom_fonts_cn</action>
+			</action>
+		</page>
+
+        <page name="ext_custom_fonts">
+			<action>
+				<action function="set">of_reload_back=ext_custom_fonts</action>
+			</action>
+			
+			<template name="body"/>
+			<template name="tabs"/>
+			<template name="actionbar_back"/>
+
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>{@theme_fonts}</text>
+			</text>
+			
+			<button style="tab_btn_hl">
+				<placement x="0" y="%tab_btn_y%" w="360" h="84"/>
+				<text>{@theme_font_primary_tab}</text>
+			</button>
+
+			<button style="tab_btn">
+				<placement x="360" y="%tab_btn_y%" w="360" h="84"/>
+				<text>{@theme_font_secondary_tab}</text>
+				<action function="page">ext_custom_fonts_sec</action>
+			</button>
+
+			<button style="tab_btn">
+				<placement x="720" y="%tab_btn_y%" w="360" h="84"/>
+				<text>{@theme_font_size_tab}</text>
+				<action function="page">ext_custom_fonts_size</action>
+			</button>
+			
+			<image style="tab">
+				<placement x="24" y="%tab_title_h%" placement="2"/>
+			</image>
+			
+			<text style="caption">
+				<placement x="%gl_text_x%" y="%row1_3_y%" />
+				<text>{@theme_font_select}</text>
+			</text>
+			
+			<listbox>
+				<placement x="0" y="%row2_1_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font1" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_font_tmp"/>
+				<listitem name="Roboto">Roboto</listitem>
+			</listbox>
+			
+			<listbox>
+				<placement x="0" y="%row2_2a_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font2" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_font_tmp"/>
+				<listitem name="Roboto Slab">RobotoSlab</listitem>
+			</listbox>
+			
+			<listbox>
+				<placement x="0" y="%row3_1_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font3" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_font_tmp"/>
+				<listitem name="Google Sans">GoogleSans</listitem>
+			</listbox>
+			
+			<listbox>
+				<placement x="0" y="%row3_2a_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font4" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_font_tmp"/>
+				<listitem name="Euclid Flex">EuclidFlex</listitem>
+			</listbox>
+			
+			<listbox>
+				<placement x="0" y="%row4_1_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font5" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_font_tmp"/>
+				<listitem name="Fira Code">FiraCode</listitem>
+			</listbox>
+			
+			<listbox>
+				<placement x="0" y="%row4_2a_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font6" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_font_tmp"/>
+				<listitem name="Exo 2">Exo2</listitem>
+			</listbox>
+			
+			<listbox>
+				<placement x="0" y="%row5_1_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font7" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_font_tmp"/>
+				<listitem name="Inter Display">InterDisplay</listitem>
+			</listbox>
+			
+			<action>
+				<condition var1="theme_font_tmp" op="modified"/>
+				<action function="set">needs_repack=1</action>
+				<action function="set">update_fonts=1</action>
+			</action>
+
+			<template name="snackbar_update"/>
+
+			<template name="gestures"/>
+
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+			
+			<action>
+				<touch key="back"/>
+				<action function="page">ext_custom</action>
+			</action>
+		</page>
+
+        <page name="ext_custom_fonts_sec">
+			<action>
+				<action function="set">of_reload_back=ext_custom_fonts_sec</action>
+			</action>
+			
+			<template name="body"/>
+			<template name="tabs"/>
+			<template name="actionbar_back"/>
+
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>{@theme_fonts}</text>
+			</text>
+			
+			<button style="tab_btn">
+				<placement x="0" y="%tab_btn_y%" w="360" h="84"/>
+				<text>{@theme_font_primary_tab}</text>
+				<action function="page">ext_custom_fonts</action>
+			</button>
+
+			<button style="tab_btn_hl">
+				<placement x="360" y="%tab_btn_y%" w="360" h="84"/>
+				<text>{@theme_font_secondary_tab}</text>
+			</button>
+
+			<button style="tab_btn">
+				<placement x="720" y="%tab_btn_y%" w="360" h="84"/>
+				<text>{@theme_font_size_tab}</text>
+				<action function="page">ext_custom_fonts_size</action>
+			</button>
+
+			<image style="tab">
+				<placement x="384" y="%tab_title_h%" placement="2"/>
+			</image>
+			
+			<text style="caption">
+				<placement x="%gl_text_x%" y="%row1_3_y%" />
+				<text>{@theme_font_select}</text>
+			</text>
+			
+			<listbox>
+				<placement x="0" y="%row2_1_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font1" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_sec_font_tmp"/>
+				<listitem name="Roboto">Roboto</listitem>
+			</listbox>
+			
+			<listbox>
+				<placement x="0" y="%row2_2a_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font2" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_sec_font_tmp"/>
+				<listitem name="Roboto Slab">RobotoSlab</listitem>
+			</listbox>
+			
+			<listbox>
+				<placement x="0" y="%row3_1_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font3" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_sec_font_tmp"/>
+				<listitem name="Google Sans">GoogleSans</listitem>
+			</listbox>
+			
+			<listbox>
+				<placement x="0" y="%row3_2a_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font4" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_sec_font_tmp"/>
+				<listitem name="Euclid Flex">EuclidFlex</listitem>
+			</listbox>
+			
+			<listbox>
+				<placement x="0" y="%row4_1_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font5" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_sec_font_tmp"/>
+				<listitem name="Fira Code">FiraCode</listitem>
+			</listbox>
+			
+			<listbox>
+				<placement x="0" y="%row4_2a_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font6" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_sec_font_tmp"/>
+				<listitem name="Exo 2">Exo2</listitem>
+			</listbox>
+			
+			<listbox>
+				<placement x="0" y="%row5_1_y%" w="%screen_w%" h="%lb_l1%"/>
+				<font resource="font7" spacing="%fileselector_spacing%" color="%text%" />
+				<data name="theme_sec_font_tmp"/>
+				<listitem name="Inter Display">InterDisplay</listitem>
+			</listbox>
+			
+			<action>
+				<condition var1="theme_sec_font_tmp" op="modified"/>
+				<action function="set">needs_repack=1</action>
+				<action function="set">update_fonts=1</action>
+			</action>
+
+			<template name="snackbar_update"/>
+
+			<template name="gestures"/>
+
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+			
+			<action>
+				<touch key="back"/>
+				<action function="page">ext_custom</action>
+			</action>
+		</page>
+        
+        <page name="ext_custom_fonts_size">
+			<action>
+				<action function="set">of_reload_back=ext_custom_fonts_size</action>
+			</action>
+			
+			<template name="body"/>
+			<template name="tabs"/>
+			<template name="actionbar_back"/>
+
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>{@theme_fonts}</text>
+			</text>
+			
+			<button style="tab_btn">
+				<placement x="0" y="%tab_btn_y%" w="360" h="84"/>
+				<text>{@theme_font_primary_tab}</text>
+				<action function="page">ext_custom_fonts</action>
+			</button>
+
+			<button style="tab_btn">
+				<placement x="360" y="%tab_btn_y%" w="360" h="84"/>
+				<text>{@theme_font_secondary_tab}</text>
+				<action function="page">ext_custom_fonts_sec</action>
+			</button>
+
+			<button style="tab_btn_hl">
+				<placement x="720" y="%tab_btn_y%" w="360" h="84"/>
+				<text>{@theme_font_size_tab}</text>
+			</button>
+
+			<image style="tab">
+				<placement x="744" y="%tab_title_h%" placement="2"/>
+			</image>
+			
+            <text style="caption">
+				<placement x="%gl_text_x%" y="%row1_3_y%" />
+				<text>{@font_size}</text>
+			</text>
+
+			<listbox style="radiobox_group">
+				<placement x="0" y="%row2_1_y%" w="%screen_w%" h="%lb_group_l3%"/>
+				<data name="theme_font_size_tmp"/>
+				<listitem name="{@font_small}">s</listitem>
+				<listitem name="{@font_norm}">n</listitem>
+				<listitem name="{@font_big}">b</listitem>
+			</listbox>
+
+			<action>
+				<condition var1="theme_font_size_tmp" op="modified"/>
+				<action function="set">needs_repack=1</action>
+				<action function="set">update_fonts=1</action>
+			</action>
+
+            <text style="caption">
+				<placement x="%gl_text_x%" y="%row4_1a_y%" />
+				<text>{@theme_fweight}</text>
+			</text>
+
+			<listbox style="radiobox_group">
+				<placement x="0" y="%row4_2a_y%" w="%screen_w%" h="%lb_group_l3%"/>
+				<data name="theme_font_weight_tmp"/>
+				<listitem name="{@theme_fweight_norm}">0</listitem>
+				<listitem name="{@theme_fweight_reg}">1</listitem>
+				<listitem name="{@theme_fweight_med}">2</listitem>
+			</listbox>
+
+			<action>
+				<condition var1="theme_font_weight_tmp" op="modified"/>
+				<action function="set">needs_repack=1</action>
+				<action function="set">update_fonts=1</action>
+			</action>
+
+			<template name="snackbar_update"/>
+
+			<template name="gestures"/>
+
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+			
+			<action>
+				<touch key="back"/>
+				<action function="page">ext_custom</action>
+			</action>
+		</page>
+		
+		<page name="ext_custom_fonts_cn">
+			<template name="base"/>
+
+			<action>
+				<action function="set">of_reload_back=ext_custom_fonts_cn</action>
+			</action>
+			
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>{@theme_fonts}</text>
+			</text>
+
+			<!-- Font Size -->
+			<text style="caption">
+				<placement x="%gl_text_x%" y="%row1_1_y%" />
+				<text>{@font_size}</text>
+			</text>
+
+			<listbox>
+				<placement x="0" y="%row1_2_y%" w="%screen_w%" h="%lb_l3%"/>
+				<data name="theme_font_size_tmp"/>
+				<listitem name="{@font_small}">s</listitem>
+				<listitem name="{@font_norm}">n</listitem>
+				<listitem name="{@font_big}">b</listitem>
+			</listbox>
+
+			<action>
+				<condition var1="theme_font_size_tmp" op="modified"/>
+				<action function="set">needs_repack=1</action>
+				<action function="set">update_fonts=1</action>
+			</action>
+
+			<template name="snackbar_update"/>
+
+			<template name="gestures"/>
+
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+			
+			<action>
+				<touch key="back"/>
+				<action function="page">ext_custom</action>
+			</action>
+		</page>
+		
+		<page name="ext_custom_theme">
+			<template name="base"/>
+
+			<action>
+				<action function="set">of_reload_back=ext_custom_theme</action>
+			</action>
+			
+			<text style="text_ab_title">
+				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
+				<text>{@theme_hdr}</text>
+			</text>
+			<!-- Accent colors -->
+			<text style="caption">
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%col1_x%" y="%row5_1_y%" />
+				<text>{@theme_accent}</text>
+			</text>
+
+			<text style="text_body2">
+				<condition var1="theme_style" var2="Dark"/>
+				<placement x="%col1_x_indent%" y="%row6_1_y%"/>
+				<text>{@brand_theme_no_accents}</text>
+			</text>
+
+			<text style="text_body2">
+				<condition var1="theme_style" var2="Cream"/>
+				<placement x="%col1_x_indent%" y="%row6_1_y%"/>
+				<text>{@brand_theme_no_accents}</text>
+			</text>
+
+			<!-- Fox -->
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x1%" y="%ws_cards_y3%" placement="4"/>
+				<image resource="style_shadow"/>
+			</image>
+
+			<button>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x1%" y="%ws_cards_y3%" placement="4"/>
+				<image resource="accent_fox"/>
+				<action function="set">theme_accent_tmp=Fox</action>
+				<action function="set">theme_accent_light_tmp=#D86100</action>
+				<action function="set">theme_accent_dark_tmp=#ED6F02</action>
+			</button>
+			
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x1%" y="%ws_cards_y3%" placement="4"/>
+				<condition var1="theme_accent_tmp" var2="Fox"/>
+				<image resource="accent_apply"/>
+			</image>
+			<!-- -->
+
+			<!-- Google -->
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x2%" y="%ws_cards_y3%" placement="4"/>
+				<image resource="style_shadow"/>
+			</image>
+
+			<button>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x2%" y="%ws_cards_y3%" placement="4"/>
+				<image resource="accent_google"/>
+				<action function="set">theme_accent_tmp=Google</action>
+				<action function="set">theme_accent_light_tmp=#1A73E8</action>
+				<action function="set">theme_accent_dark_tmp=#8AB4F8</action>
+			</button>
+			
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x2%" y="%ws_cards_y3%" placement="4"/>
+				<condition var1="theme_accent_tmp" var2="Google"/>
+				<image resource="accent_apply"/>
+			</image>
+			<!-- -->
+
+			<!-- Lollipop -->
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x3%" y="%ws_cards_y3%" placement="4"/>
+				<image resource="style_shadow"/>
+			</image>
+
+			<button>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x3%" y="%ws_cards_y3%" placement="4"/>
+				<image resource="accent_lollipop"/>
+				<action function="set">theme_accent_tmp=Lollipop</action>
+				<action function="set">theme_accent_light_tmp=#009788</action>
+				<action function="set">theme_accent_dark_tmp=#93BBBA</action>
+			</button>
+			
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x3%" y="%ws_cards_y3%" placement="4"/>
+				<condition var1="theme_accent_tmp" var2="Lollipop"/>
+				<image resource="accent_apply"/>
+			</image>
+			<!-- -->
+
+			<!-- Black -->
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x4%" y="%ws_cards_y3%" placement="4"/>
+				<image resource="style_shadow"/>
+			</image>
+
+			<button>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x4%" y="%ws_cards_y3%" placement="4"/>
+				<image resource="accent_black"/>
+				<action function="set">theme_accent_tmp=Black</action>
+				<action function="set">theme_accent_light_tmp=#202124</action>
+				<action function="set">theme_accent_dark_tmp=#D7DEE6</action>
+			</button>
+			
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x4%" y="%ws_cards_y3%" placement="4"/>
+				<condition var1="theme_accent_tmp" var2="Black"/>
+				<image resource="accent_apply"/>
+			</image>
+			<!-- -->
+
+			<!-- Red -->
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x1%" y="%ws_cards_y4%" placement="4"/>
+				<image resource="style_shadow"/>
+			</image>
+
+			<button>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x1%" y="%ws_cards_y4%" placement="4"/>
+				<image resource="accent_red"/>
+				<action function="set">theme_accent_tmp=Red</action>
+				<action function="set">theme_accent_light_tmp=#E53935</action>
+				<action function="set">theme_accent_dark_tmp=#FF5252</action>
+			</button>
+			
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x1%" y="%ws_cards_y4%" placement="4"/>
+				<condition var1="theme_accent_tmp" var2="Red"/>
+				<image resource="accent_apply"/>
+			</image>
+			<!-- -->
+
+			<!-- Orchid -->
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x2%" y="%ws_cards_y4%" placement="4"/>
+				<image resource="style_shadow"/>
+			</image>
+
+			<button>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x2%" y="%ws_cards_y4%" placement="4"/>
+				<image resource="accent_orchid"/>
+				<action function="set">theme_accent_tmp=Orchid</action>
+				<action function="set">theme_accent_light_tmp=#C42CC9</action>
+				<action function="set">theme_accent_dark_tmp=#E68AED</action>
+			</button>
+			
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x2%" y="%ws_cards_y4%" placement="4"/>
+				<condition var1="theme_accent_tmp" var2="Orchid"/>
+				<image resource="accent_apply"/>
+			</image>
+			<!-- -->
+
+			<!-- Green -->
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x3%" y="%ws_cards_y4%" placement="4"/>
+				<image resource="style_shadow"/>
+			</image>
+
+			<button>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x3%" y="%ws_cards_y4%" placement="4"/>
+				<image resource="accent_green"/>
+				<action function="set">theme_accent_tmp=Green</action>
+				<action function="set">theme_accent_light_tmp=#1B873B</action>
+				<action function="set">theme_accent_dark_tmp=#84C188</action>
+			</button>
+			
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x3%" y="%ws_cards_y4%" placement="4"/>
+				<condition var1="theme_accent_tmp" var2="Green"/>
+				<image resource="accent_apply"/>
+			</image>
+			<!-- -->
+
+			<!-- Space -->
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x4%" y="%ws_cards_y4%" placement="4"/>
+				<image resource="style_shadow"/>
+			</image>
+
+			<button>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x4%" y="%ws_cards_y4%" placement="4"/>
+				<image resource="accent_space"/>
+				<action function="set">theme_accent_tmp=Space</action>
+				<action function="set">theme_accent_light_tmp=#47618A</action>
+				<action function="set">theme_accent_dark_tmp=#99ACCC</action>
+			</button>
+			
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x4%" y="%ws_cards_y4%" placement="4"/>
+				<condition var1="theme_accent_tmp" var2="Space"/>
+				<image resource="accent_apply"/>
+			</image>
+			<!-- -->
+
+			<!-- Ocean -->
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x1%" y="%ws_cards_y5%" placement="4"/>
+				<image resource="style_shadow"/>
+			</image>
+
+			<button>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x1%" y="%ws_cards_y5%" placement="4"/>
+				<image resource="accent_ocean"/>
+				<action function="set">theme_accent_tmp=Ocean</action>
+				<action function="set">theme_accent_light_tmp=#0C80A7</action>
+				<action function="set">theme_accent_dark_tmp=#28BDD7</action>
+			</button>
+			
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x1%" y="%ws_cards_y5%" placement="4"/>
+				<condition var1="theme_accent_tmp" var2="Ocean"/>
+				<image resource="accent_apply"/>
+			</image>
+			<!-- -->
+
+			<!-- Purple -->
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x2%" y="%ws_cards_y5%" placement="4"/>
+				<image resource="style_shadow"/>
+			</image>
+
+			<button>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x2%" y="%ws_cards_y5%" placement="4"/>
+				<image resource="accent_purple"/>
+				<action function="set">theme_accent_tmp=Purple</action>
+				<action function="set">theme_accent_light_tmp=#725AFF</action>
+				<action function="set">theme_accent_dark_tmp=#B5A9FC</action>
+			</button>
+			
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x2%" y="%ws_cards_y5%" placement="4"/>
+				<condition var1="theme_accent_tmp" var2="Purple"/>
+				<image resource="accent_apply"/>
+			</image>
+			<!-- -->
+
+			<!-- Yellow -->
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x3%" y="%ws_cards_y5%" placement="4"/>
+				<image resource="style_shadow"/>
+			</image>
+
+			<button>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x3%" y="%ws_cards_y5%" placement="4"/>
+				<image resource="accent_yellow"/>
+				<action function="set">theme_accent_tmp=Yellow</action>
+				<action function="set">theme_accent_light_tmp=#E6AF05</action>
+				<action function="set">theme_accent_dark_tmp=#E6E68C</action>
+			</button>
+			
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x3%" y="%ws_cards_y5%" placement="4"/>
+				<condition var1="theme_accent_tmp" var2="Yellow"/>
+				<image resource="accent_apply"/>
+			</image>
+			<!-- -->
+
+			<!-- Cinnamon -->
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x4%" y="%ws_cards_y5%" placement="4"/>
+				<image resource="style_shadow"/>
+			</image>
+
+			<button>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x4%" y="%ws_cards_y5%" placement="4"/>
+				<image resource="accent_cinnamon"/>
+				<action function="set">theme_accent_tmp=Cinnamon</action>
+				<action function="set">theme_accent_light_tmp=#AF6050</action>
+				<action function="set">theme_accent_dark_tmp=#C3A6A2</action>
+			</button>
+			
+			<image>
+				<condition var1="theme_style" op="!=" var2="Dark"/>
+				<condition var1="theme_style" op="!=" var2="Cream"/>
+				<placement x="%ws_cards_x4%" y="%ws_cards_y5%" placement="4"/>
+				<condition var1="theme_accent_tmp" var2="Cinnamon"/>
+				<image resource="accent_apply"/>
+			</image>
+			<!-- -->
+
+			
+			<action>
+				<condition var1="theme_style_tmp" op="modified"/>
+				<action function="set">needs_repack=1</action>
+				<action function="set">update_style=1</action>
+			</action>
+			
+			<action>
+				<condition var1="theme_accent_tmp" op="modified"/>
+				<action function="set">needs_repack=1</action>
+				<action function="set">update_accent=1</action>
+			</action>
+
+			<template name="snackbar_update"/>
+
+			<template name="gestures"/>
+			
+			<action>
+				<touch key="back"/>
+				<action function="page">ext_custom</action>
+			</action>
+
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+		</page>
+
+		<!-- Splash -->
+
+
+		<page name="apply_changes">
+			<template name="dialog_body"/>
+			
+			<action>
+				<condition var1="tw_action_thread_running" op="!=" var2="1"/>
+				<action function="ftls">
+					#Remove theme
+					if [[ '%remove_theme%' = '1' ]] || [[ '%theme_style_tmp%' = 'Cream' &amp;&amp; '%theme_accent_tmp%' = 'Orange' &amp;&amp; '%theme_font_tmp%' = 'Roboto' &amp;&amp; '%theme_sec_font_tmp%' = 'GoogleSans' &amp;&amp; '%theme_font_size_tmp%' = 'n' ]]; then
+						[ -d "%fox_theme_path%" ] &amp;&amp; rm -rf %fox_theme_path%;
+						[[ '%update_navbar%' = '1' ]] || exit;
+					else
+						if [ ! -d "%fox_theme_path%" ]; then mkdir -p -m 0755 "%fox_theme_path%"; chcon -R "%fox_media_rw_data_file%" "%fox_theme_path%"; chown -R "%fox_media_rw%" "%fox_theme_path%"; fi;
+					fi;
+
+					#Fonts
+					if [[ '%update_fonts%' = '1' ]]; then
+						medfont=Medium;
+						regfont=Regular;
+
+						[[ '%theme_font_weight_tmp%' = '1' ]] &amp;&amp; medfont=Regular;
+						[[ '%theme_font_weight_tmp%' = '2' ]] &amp;&amp; regfont=Medium;
+
+						if [ -f "/twres/fonts/%theme_sec_font_tmp%.ttf" ];
+							then sec_med=;
+								 sec_reg=;
+							else sec_med=-${medfont};
+								 sec_reg=-${regfont};
+						fi;
+						if [ -f "/twres/fonts/%theme_font_tmp%.ttf" ];
+							then prim_med=;
+								 prim_reg=;
+							else prim_med=-${medfont};
+								 prim_reg=-${regfont};
+						fi;
+						cat "/twres/themes/sed/font_%theme_font_size_tmp%.xml" | sed -e "
+						s/#WEIGHT#/%theme_font_weight_tmp%/g;
+						s/#PRIMARY_FONT_MED#/%theme_font_tmp%${prim_med}/g;
+						s/#PRIMARY_FONT_REG#/%theme_font_tmp%${prim_reg}/g;
+						s/#SECONDARY_FONT_MED#/%theme_sec_font_tmp%${sec_med}/g;
+						s/#SECONDARY_FONT_REG#/%theme_sec_font_tmp%${sec_reg}/g;
+						s/#PRIMARY_NAME#/%theme_font_tmp%/g;
+						s/#SECONDARY_NAME#/%theme_sec_font_tmp%/g
+						" > %fox_theme_path%/font.xml;
+					fi;
+				
+					#Navbar
+					if [[ '%update_navbar%' = '1' ]]; then
+						if [ ! -d "%fox_navbar_path%" ]; then mkdir -p -m 0755 "%fox_navbar_path%"; chcon -R "%fox_media_rw_data_file%" "%fox_navbar_path%"; chown -R "%fox_media_rw%" "%fox_navbar_path%"; fi;
+						navbar_disable_add='%navbar_disable_add_tmp%';
+						if [ -z "${navbar_disable_add}" ]; then
+							echo "E: navbar_disable_add_tmp is empty; aborting navbar regeneration." >> /tmp/recovery.log;
+							exit 1;
+						fi;
+						if ! screen_h=$(expr %screen_original_h% + "${navbar_disable_add}"); then
+							echo "E: Failed to compute navbar screen_h; aborting navbar regeneration." >> /tmp/recovery.log;
+							exit 1;
+						fi;
+						if [ -z "${screen_h}" ]; then
+							echo "E: Computed navbar screen_h is empty; aborting navbar regeneration." >> /tmp/recovery.log;
+							exit 1;
+						fi;
+						cat "/twres/themes/sed/navbar.xml" | sed -e "
+						s/#NAVBAR_DISABLE#/%navbar_disable_tmp%/g;
+						s/#NAVBAR_DISABLE_ADD#/${navbar_disable_add}/g;
+						s/#RGE#/%real_gestures_enable_tmp%/g;
+						s/#SCREEN_H#/${screen_h}/g
+						" > %fox_navbar_path%/navbar.xml;
+						chcon -R "%fox_media_rw_data_file%" "%fox_navbar_path%/navbar.xml";
+						chown -R "%fox_media_rw%" "%fox_navbar_path%/navbar.xml";
+					fi;
+				
+					#Style
+					if [[ '%update_style%' = '1' ]]; then
+						cat "/twres/themes/styles/%theme_style_tmp%.xml" > %fox_theme_path%/style.xml;
+						chcon -R "%fox_media_rw_data_file%" "%fox_theme_path%/style.xml";
+						chown -R "%fox_media_rw%" "%fox_theme_path%/style.xml";
+					fi;
+				
+					#Accent
+					if [[ '%update_accent%' = '1' ]] || [[ '%update_style%' = '1' ]]; then
+						if [[ '%theme_style_act_tmp%' = 'Default' ]]; then
+							cat "/twres/themes/sed/accent.xml" | sed -e "
+							s/#ACCENT_NAME#/%theme_accent_tmp%/g;
+							s/#COLOR#/%theme_accent_dark_tmp%/g;
+							s/#COLOR_LIGHT#/%theme_accent_light_tmp%/g;
+							s/#COLOR_DARK#/%theme_accent_dark_tmp%/g
+							" > %fox_theme_path%/accent.xml;
+							chcon -R "%fox_media_rw_data_file%" "%fox_theme_path%/accent.xml";
+							chown -R "%fox_media_rw%" "%fox_theme_path%/accent.xml";
+						else
+							cat "/twres/themes/sed/accent.xml" | sed -e "
+							s/#ACCENT_NAME#/%theme_accent_tmp%/g;
+							s/#COLOR#/%theme_accent_light_tmp%/g;
+							s/#COLOR_LIGHT#/%theme_accent_light_tmp%/g;
+							s/#COLOR_DARK#/%theme_accent_dark_tmp%/g
+							" > %fox_theme_path%/accent.xml;
+							chcon -R "%fox_media_rw_data_file%" "%fox_theme_path%/accent.xml";
+							chown -R "%fox_media_rw%" "%fox_theme_path%/accent.xml";
+						fi;
+					fi;
+				</action>
+				<action function="reload"/>
+			</action>
+
+			<image>
+				<image resource="snackbar"/>
+				<placement x="0" y="%row_nav_y%" placement="2"/>
+			</image>
+			
+			<text style="text_body1">
+				<placement x="%snackbar_text_x%" y="%snackbar_text_y%"/>
+				<text>{@theme_apply}</text>
+			</text>
+		</page>
+
+	</pages>
+</recovery>

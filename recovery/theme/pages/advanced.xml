@@ -37,7 +37,6 @@
 				<listitem name="{@adb_sideload_btn}">
 					<icon res="devices"/>
 					<action function="set">fox_adb=0</action>
-					<action function="ftls">ps -eo 'comm' | grep adbd &amp;&amp; twrp xset fox_adb=1</action>
 					<action function="page">sideload</action>
 				</listitem>
 				<listitem name="{@reboot_btn}">
@@ -865,6 +864,16 @@
 		</page>
 
 		<page name="sideload">
+			<!-- ADB probe on page load (moved out of the Advanced listitem
+			     chain: a threaded ftls anywhere in a chain makes the WHOLE
+			     chain threaded, and it was dropped with "Another threaded
+			     action is already running" whenever the thread was busy.
+			     Guarded so a busy thread skips the probe silently.) -->
+			<action>
+				<condition var1="tw_action_thread_running" op="!=" var2="1"/>
+				<action function="ftls">ps -eo 'comm' | grep adbd &amp;&amp; twrp xset fox_adb=1</action>
+			</action>
+
 			<!-- Enabled -->
 			<image>
 				<condition var1="fox_adb" var2="1"/>
