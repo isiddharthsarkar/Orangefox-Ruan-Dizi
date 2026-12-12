@@ -75,6 +75,12 @@ test_next_version() {
     [ "$(printf 'v1.0.4\nv2.0.0\nv1.9.9\n' | bash ci/next-version.sh)" = "v2.0.1" ]
     # Current repo state: v1.0.4 is the latest tag, so next is v1.0.5.
     [ "$(printf 'v1.0.0\nv1.0.1\nv1.0.2\nv1.0.3\nv1.0.4\n' | bash ci/next-version.sh)" = "v1.0.5" ]
+    # Series isolation: 12.1 stays in v1.0.x, 14.1 in v1.1.x, 16.0 in
+    # v1.2.x even when higher-series tags already exist.
+    [ "$(printf 'v1.0.8\nv1.1.0\n' | bash ci/next-version.sh v1.0)" = "v1.0.9" ]
+    [ "$(printf 'v1.0.8\nv1.1.0\n' | bash ci/next-version.sh v1.1)" = "v1.1.1" ]
+    [ "$(printf 'v1.0.8\n' | bash ci/next-version.sh v1.1)" = "v1.1.0" ]
+    [ "$(printf '' | bash ci/next-version.sh v1.2)" = "v1.2.0" ]
 }
 
 test_tree() {

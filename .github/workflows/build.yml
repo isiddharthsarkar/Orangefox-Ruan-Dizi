@@ -19,7 +19,7 @@ on:
         type: string
         default: 'adbd recoveryimage'
       release_version:
-        description: Release version (auto = next vX.Y.Z after the latest tag, or set explicit vX.Y.Z)
+        description: "Release version (auto = next patch in branch series 12.1=v1.0.x / 14.1=v1.1.x / 16.0=v1.2.x, or explicit in-series vX.Y.Z)"
         type: string
         default: 'auto'
       runner:
@@ -63,25 +63,41 @@ jobs:
           set -euo pipefail
           branch="${BRANCH_INPUT:-12.1}"
           targets="${TARGETS_INPUT:-adbd recoveryimage}"
+          # Version series per OrangeFox branch: 12.1 -> v1.0.x,
+          # 14.1 -> v1.1.x, 16.0 -> v1.2.x. Auto/explicit versions must
+          # stay inside their branch's series.
+          case "$branch" in
+            14.1) series="v1.1" ;;
+            16.0) series="v1.2" ;;
+            *) series="v1.0" ;;
+          esac
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
             # A tag push releases exactly that tag.
             version="$GITHUB_REF_NAME"
           elif [[ -z "${VERSION_INPUT:-}" || "${VERSION_INPUT}" == "auto" ]]; then
-            # Auto-increment: highest existing vX.Y.Z + 1 patch (v1.0.0 if
-            # none). Sources are local tags plus the remote, in case a tag
-            # was created after checkout. ci/next-version.sh does the bump.
+            # Auto-increment within the branch series: highest existing
+            # ${series}.Z + 1 patch (${series}.0 if none). Sources are
+            # local tags plus the remote, in case a tag was created after
+            # checkout. ci/next-version.sh does the bump.
             version="$({ git tag --list 'v*'; \
               git ls-remote --tags --refs origin 'v*' 2>/dev/null \
                 | awk -F/ '{print $NF}' || true; } \
-              | ./ci/next-version.sh)"
+              | ./ci/next-version.sh "$series")"
           else
-            # Explicit version: accept 1.0.5 or v1.0.5, store as v1.0.5.
+            # Explicit version: accept 1.0.5 or v1.0.5, store as v1.0.5,
+            # and require it to belong to this branch's series.
             version="${VERSION_INPUT}"
             [[ "$version" == v* ]] || version="v$version"
             if [[ ! "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
               echo "E: release_version must be 'auto' or vMAJOR.MINOR.PATCH (got '${VERSION_INPUT}')" >&2
               exit 1
             fi
+            case "$branch:$version" in
+              12.1:v1.0.*|14.1:v1.1.*|16.0:v1.2.*) ;;
+              *)
+                echo "E: release_version $version is outside the $series series for fox_$branch (12.1=v1.0.x, 14.1=v1.1.x, 16.0=v1.2.x)" >&2
+                exit 1 ;;
+            esac
           fi
           echo "I: release version = $version"
           echo "matrix=$(./ci/list-devices.sh --json)" >> "$GITHUB_OUTPUT"

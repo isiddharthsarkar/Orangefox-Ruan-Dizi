@@ -151,9 +151,11 @@ product and one build. The CI is deliberately split into small pieces:
   `scripts/fetch-prebuilts.sh` tracks branch tips instead), and every
   packaged image/zip must pass `ci/verify-image.sh` before upload;
 - every successful build publishes its assets to GitHub Releases with an
-  auto-incremented version: a tag (`v*`) creates a release for that tag,
-  while manual/scheduled runs bump the patch of the highest existing
-  `vX.Y.Z` tag (`v1.0.7` → `v1.0.8` → …) via `ci/next-version.sh`;
+  auto-incremented version **within its OrangeFox branch's series**
+  (12.1 → `v1.0.x`, 14.1 → `v1.1.x`, 16.0 → `v1.2.x`): a tag (`v*`) creates
+  a release for that tag, while manual/scheduled runs bump the patch of
+  the highest existing tag *in that branch's series* via
+  `ci/next-version.sh` - the series can never cross;
 - `validate.yml` is a separate fast gate (tree checks, shellcheck, YAML).
 
 The same `ci/` scripts run locally, so CI and a developer build do exactly the
@@ -234,10 +236,12 @@ There is one unified build for ruan and dizi. It uploads the `.img` and the
 flashable `.zip`. No `.sha256` files are published (deliberately, for user
 convenience).
 The version comes from the `release_version` workflow input (default
-`auto`): the highest existing `vX.Y.Z` release tag gets its patch bumped
-(`v1.0.7` → `v1.0.8`), computed by `ci/next-version.sh`. An explicit
-`vX.Y.Z` can be entered instead (also settable as `RUAN_RELEASE_VERSION`
-for local builds). On a tag build the pushed tag is used as-is.
+`auto`): the highest existing tag **in the selected branch's series**
+(12.1 → `v1.0.x`, 14.1 → `v1.1.x`, 16.0 → `v1.2.x`) gets its patch bumped,
+computed by `ci/next-version.sh <series>`. An explicit in-series `vX.Y.Z`
+can be entered instead (also settable as `RUAN_RELEASE_VERSION` for local
+builds); out-of-series explicit versions are rejected. On a tag build the
+pushed tag is used as-is.
 
 After a successful build the assets are attached to **Releases** as a new
 stable release at that version - every successful build gets its own

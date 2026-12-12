@@ -2,19 +2,38 @@
 #
 # Print the next release tag from a list of existing tags on stdin.
 #
-#   git tag -l 'v*' | ./ci/next-version.sh    # -> v1.0.5 (after v1.0.4)
+#   git tag -l 'v*' | ./ci/next-version.sh          # highest vX.Y.Z + 1 patch
+#   git tag -l 'v*' | ./ci/next-version.sh v1.1     # next within the v1.1 series
 #
-# Only tags matching v<major>.<minor>.<patch> are considered. The highest
-# one (version sort) gets its patch component incremented; with no such
-# tag the first release is v1.0.0.
+# Series policy (enforced by build.yml): OrangeFox branch 12.1 releases
+# under v1.0.x, 14.1 under v1.1.x, 16.0 under v1.2.x. With a series
+# argument only tags of that series are considered, and the series
+# starts at .0 when none exist yet - so a 12.1 build can never consume
+# a v1.1.x number (or vice versa). Without an argument the highest
+# vX.Y.Z overall is bumped (v1.0.0 when there are no such tags).
 #
 set -euo pipefail
 
-latest="$(grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -Vu | tail -n 1 || true)"
+series="${1:-}"
 
-if [ -z "$latest" ]; then
-    echo "v1.0.0"
-    exit 0
+latest=""
+if [ -n "$series" ]; then
+    case "$series" in
+        v[0-9]*.[0-9]*) ;;
+        *) echo "E: series must look like v1.1 (got '$series')" >&2; exit 1 ;;
+    esac
+    esc="${series//./\\.}"
+    latest="$(grep -E "^${esc}\\.[0-9]+$" | sort -Vu | tail -n 1 || true)"
+    if [ -z "$latest" ]; then
+        echo "${series}.0"
+        exit 0
+    fi
+else
+    latest="$(grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -Vu | tail -n 1 || true)"
+    if [ -z "$latest" ]; then
+        echo "v1.0.0"
+        exit 0
+    fi
 fi
 
 IFS='.' read -r major minor patch <<< "${latest#v}"
