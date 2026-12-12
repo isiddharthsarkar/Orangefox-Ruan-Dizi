@@ -1,0 +1,71 @@
+name: Publish release
+
+# Creates a GitHub Release from the artifacts built by OrangeFox Recovery.
+# Triggered when the build workflow completes successfully.
+#
+# Splitting build and release into two workflows lets the free runner
+# finish the (heavy) 14.1 compile and upload artifacts before it gets
+# reaped; the release step then runs on a fresh runner.
+
+on:
+  workflow_run:
+    workflows: ["OrangeFox Recovery"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish release
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          run-id: ${{ github.event.workflow_run.id }}
+          run-attempt: ${{ github.event.workflow_run.run_attempt }}
+          path: artifacts
+          pattern: OrangeFox-*
+          merge-multiple: true
+
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_DIR: artifacts
+          FOX_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          set -euo pipefail
+
+          # Determine release tag:
+          #   push tag (v*)          -> use that tag
+          #   workflow_dispatch/schedule -> auto-increment within branch series
+          if [[ "${{ github.event.workflow_run.event }}" == "push" ]]; then
+            latest_tag="$(git ls-remote --tags --refs origin | awk -F/ '{print $NF}' | sort -V | tail -n 1)"
+            export RELEASE_TAG="$latest_tag"
+          else
+            branch="${FOX_BRANCH:-main}"
+            case "$branch" in
+              14.1) series="v1.1" ;;
+              16.0) series="v1.2" ;;
+              *)    series="v1.0" ;;
+            esac
+            version="$({ git tag --list 'v*'; \
+              git ls-remote --tags --refs origin 'v*' 2>/dev/null \
+                | awk -F/ '{print $NF}' || true; } \
+              | ./ci/next-version.sh "$series")"
+            export RELEASE_TAG="$version"
+            export RELEASE_TARGET="${{ github.event.workflow_run.head_sha }}"
+          fi
+          export RELEASE_TITLE="OrangeFox $RELEASE_TAG"
+          export PRERELEASE=false
+          export GENERATE_NOTES=true
+          export RECREATE=false
+
+          echo "I: release tag = $RELEASE_TAG"
+          echo "I: release title = $RELEASE_TITLE"
+          echo "I: artifacts:"
+          ls -la "$ARTIFACT_DIR"/*.img "$ARTIFACT_DIR"/*.zip
+
+          ./ci/publish-release.sh
