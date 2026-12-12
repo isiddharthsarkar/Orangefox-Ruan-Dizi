@@ -100,6 +100,23 @@ open(sys.argv[1], "wb").write(out)
 EOF
     bash ci/make-installer-zip.sh "$TMP/boot.img" "$TMP/boot.zip" >/dev/null
     bash ci/verify-image.sh "$TMP/boot.img" "$TMP/boot.zip" >/dev/null
+    # v3 layout (what mkbootimg emits for fox_12.1): ramdisk_size @12,
+    # header_size @36, 4096-byte pages, cmdline present after the header.
+    python3 - "$TMP/boot3.img" <<'EOF'
+import struct, sys
+hdr = bytearray(4096)
+hdr[0:8] = b"ANDROID!"
+struct.pack_into("<I", hdr, 8, 100)      # kernel_size
+struct.pack_into("<I", hdr, 12, 200)     # ramdisk_size (v3 offset)
+struct.pack_into("<I", hdr, 16, 0x0C000001)  # os_version (must not be read as ramdisk)
+struct.pack_into("<I", hdr, 36, 4096)    # header_size (v3 offset)
+hdr[40:48] = b"console="                 # cmdline starts here in v3
+out = bytes(hdr) + b"K" * 100
+out = out.ljust(8192, b"\0") + b"R" * 200
+out = out.ljust(12288, b"\0")
+open(sys.argv[1], "wb").write(out)
+EOF
+    bash ci/verify-image.sh "$TMP/boot3.img" >/dev/null
     # Bad magic must be rejected.
     head -c 8192 /dev/zero > "$TMP/bad.img"
     if bash ci/verify-image.sh "$TMP/bad.img" >/dev/null 2>&1; then

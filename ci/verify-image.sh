@@ -6,9 +6,10 @@
 #   ci/verify-image.sh <recovery.img> [flashable.zip]
 #
 # Checks: non-empty, fits the 100 MiB recovery partition, valid Android
-# boot image header (magic + kernel/ramdisk layout for header v0-v2), and
-# for the zip: recovery.img at the root, an update-binary that parses as
-# shell, and an updater-script with FLASHAFTERUPDATEV2.
+# boot image header (magic + kernel/ramdisk layout; both the v0-v2 and
+# v3/v4 header layouts are recognised - OrangeFox fox_12.1 emits v3+),
+# and for the zip: recovery.img at the root, an update-binary that parses
+# as shell, and an updater-script with FLASHAFTERUPDATEV2.
 #
 set -euo pipefail
 
@@ -31,31 +32,44 @@ if size > max_size:
     sys.exit(f"E: {path} is {size} bytes, exceeds the {max_size}-byte recovery partition")
 
 with open(path, "rb") as fh:
-    head = fh.read(2048)
+    head = fh.read(4096)
 if len(head) < 48 or head[:8] != b"ANDROID!":
     sys.exit(f"E: {path} does not start with the Android boot image magic")
 
-kernel_size, ramdisk_size, page_size = struct.unpack_from("<III", head, 8)[0], \
-    struct.unpack_from("<I", head, 16)[0], struct.unpack_from("<I", head, 36)[0]
-header_version = struct.unpack_from("<I", head, 40)[0]
+def u32(off):
+    return struct.unpack_from("<I", head, off)[0] if len(head) >= off + 4 else 0
 
-if page_size < 2048 or page_size & (page_size - 1):
-    sys.exit(f"E: implausible page size {page_size} in boot image header")
-if ramdisk_size == 0:
-    sys.exit("E: boot image has an empty ramdisk")
+def pages(n, ps):
+    return (n + ps - 1) // ps * ps if ps else n
 
-def pages(n):
-    return (n + page_size - 1) // page_size * page_size
+kernel_size = u32(8)
+page_size = u32(36)        # v0-v2: page_size;  v3/v4: header_size
+header_version = u32(40)   # v1+: header version; v0: unused (0); v3/v4: cmdline[0:4]
 
-if header_version >= 3:
-    # v3/v4 squeeze header+kernel+ramdisk into the first page differently;
-    # magic, size and non-empty ramdisk checks above still apply.
-    print(f"I: boot image header v{header_version}: layout check skipped")
+# Candidate layouts, tried in order. A candidate only wins if its ramdisk
+# is non-empty and the declared layout fits inside the file, which keeps
+# an empty-cmdline v3 image (cmdline bytes read as header_version 0) from
+# being misread as v0-v2: its os_version would inflate the v0-v2 "ramdisk"
+# far beyond the file size.
+candidates = []
+if page_size >= 2048 and page_size & (page_size - 1) == 0 and header_version in (0, 1, 2):
+    ramdisk = u32(16)
+    candidates.append(("v0-v2", page_size, ramdisk,
+                       page_size + pages(kernel_size, page_size) + pages(ramdisk, page_size)))
+hdr3 = page_size if page_size >= 512 and page_size & (page_size - 1) == 0 else 4096
+ramdisk3 = u32(12)
+candidates.append(("v3/v4", hdr3, ramdisk3,
+                   hdr3 + pages(kernel_size, 4096) + pages(ramdisk3, 4096)))
+
+for name, ps, ramdisk, need in candidates:
+    if ramdisk > 0 and size >= need:
+        print(f"I: {path}: {size} bytes, boot header {name} page={ps} "
+              f"kernel={kernel_size} ramdisk={ramdisk}")
+        break
 else:
-    need = page_size + pages(kernel_size) + pages(ramdisk_size)
-    if size < need:
-        sys.exit(f"E: truncated boot image: {size} bytes, layout needs >= {need}")
-print(f"I: {path}: {size} bytes, page={page_size} kernel={kernel_size} ramdisk={ramdisk_size}")
+    sys.exit(f"E: {path}: boot image layout does not fit file "
+             f"(kernel={kernel_size}, word@36={page_size}, "
+             f"ramdisk@v0-v2={u32(16)}, ramdisk@v3={ramdisk3})")
 EOF
 
 if [ -n "$ZIP" ]; then

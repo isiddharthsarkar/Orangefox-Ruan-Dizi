@@ -100,6 +100,10 @@ jobs:
         uses: actions/cache@v6
         with:
           path: fox/fox_${{ inputs.fox_branch }}/.ccache
+          # Seed the cache even if a later step fails (run 48924521519
+          # built successfully with ccache but lost the populated cache
+          # when the verify step failed).
+          save-always: true
           key: ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-${{ github.sha }}
           restore-keys: |
             ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-
