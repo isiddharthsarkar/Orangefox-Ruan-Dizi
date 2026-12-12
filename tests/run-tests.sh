@@ -264,6 +264,16 @@ listitem = adv[adv.index('{@adb_sideload_btn}'):adv.index('{@adb_sideload_btn}')
 assert 'function="ftls"' not in listitem.split('</listitem>')[0], 'ftls still in sideload tap chain'
 sideload = adv[adv.index('<page name="sideload">'):]
 assert 'tw_action_thread_running' in sideload[:600], 'sideload page-load probe guard missing'
+
+# Notification-panel brightness is a swipe bar (thick track + pill
+# handle), not the old thin line bar.
+anywhere = open('recovery/theme/pages/anywhere.xml').read()
+qs = anywhere[anywhere.index('<page name="quick_settings">'):]
+assert 'qs_bright_track' in qs and 'qs_bright_handle' in qs, 'swipe-bar brightness resources missing'
+assert 'lineh="40"' in qs and 'sliderw="112"' in qs, 'swipe-bar dimensions missing'
+assert '<dimensions lineh="6"' not in qs, 'old thin line bar still in quick_settings'
+assert 'w="2560"' in anywhere, 'QS panel not widened to 2560'
+assert 'w="2304"' in qs, 'brightness swipe bar not widened to 2304'
 EOF
 }
 
