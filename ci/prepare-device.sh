@@ -23,7 +23,20 @@ COMMON_PATH="$FOX_SOURCE/device/xiaomi/sm84xx-common"
 if [ ! -f "$COMMON_PATH/BoardConfigCommon.mk" ]; then
     echo "I: sm84xx-common not present - cloning into $COMMON_PATH"
     rm -rf "$COMMON_PATH"
-    git clone --depth 1 -b fox_12.1 https://gitlab.com/OrangeFox/device/sm84xx-common.git "$COMMON_PATH"
+    git clone --depth 1 -b "fox_${FOX_BRANCH}" https://gitlab.com/OrangeFox/device/sm84xx-common.git "$COMMON_PATH"
+    # Pin to the deps.lock commit when building the recorded default
+    # branch (the lock entry tracks fox_12.1); PIN_DEPS=0 disables.
+    if [ "${PIN_DEPS:-1}" = 1 ] && [ "$FOX_BRANCH" = 12.1 ] && [ -f "$ROOT/deps.lock" ]; then
+        common_sha="$(awk '$1 == "sm84xx-common" && $3 ~ /^[0-9a-f]{40}$/ { print $3; exit }' "$ROOT/deps.lock")"
+        if [ -n "$common_sha" ]; then
+            if git -C "$COMMON_PATH" fetch -q --depth 1 origin "$common_sha" 2>/dev/null \
+                && git -C "$COMMON_PATH" checkout -q "$common_sha"; then
+                echo "I: pinned sm84xx-common -> $common_sha"
+            else
+                echo "W: could not fetch pinned sm84xx-common $common_sha - using fox_${FOX_BRANCH} tip" >&2
+            fi
+        fi
+    fi
 fi
 
 DEST="$FOX_SOURCE/$DEVICE_PATH"

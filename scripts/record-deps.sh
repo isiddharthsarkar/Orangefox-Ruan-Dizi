@@ -21,6 +21,8 @@ pin() {
     echo "#"
     echo "# Branches are what ci/config.sh and scripts/fetch-prebuilts.sh use at"
     echo "# build time; the commit is what they pointed at when this file was written."
+    echo "# kernel/vendor, orangefox-sync and sm84xx-common checkouts are pinned"
+    echo "# to these commits at build time (PIN_DEPS=0 disables pinning)."
     echo "#"
     echo "# name                       ref                                                  commit"
     pin orangefox-sync      https://gitlab.com/OrangeFox/sync.git                          refs/heads/master

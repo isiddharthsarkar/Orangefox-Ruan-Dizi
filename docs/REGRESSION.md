@@ -19,9 +19,11 @@ Terminal (or use `adb shell`) and run
 then attach the generated `summary.txt` (under `/sdcard/Fox/logs/`, falling
 back to `/tmp/`) to the test report. It records battery capacity/status, USB
 gadget state, KeyMint properties, loaded vs staged kernel modules, CPU
-thermal zones and storage mounts - i.e. rows 7, 8, 12, 13, 19, 20 and 21.
-The remaining rows (display, touch, pen, brightness, flashing) still need a
-human at the device; attach a photo/screenshot for UI failures.
+thermal zones and storage mounts, and ends with auto-detected
+PASS/FAIL/MANUAL verdicts for rows 7, 8, 9, 10, 11, 12, 13, 19 and 20.
+The remaining rows (display, touch, pen, brightness, flashing, USB-PD
+wattage) still need a human at the device; attach a photo/screenshot for UI
+failures.
 
 | # | Test | Expected | ruan | dizi |
 |---|---|---|---|---|
