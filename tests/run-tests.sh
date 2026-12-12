@@ -327,6 +327,16 @@ assert 'Add KernelSU' in fc and 'Magisk' not in fc and 'fox_magisk' not in fc
 assert 'KernelSU_Installer.zip' in fc and '/FFiles/KernelSU' in fc
 assert 'w="980"' in fc and '%row_btn' not in fc and '%slider_y%' not in fc
 assert 'y="1805"' in fc and 'h="560"' in fc
+
+# Decrypt pages are full-screen centered (lockscreen-style), not split-pane:
+# no body_ct/decrypt_page templates, centered PIN pad + navbar cluster.
+mount = open('recovery/theme/pages/mount.xml').read()
+dec = mount[mount.index('<page name="decrypt">'):mount.index('<page name="decrypt_redirect">')]
+assert 'body_ct' not in dec and 'decrypt_page' not in dec and 'keyboardnum"/' not in dec.replace('keyboardnum_centered', '')
+assert 'keyboardnum_centered' in dec and 'keyboardtemplate_centered' in dec
+assert '<placement x="1680" y="300" placement="4"/>' in dec, 'centered decrypt header missing'
+assert '<placement x="1374" y="%row_navbtn_y%"' in dec, 'centered navbar cluster missing'
+assert '<placement x="1356" y="760" w="648" h="648"/>' in dec, 'centered pattern grid missing'
 EOF
 }
 
