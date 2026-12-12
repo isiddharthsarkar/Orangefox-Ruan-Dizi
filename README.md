@@ -11,7 +11,7 @@ problems and unreliable adb.
 
 > **Status:** built in CI and tested on real hardware (`ruan` / `dizi`) with a custom **2560×1600 landscape split-pane tablet UI**, working FBE decryption, USB-PD charging/CPU temperature reporting, ADB/MTP, and unified `ruan`/`dizi` runtime codename detection.
 >
-> **Latest Release (`v1.0.4`):** [GitHub Releases](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/tag/v1.0.4) · [Recovery `.img`](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.0.4/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.4-20261209.img) · [Flashable `.zip`](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.0.4/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.4-20261209.zip)
+> **Latest Release (`v1.0.5`):** [GitHub Releases](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/tag/v1.0.5) · [Recovery `.img`](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.0.5/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.5-20261212.img) · [Flashable `.zip`](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.0.5/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.5-20261212.zip)
 >
 > See [Status](#status) for the issue-by-issue notes and [docs/XDA-POST.md](docs/XDA-POST.md) for the XDA thread template. XDA thread: [OrangeFox Recovery Revamped R12.0 for RUAN-DIZI](https://xdaforums.com/t/recovery-unofficial-orangefox-recovery-revamped-r12-0-ruan-dizi.4812131/).
 
@@ -77,7 +77,7 @@ Legend: ✅ = verified on hardware · ⚠️ = partial / limited by Android user
 | Wipe (ROM logical partitions + Metadata) & Fox Addons | ✅ |
 | Backup / restore, flashing, Fastbootd | ✅ |
 
-**Known issues (v1.0.4):** a few cosmetic UI glitches remain. Everything
+**Known issues (v1.0.5):** a few cosmetic UI glitches remain. Everything
 functional - boot, tablet UI, touch, decryption, charging, CPU temperature,
 ADB/MTP, MicroSD and flashing - is working. Report UI problems on the
 [XDA thread](https://xdaforums.com/t/recovery-unofficial-orangefox-recovery-revamped-r12-0-ruan-dizi.4812131/)
@@ -153,7 +153,7 @@ product and one build. The CI is deliberately split into small pieces:
 - every successful build publishes its assets to GitHub Releases with an
   auto-incremented version: a tag (`v*`) creates a release for that tag,
   while manual/scheduled runs bump the patch of the highest existing
-  `vX.Y.Z` tag (`v1.0.4` → `v1.0.5` → …) via `ci/next-version.sh`;
+  `vX.Y.Z` tag (`v1.0.5` → `v1.0.6` → …) via `ci/next-version.sh`;
 - `validate.yml` is a separate fast gate (tree checks, shellcheck, YAML).
 
 The same `ci/` scripts run locally, so CI and a developer build do exactly the
@@ -235,7 +235,7 @@ flashable `.zip`. No `.sha256` files are published (deliberately, for user
 convenience).
 The version comes from the `release_version` workflow input (default
 `auto`): the highest existing `vX.Y.Z` release tag gets its patch bumped
-(`v1.0.4` → `v1.0.5`), computed by `ci/next-version.sh`. An explicit
+(`v1.0.5` → `v1.0.6`), computed by `ci/next-version.sh`. An explicit
 `vX.Y.Z` can be entered instead (also settable as `RUAN_RELEASE_VERSION`
 for local builds). On a tag build the pushed tag is used as-is.
 
