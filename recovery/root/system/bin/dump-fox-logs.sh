@@ -31,6 +31,10 @@ mount > "$OUT/state/mounts.txt" 2>&1
 df -h > "$OUT/state/df.txt" 2>&1
 ps -A > "$OUT/state/ps.txt" 2>&1
 lsmod > "$OUT/state/lsmod.txt" 2>&1
+# USB gadget rebind attempts (dwc3 first-bind failures) and CPU temp link
+[ -f /tmp/usb-rebind.log ] && cp /tmp/usb-rebind.log "$OUT/state/usb-rebind.txt" 2>/dev/null
+[ -f /tmp/cpu_temp ] && cp /tmp/cpu_temp "$OUT/state/cpu_temp.txt" 2>/dev/null
+true
 
 # Instant bug-triage summary
 {
