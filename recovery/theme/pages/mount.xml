@@ -483,7 +483,7 @@
 
 			<listbox style="group_list">
 				
-				<placement x="1080" y="%row_navbtn_y%-190" w="1200" h="120"/>
+				<placement x="1080" y="%decrypt_switch_y%" w="1200" h="120"/>
 				<listitem name="{@pass_pin}">
 					<icon res="dialpad"/>
 					<action function="set">of_show_pass=0</action>
@@ -743,7 +743,7 @@
 
 			<listbox style="group_list">
 				<condition var1="tw_crypto_pwtype" op="!=" var2="3"/>
-				<placement x="1080" y="%row_navbtn_y%-190" w="1200" h="120"/>
+				<placement x="1080" y="%decrypt_switch_y%" w="1200" h="120"/>
 				<listitem name="{@pass_classic}">
 					<icon res="keyboard"/>
 					<action function="set">of_show_pass=0</action>

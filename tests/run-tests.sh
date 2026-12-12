@@ -337,6 +337,18 @@ assert 'keyboardnum_centered' in dec and 'keyboardtemplate_centered' in dec
 assert '<placement x="1680" y="300" placement="4"/>' in dec, 'centered decrypt header missing'
 assert '<placement x="1374" y="%row_navbtn_y%"' in dec, 'centered navbar cluster missing'
 assert '<placement x="1356" y="760" w="648" h="648"/>' in dec, 'centered pattern grid missing'
+
+# No direct arithmetic in placement attributes anywhere in the overlay:
+# LoadAttrInt only substitutes %vars% (atoi truncates at the operator),
+# arithmetic is evaluated only when a <variable> is loaded.
+import glob as _glob
+import re as _re
+for f in _glob.glob('recovery/theme/**/*.xml', recursive=True):
+    for tag in _re.findall(r'<placement[^>]*>', open(f).read()):
+        m = _re.search(r'(?:x|y|w|h)="%[a-z_]+%[-+*/]', tag)
+        if m:
+            raise AssertionError(f'{f}: direct placement arithmetic in {tag[:80]} - use a variable instead')
+assert 'name="decrypt_switch_y"' in open('recovery/theme/resources/vars.xml').read()
 EOF
 }
 
