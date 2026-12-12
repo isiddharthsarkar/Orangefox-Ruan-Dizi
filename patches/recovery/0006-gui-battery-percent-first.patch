@@ -1,0 +1,51 @@
+diff --git a/gui/battery.cpp b/gui/battery.cpp
+index 9fca830..e08b7a5 100644
+--- a/gui/battery.cpp
++++ b/gui/battery.cpp
+@@ -143,9 +143,17 @@ int GUIBattery::Render(void)
+ 											 DataManager::GetStrValue("tw_battery") + "%" ;
+ 	
+ 	int textW = twrpTruetype::gr_ttf_measureEx(mBatteryPercentStr.c_str(), fontResource);
+-	
++
++	// Percent first, then the battery icon. Stock OrangeFox renders
++	// icon-then-percent ending at mRenderX; here the icon is anchored
++	// at the right edge of the placement box and the percent text ends
++	// mPadding to the icon's left. Text-only mode (enable_battery=0)
++	// keeps ending at mRenderX. mDX/mCX already include mRenderX (see
++	// constructor), so subtracting mRenderW re-anchors them to iconX.
++	int iconX = mRenderX - mRenderW;
++	int textX = mBatteryIcon == 1 ? iconX - mPadding - textW : mRenderX - textW;
++
+ 	if (mBatteryIcon == 1) {
+-		int iconRealX = textW + mPadding + mRenderW;
+ 
+ 		if (mStateMode) {
+ 				if (mBatteryPercent > 75) finalImage = mImg100;
+@@ -158,22 +166,22 @@ int GUIBattery::Render(void)
+ 		} else {
+ 			finalImage = (mBatteryPercent > 15 || mBatteryCharge == 1) ? mImg : mLowImg;
+ 			int height = mDH * mBatteryPercent / 100;
+-			gr_fill(mDX - iconRealX, mDY+mDH-height, mDW + 1, height + 1);
++			gr_fill(mDX - mRenderW, mDY+mDH-height, mDW + 1, height + 1);
+ 		}
+ 
+ 		if (!finalImage || !finalImage->GetResource())
+ 			return -1;
+-		gr_blit(finalImage->GetResource(), 0, 0, mRenderW, mRenderH, mRenderX - iconRealX, mRenderY);
++		gr_blit(finalImage->GetResource(), 0, 0, mRenderW, mRenderH, iconX, mRenderY);
+ 
+ 
+ 		if (!mCharge || !mCharge->GetResource())
+ 			return 0;
+ 		if (mBatteryCharge == 1)
+-			gr_blit(mCharge->GetResource(), 0, 0, mCW, mCH, mCX - iconRealX, mCY);
++			gr_blit(mCharge->GetResource(), 0, 0, mCW, mCH, mCX - mRenderW, mCY);
+ 
+ 	}
+ 
+-	gr_textEx_scaleW(mRenderX - textW, mRenderY + ((mRenderH - mFontHeight) / 2) - 2,
++	gr_textEx_scaleW(textX, mRenderY + ((mRenderH - mFontHeight) / 2) - 2,
+ 			  mBatteryPercentStr.c_str(), fontResource, 0, TOP_LEFT, false);
+ 
+ 	return 0;

@@ -157,9 +157,23 @@ for f in sorted(glob.glob("recovery/theme/**/*.xml", recursive=True)):
                 w, h = int(child.get("w", 0)), int(child.get("h", 0))
             except (TypeError, ValueError):
                 continue  # %var% placements are resolved at runtime
+            if el.tag == "battery":
+                # Battery placement x is the cluster's RIGHT edge (icon
+                # extends left from it); only the anchor must be in canvas.
+                if not (0 <= x <= W and 0 <= y and y + h <= H):
+                    bad.append(f"{f}: battery anchor ({x},{y}) outside {W}x{H}")
+                continue
             if x < 0 or y < 0 or x + w > W or y + h > H:
                 bad.append(f"{f}: {el.tag} at ({x},{y}) {w}x{h} overflows {W}x{H}")
 assert not bad, "\n".join(bad)
+
+# Stock OrangeFox battery styles must all be present and selectable via
+# the style_battery setting (Pie=0 default, Circle=1, Material You=2).
+statusbar = open("recovery/theme/pages/templates/statusbar.xml").read()
+assert 'style="battery_circle"' in statusbar, "battery_circle (Circle) block missing"
+assert 'style="battery_style_2"' in statusbar, "battery_style_2 (Material You) block missing"
+assert statusbar.count("<battery") >= 3, "default Pie <battery> block missing"
+assert 'var1="style_battery"' in statusbar, "style_battery conditions missing"
 dups = [n for n, c in pages.items() if c > 1]
 assert not dups, f"duplicate overlay pages: {dups}"
 vars_ = Counter(v.get("name") for v in ET.parse("recovery/theme/resources/vars.xml").getroot().iter("variable"))
