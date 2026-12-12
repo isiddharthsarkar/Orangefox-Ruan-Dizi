@@ -84,12 +84,17 @@
 			<template name="navbar_back"/>
 		</template>
 
+		<!-- Home (O) button: go up ONE level per tap (like Back), so from
+		     e.g. Backups > New Backup the 1st tap returns to the Backups
+		     menu and the next tap to the Files menu (main). Stock
+		     "key home" jumped straight to main from anywhere. At main
+		     (Files) back is a no-op, so Home always ends at Files. -->
 		<template name="navbar_home">
 			<button style="nb_btn">
 				<condition var1="real_gestures_enable" op="!=" var2="1"/>
 				<condition var1="tw_busy" var2="0"/>
 				<placement x="2221" y="%row_navbtn_y%" w="%row_navbtn_w%" h="%nav_h%" placement="4"/>
-				<action function="key">home</action>
+				<action function="key">back</action>
 			</button>
 
 			<image>

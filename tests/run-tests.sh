@@ -283,6 +283,14 @@ assert '/sys/module/ntfs3' in patch and '"ntfs3"' in patch
 assert 'ntfs3.ko' in open('prebuilt/modules.seed').read()
 init_rc = open('recovery/root/init.recovery.qcom.rc').read()
 assert 'mkdir /external_sd' not in init_rc and 'mkdir /usb_otg' not in init_rc
+
+# Home (O) button goes up one level per tap (key back), ending at the
+# Files/main page; it must not jump straight to main via key home.
+navbar = open('recovery/theme/pages/templates/navbar.xml').read()
+home_tpl = navbar[navbar.index('<template name="navbar_home">'):]
+home_tpl = home_tpl[:home_tpl.index('</template>')]
+assert '<action function="key">back</action>' in home_tpl, 'home button must pop one level (key back)'
+assert '<action function="key">home</action>' not in home_tpl, 'home button must not jump straight to main'
 EOF
 }
 
