@@ -34,11 +34,12 @@ TW_EXTRA_LANGUAGES      := true
 TW_EXCLUDE_APEX         := true
 TW_INCLUDE_FASTBOOTD    := true
 
-# API level used for the recovery userspace (fox_12.1 = SDK 32).
+# API level used for the recovery userspace. Only the PRODUCT_ var is
+# set manually: Android 14's build system hard-errors on manually set
+# BOARD_API_LEVEL / BOARD_SHIPPING_API_LEVEL ("must not set manully")
+# and derives them from PRODUCT_SHIPPING_API_LEVEL itself (fox_12.1
+# tolerated the BOARD_ vars, fox_14.1 does not - run 48947146844).
 PRODUCT_SHIPPING_API_LEVEL  := 31
-BOARD_SHIPPING_API_LEVEL    := 31
-BOARD_API_LEVEL            := 31
-SHIPPING_API_LEVEL         := 31
 PRODUCT_TARGET_VNDK_VERSION := 33
 
 # Enable updating of APEXes
