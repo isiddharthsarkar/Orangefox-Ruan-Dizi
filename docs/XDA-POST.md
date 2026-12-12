@@ -7,16 +7,16 @@ Target Devices: ruan & dizi (Single Unified Build)
 
 --------------------------------------------------
 
-DOWNLOADS (Latest Release: v1.0.6)
+DOWNLOADS (Latest Release: v1.0.7)
 
 GitHub Release Page:
-https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/tag/v1.0.6
+https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/tag/v1.0.7
 
 Recovery Image (.img):
-https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.0.6/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.6-20261212.img
+https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.0.7/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.7-20261212.img
 
 Flashable Zip (.zip):
-https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.0.6/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.6-20261212.zip
+https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.0.7/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.7-20261212.zip
 
 Note: Single unified package auto-detects ruan (5G) vs dizi (Wi-Fi) and Redmi/POCO branding at boot. Flashing via the .zip automatically reboots back into the newly flashed recovery.
 
@@ -60,11 +60,11 @@ KEY HIGHLIGHTS & CHANGES
 INSTALLATION
 
 From Fastboot:
-fastboot flash recovery OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.6-20261212.img
+fastboot flash recovery OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.7-20261212.img
 fastboot reboot recovery
 
 From Existing Recovery:
-1. Download OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.6-20261212.zip.
+1. Download OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.7-20261212.zip.
 2. Flash it in your current recovery — it will flash recovery.img to your recovery partition(s) and automatically reboot into OrangeFox.
 
 --------------------------------------------------
@@ -88,5 +88,5 @@ LINKS & CREDITS
 Devices: Redmi Pad Pro / POCO Pad (dizi) | Redmi Pad Pro 5G / POCO Pad 5G (ruan)
 Platform: Qualcomm SM7435 (parrot)
 Status: Stable (Unofficial)
-Current Version: R12.0 (v1.0.6)
+Current Version: R12.0 (v1.0.7)
 Last Updated: 2026-12-09
