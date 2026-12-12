@@ -60,7 +60,8 @@
 		<!-- Navbar style is always Nougat (classic 3-button): forced, not persisted -->
 		<variable name="navbar_style" value="0"/>
 		<variable name="key_buttons" value="1" persist="1"/>
-		<variable name="key_numbar" value="0" persist="1"/>
+		<!-- Numbers row always shown (forced, not persisted) -->
+		<variable name="key_numbar" value="1"/>
 		<variable name="use_fixed_font" value="1" persist="1"/>
 		<variable name="show_cpu_temp" value="1" persist="1"/>
 		<variable name="list_font" value="1" persist="1"/>

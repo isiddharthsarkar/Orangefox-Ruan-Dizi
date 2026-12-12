@@ -38,8 +38,9 @@
 
 # Removable storage
 # MicroSD: the card slot is SDC2 (8804000.sdhci) and enumerates as mmcblk1.
-/external_sd    auto    /dev/block/mmcblk1p1                       /dev/block/mmcblk1   flags=display="MicroSD";storage;wipeingui;removable
-# USB-OTG: UFS occupies sda..sdf, so the first USB disk is usually sdg.
-# otg-watch.sh additionally maintains /dev/block/usb_otg for hubs with a
-# different disk count or for sticks without a partition table.
-/usb_otg        auto    /dev/block/sdg1                            /dev/block/usb_otg   flags=display="USB-Storage";storage;wipeingui;removable
+/external_sd    auto    /dev/block/mmcblk1p1                                      flags=display="MicroSD";storage;wipeingui;removable
+# USB-OTG: otg-watch.sh maintains /dev/block/usb_otg -> first partition
+# of the first USB disk (the authoritative detection); sdg1 is only a
+# fallback guess. Each storage entry stands alone: no shared device2
+# fallback, so attaching USB never makes MicroSD appear (or vice versa).
+/usb_otg        auto    /dev/block/usb_otg                         /dev/block/sdg1      flags=display="USB-Storage";storage;wipeingui;removable

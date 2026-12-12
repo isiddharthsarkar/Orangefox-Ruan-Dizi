@@ -338,7 +338,8 @@
 			</text>
 
 			<!-- Row 2: Logcat | Screenshot | Reboot | Settings -->
-			<!-- Tile 5: Logcat -->
+			<!-- Tile 5: Copy Log to SD (kernel log + logcat, same
+			     confirm flow as Menu > Additions > Copy Log) -->
 			<image>
 				<placement x="480" y="400"/>
 				<image resource="qs_tile_bg"/>
@@ -347,8 +348,15 @@
 				<placement x="480" y="400" w="576" h="204"/>
 				<fill color="#00000000"/>
 				<highlight color="%highlight_color%"/>
-				<action function="cmd">/system/bin/dump-fox-logs.sh</action>
 				<action function="overlay"/>
+				<action function="set">tw_back=main</action>
+				<action function="set">tw_action=copylog</action>
+				<action function="set">tw_text1={@copy_log_confirm}</action>
+				<action function="set">tw_action_text1={@copy_log_btn}</action>
+				<action function="set">tw_action_text2={@copying_log}</action>
+				<action function="set">tw_complete_text1={@copy_log_complete}</action>
+				<action function="set">tw_slider_text={@swipe_to_confirm}</action>
+				<action function="page">confirm_action</action>
 			</button>
 			<image>
 				<image resource="qs_logcat"/>
@@ -356,11 +364,11 @@
 			</image>
 			<text style="menu_text">
 				<placement x="508" y="502"/>
-				<text>Logcat</text>
+				<text>Copy Log</text>
 			</text>
 			<text style="caption">
 				<placement x="508" y="552"/>
-				<text>Save to /Fox/logs</text>
+				<text>Kernel + logcat to SD</text>
 			</text>
 
 			<!-- Tile 6: Screenshot -->

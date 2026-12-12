@@ -38,20 +38,20 @@
 			     (percent + padding + icon, e.g. "100%" Material You)
 			     can never overlap it. -->
 			<text style="text_status">
-				<placement x="3050" y="22" placement="1"/>
+				<placement x="3100" y="22" placement="1"/>
 				<text>Slot %tw_active_slot%  |  %property.ro.product.device%  |</text>
 			</text>
 			<battery>
-				<placement x="3343" y="22" w="26" h="44"/>
+				<placement x="3315" y="22" w="26" h="44"/>
 				<condition var1="style_battery" op="!=" var2="1"/>
 				<condition var1="style_battery" op="!=" var2="2"/>
 			</battery>
 			<battery style="battery_circle">
-				<placement x="3343" y="20" w="48" h="48"/>
+				<placement x="3315" y="20" w="48" h="48"/>
 				<condition var1="style_battery" var2="1"/>
 			</battery>
 			<battery style="battery_style_2">
-				<placement x="3343" y="27" w="63" h="32"/>
+				<placement x="3315" y="27" w="63" h="32"/>
 				<condition var1="style_battery" var2="2"/>
 			</battery>
 		</template>

@@ -243,7 +243,8 @@ assert nmap['real_gestures_enable'].get('persist') is None
 cust = open('recovery/theme/pages/customization.xml').read()
 for gone in ('ext_custom_gest', 'ext_custom_nav', 'ext_custom_splash',
              'apply_splash', 'get_splash_info', 'Fox brand themes',
-             'theme_style_tmp=Cream', 'theme_style_tmp=Black'):
+             'theme_style_tmp=Cream', 'theme_style_tmp=Black',
+             'ext_custom_theme'):
     assert gone not in cust, f'customization still references {gone}'
 cust_root = ET.parse('recovery/theme/pages/customization.xml').getroot()
 pages = {p.get('name') for p in cust_root.iter('page')}
@@ -291,6 +292,41 @@ home_tpl = navbar[navbar.index('<template name="navbar_home">'):]
 home_tpl = home_tpl[:home_tpl.index('</template>')]
 assert '<action function="key">back</action>' in home_tpl, 'home button must pop one level (key back)'
 assert '<action function="key">home</action>' not in home_tpl, 'home button must not jump straight to main'
+
+# Numbers row always shown on the keyboard (forced, not persisted).
+assert vmap['key_numbar'].get('value') == '1' and vmap['key_numbar'].get('persist') is None
+
+# Storage entries detect independently: no shared device2 fallback that
+# makes MicroSD appear when only USB-OTG is attached (or vice versa).
+flags = open('recovery/root/system/etc/twrp.flags').read()
+usb_line = [l for l in flags.splitlines() if l.startswith('/usb_otg')][0]
+sd_line = [l for l in flags.splitlines() if l.startswith('/external_sd')][0]
+assert '/dev/block/usb_otg' in usb_line.split('flags=')[0], 'usb_otg primary must be the watcher symlink'
+assert usb_line.count('/dev/block/') == 2 and '/dev/block/sdg1' in usb_line
+assert sd_line.count('/dev/block/') == 1 and 'mmcblk1p1' in sd_line, 'external_sd must have no device2 fallback'
+
+# Battery cluster alignment: anchor clear of the rounded corner, slot
+# text ending close enough that the gap stays even at 100%.
+statusbar = open('recovery/theme/pages/templates/statusbar.xml').read()
+assert 'x="3315"' in statusbar and 'x="3343"' not in statusbar
+assert '<placement x="3100" y="22" placement="1"/>' in statusbar
+
+# QS tile uses Copy Log to SD (kernel + logcat), not the old Logcat dump.
+assert 'tw_action=copylog' in anywhere and 'dump-fox-logs' not in anywhere.split('<page name="quick_settings">')[1]
+
+# Screenshots go directly to internal storage root (C++ patch 0008).
+shot_patch = open('patches/recovery/0008-action-screenshot-to-sdcard-root.patch').read()
+assert 'strcpy(path, "/sdcard/");' in shot_patch
+
+# Install ZIP page: KernelSU (not Magisk), bounded filename, compressed
+# layout with no screen_h-anchored rows colliding with the options list.
+install = open('recovery/theme/pages/install.xml').read()
+fc = install[install.index('<page name="flash_confirm">'):]
+fc = fc[:fc.index('</page>')]
+assert 'Add KernelSU' in fc and 'Magisk' not in fc and 'fox_magisk' not in fc
+assert 'KernelSU_Installer.zip' in fc and '/FFiles/KernelSU' in fc
+assert 'w="980"' in fc and '%row_btn' not in fc and '%slider_y%' not in fc
+assert 'y="1805"' in fc and 'h="560"' in fc
 EOF
 }
 
