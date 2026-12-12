@@ -77,16 +77,18 @@ jobs:
           git clone --depth 1 https://gitlab.com/OrangeFox/misc/scripts.git "$RUNNER_TEMP/orangefox-scripts"
           sudo bash "$RUNNER_TEMP/orangefox-scripts/setup/android_build_env.sh"
 
-      # ccache lives in $GITHUB_WORKSPACE/.ccache: the workspace filesystem
-      # stays writable for the whole build (out/ is written there), unlike
-      # $RUNNER_TEMP where ccache temp files failed EROFS mid-ninja on
-      # 2026-12-11 (run 48889182367) despite a passing pre-build probe.
-      # prepare-device.sh already excludes '.ccache' from its rsync.
-      # No CCACHE_TEMPDIR override: ccache's default temp handling is used.
+      # ccache lives INSIDE the synced source tree (fox/fox_<branch>/.ccache).
+      # Evidence (Dec 8 x3, runs 48889182367 + 48892153299): probe compiles
+      # anywhere pass, but ninja's first C compiles always fail with
+      # "ccache: Failed to create temporary file ...: Read-only file system"
+      # when the temp dir is in $RUNNER_TEMP, the workspace root, or $HOME -
+      # i.e. everywhere OUTSIDE the source tree the build runs in. The
+      # build's compiles evidently only get a writable view of the source
+      # tree. No CCACHE_TEMPDIR override: ccache defaults to $CCACHE_DIR/tmp.
       - name: Prepare ccache
         run: |
           set -euo pipefail
-          dir="$GITHUB_WORKSPACE/.ccache"
+          dir="$GITHUB_WORKSPACE/fox/fox_${FOX_BRANCH}/.ccache"
           mkdir -p "$dir" "$dir/tmp"
           echo "CCACHE_DIR=$dir" >> "$GITHUB_ENV"
           if ! command -v ccache >/dev/null 2>&1; then
@@ -97,7 +99,7 @@ jobs:
       - name: Restore ccache
         uses: actions/cache@v6
         with:
-          path: .ccache
+          path: fox/fox_${{ inputs.fox_branch }}/.ccache
           key: ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-${{ github.sha }}
           restore-keys: |
             ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-
@@ -117,12 +119,13 @@ jobs:
       - name: Prepare device tree and prebuilts
         run: ./ci/prepare-device.sh
 
-      # Last gate before the real build. Run 48889182367 showed a plain
-      # probe compile passing while ninja's `-MD -MF depfile` compiles
-      # failed EROFS in the ccache temp dir, so the probe now mirrors
-      # ninja (twice: miss + hit paths, with depfile generation) and runs
-      # after sync/prepare, immediately before Build. On failure ccache
-      # is disabled for this run only and the build proceeds uncached.
+      # Sanity gate immediately before Build: mirrors ninja's `-MD -MF`
+      # compiles (twice: miss + hit paths) and prints df/stat/mount
+      # diagnostics. Note a passing probe does NOT guarantee ninja's
+      # compiles can write the temp dir (see Prepare ccache comment) -
+      # this gate only catches missing/broken ccache binaries and
+      # unwritable dirs early. On failure ccache is disabled for this
+      # run only and the build proceeds uncached.
       - name: Verify ccache
         run: |
           set -euo pipefail
@@ -130,7 +133,7 @@ jobs:
             echo "I: ccache already disabled in Prepare step, skipping verification"
             exit 0
           fi
-          dir="${CCACHE_DIR:-$GITHUB_WORKSPACE/.ccache}"
+          dir="${CCACHE_DIR:-$GITHUB_WORKSPACE/fox/fox_${FOX_BRANCH}/.ccache}"
           mkdir -p "$dir" "$dir/tmp" || true
           chmod -R u+rwX "$dir" 2>/dev/null || true
           echo "--- ccache diagnostics ---"
