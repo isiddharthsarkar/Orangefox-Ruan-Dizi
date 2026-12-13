@@ -46,6 +46,25 @@ if [ "${TARGET_PRODUCT:-}" != "$PRODUCT" ]; then
     exit 1
 fi
 
+# Cap the Go runtime's heap (soong_build is a Go binary and its graph
+# analysis is the peak-RAM phase that OOMs the free runner at 99% of
+# bootstrap): GOMEMLIMIT makes Go GC aggressively instead of ballooning.
+export GOMEMLIMIT="${GOMEMLIMIT:-5GiB}"
+export GOGC="${GOGC:-50}"
+echo "I: GOMEMLIMIT=$GOMEMLIMIT GOGC=$GOGC"
+
+# Split the compile in two invocations:
+#  1) `mka nothing` runs kati + soong bootstrap + soong graph analysis
+#     and generates build.ninja. That analysis is a single indivisible
+#     Go process (the peak-RAM phase) and cannot be split by target.
+#  2) `mka <targets>` then reuses the fresh build.ninja - ninja skips
+#     re-analysis when no Android.bp/Android.mk inputs changed, so the
+#     actual compile runs at steady-state (low) RAM.
+# shellcheck disable=SC2086
+echo "=== STAGE 2a: bootstrap + soong analysis (mka nothing) ==="
+mka nothing ${J_VAL}
+
+echo "=== STAGE 2b: compile targets ($BUILD_TARGETS $J_VAL) ==="
 # shellcheck disable=SC2086
 mka ${BUILD_TARGETS} ${J_VAL}
 
