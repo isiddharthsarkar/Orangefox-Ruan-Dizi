@@ -65,11 +65,11 @@ jobs:
       # can never break the build again (see the EROFS failures of Dec 8).
       USE_CCACHE: "1"
       CCACHE_MAXSIZE: "8G"
-      # Free runner has 2 cores / ~7 GB RAM. fox_14.1 (Android 14) is much
-      # heavier than fox_12.1; -j1 keeps compile memory pressure low while
-      # ccache handles incrementality across stages. fox_12.1 inherits
-      # -j$NPROC (-j2 on this runner) from ci/config.sh.
-      J_VAL: "-j1"
+      # Free runner: 4 cores / 15 GiB RAM. fox_14.1 (Android 14) soong
+      # analysis peaks past RAM and OOMs at -j2+; keep -j1 there (plus
+      # swap + GOMEMLIMIT in the compile stage). fox_12.1 keeps -j4,
+      # which it has always built green with.
+      J_VAL: ${{ inputs.fox_branch != '12.1' && '-j1' || '-j4' }}
     steps:
       - name: Checkout device tree
         uses: actions/checkout@v7

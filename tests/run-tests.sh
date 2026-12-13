@@ -355,6 +355,18 @@ for f in _glob.glob('recovery/theme/**/*.xml', recursive=True):
         if m:
             raise AssertionError(f'{f}: direct placement arithmetic in {tag[:80]} - use a variable instead')
 assert 'name="decrypt_switch_y"' in open('recovery/theme/resources/vars.xml').read()
+
+# Two-workflow split must stay correct: publish-release checks out the
+# tree (ci/publish-release.sh lives there) and derives the tag from the
+# artifact filename - never from head_branch, which is `main` even for
+# fox_14.1 dispatches and would publish the wrong series.
+pub = open('.github/workflows/publish-release.yml').read()
+assert 'actions/checkout' in pub, 'publish workflow missing checkout'
+assert "grep -oE 'v[0-9]+" in pub, 'publish workflow must derive tag from artifact filename'
+assert 'head_branch' not in pub, 'publish workflow must not derive series from head_branch'
+build_wf = open('.github/workflows/build.yml').read()
+assert 'Publish release assets' not in build_wf, 'release step leaked back into build.yml'
+assert "inputs.fox_branch != '12.1' && '-j1' || '-j4'" in open('.github/workflows/_build-device.yml').read()
 EOF
 }
 

@@ -6,6 +6,13 @@ name: Publish release
 # Splitting build and release into two workflows lets the free runner
 # finish the (heavy) 14.1 compile and upload artifacts before it gets
 # reaped; the release step then runs on a fresh runner.
+#
+# The release tag is derived from the artifact filename itself
+# (OrangeFox-R12.0-...-UNOFFICIAL-<version>-<date>.img), which already
+# encodes the exact version the build computed (branch series included:
+# 12.1=v1.0.x, 14.1=v1.1.x). The triggering run's branch is NOT the
+# OrangeFox branch (dispatches run on `main` with fox_branch as an
+# input), so it must never be used for series derivation.
 
 on:
   workflow_run:
@@ -21,6 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     steps:
+      - uses: actions/checkout@v7
+
       - name: Download build artifacts
         uses: actions/download-artifact@v8
         with:
@@ -34,28 +43,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ARTIFACT_DIR: artifacts
-          FOX_BRANCH: ${{ github.event.workflow_run.head_branch }}
         run: |
           set -euo pipefail
 
-          # Determine release tag:
-          #   push tag (v*)          -> use that tag
-          #   workflow_dispatch/schedule -> auto-increment within branch series
-          if [[ "${{ github.event.workflow_run.event }}" == "push" ]]; then
-            latest_tag="$(git ls-remote --tags --refs origin | awk -F/ '{print $NF}' | sort -V | tail -n 1)"
-            export RELEASE_TAG="$latest_tag"
-          else
-            branch="${FOX_BRANCH:-main}"
-            case "$branch" in
-              14.1) series="v1.1" ;;
-              16.0) series="v1.2" ;;
-              *)    series="v1.0" ;;
-            esac
-            version="$({ git tag --list 'v*'; \
-              git ls-remote --tags --refs origin 'v*' 2>/dev/null \
-                | awk -F/ '{print $NF}' || true; } \
-              | ./ci/next-version.sh "$series")"
+          img="$(ls "$ARTIFACT_DIR"/*.img | head -n 1)"
+          echo "I: artifact = $img"
+
+          version="$(basename "$img" | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)"
+          if [[ -n "$version" ]]; then
             export RELEASE_TAG="$version"
+          elif [[ "${{ github.event.workflow_run.event }}" == "push" ]]; then
+            # Non-semver tag push (e.g. v2.5): fall back to the newest tag.
+            export RELEASE_TAG="$(git ls-remote --tags --refs origin | awk -F/ '{print $NF}' | sort -V | tail -n 1)"
+          else
+            echo "E: could not derive release version from artifact filename '$img'" >&2
+            exit 1
+          fi
+
+          if [[ "${{ github.event.workflow_run.event }}" != "push" ]]; then
             export RELEASE_TARGET="${{ github.event.workflow_run.head_sha }}"
           fi
           export RELEASE_TITLE="OrangeFox $RELEASE_TAG"
@@ -64,7 +69,6 @@ jobs:
           export RECREATE=false
 
           echo "I: release tag = $RELEASE_TAG"
-          echo "I: release title = $RELEASE_TITLE"
           echo "I: artifacts:"
           ls -la "$ARTIFACT_DIR"/*.img "$ARTIFACT_DIR"/*.zip
 
