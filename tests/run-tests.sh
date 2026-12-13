@@ -371,7 +371,7 @@ build_wf = open('.github/workflows/build.yml').read()
 assert 'Publish release assets' not in build_wf, 'release step leaked back into build.yml'
 assert "inputs.fox_branch != '12.1' && '-j1' || '-j4'" in open('.github/workflows/_build-device.yml').read()
 _wf = open('.github/workflows/_build-device.yml').read()
-assert '16.0) swap_gb=4' in _wf, '16.0 swap must stay small (disk-bound, complete manifest)'
+assert 'swap_gb=16' in _wf, '16G swap must be configured so soong does not OOM'
 assert 'USE_CCACHE: "false"' in _wf, 'ccache must be disabled on CI to save runner disk'
 assert '.ccache' not in _wf, 'ccache restore/prepare steps must stay removed'
 assert 'fox_${FOX_BRANCH}/.repo' in _wf, '.repo must be pruned after prepare-device to free disk'

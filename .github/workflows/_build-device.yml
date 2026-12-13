@@ -110,14 +110,9 @@ jobs:
       - name: Create swap file (fox_14.1/16.0 compile needs more RAM)
         run: |
           set -euo pipefail
-          # fox_16.0 syncs the COMPLETE manifest (no minimal twrp-16):
-          # keep swap small (4G, GOMEMLIMIT does the real heap capping)
-          # to leave maximum room for out/.
-          # 14.1 minimal tree leaves plenty of space: 16G swap proven there.
-          case "${FOX_BRANCH}" in
-            16.0) swap_gb=4 ;;
-            *)    swap_gb=16 ;;
-          esac
+          # 4G/6G swap OOM'd on fox_14.1; with .repo pruned and ccache disabled,
+          # 16G swap (~31 GiB total RAM+swap) fits comfortably alongside out/.
+          swap_gb=16
           sudo swapoff -a 2>/dev/null || true
           sudo fallocate -l "${swap_gb}G" /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=$((swap_gb * 1024))
           sudo chmod 600 /swapfile
