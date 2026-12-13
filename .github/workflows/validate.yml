@@ -22,7 +22,8 @@ jobs:
         run: ./scripts/check-deps.sh
       - name: Verify recovery patches
         run: |
-          for p in patches/recovery/*.patch; do
+          for p in patches/recovery/*.patch patches/recovery-16.0/*.patch; do
+            [ -f "$p" ] || continue
             git apply --stat "$p" >/dev/null
             echo "ok $p"
           done

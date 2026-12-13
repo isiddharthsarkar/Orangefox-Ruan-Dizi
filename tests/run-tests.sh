@@ -370,6 +370,15 @@ assert 'workflow_dispatch' in pub and 'inputs.run_id' in pub, 'manual publish re
 build_wf = open('.github/workflows/build.yml').read()
 assert 'Publish release assets' not in build_wf, 'release step leaked back into build.yml'
 assert "inputs.fox_branch != '12.1' && '-j1' || '-j4'" in open('.github/workflows/_build-device.yml').read()
+
+# Branch-specific recovery patches: prepare-device.sh must select
+# patches/recovery-<branch>/ overrides, and the 16.0 set must exist for
+# the patches whose fox_12.1 context drifted on fox_16.0 (0002/0003).
+prep = open('ci/prepare-device.sh').read()
+assert 'patches/recovery-${FOX_BRANCH}' in prep, 'prepare-device lacks branch patch override logic'
+for _n in ('0002-twrp-functions-clean-console-banner.patch',
+           '0003-data-enable-fastcharge-and-ist-timezone.patch'):
+    assert open(f'patches/recovery-16.0/{_n}').read().startswith('diff --git'), _n
 EOF
 }
 

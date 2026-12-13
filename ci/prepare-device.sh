@@ -64,8 +64,26 @@ if [ -d "$ROOT/recovery/theme" ] && [ -d "$THEME_DEST" ]; then
 fi
 
 if [ -d "$ROOT/patches/recovery" ] && [ -d "$FOX_SOURCE/bootable/recovery/.git" ]; then
+    # Branch-specific overrides: patches/recovery-<FOX_BRANCH>/<name>.patch
+    # replaces patches/recovery/<name>.patch when present (upstream code
+    # drift between fox_12.1/14.1 and fox_16.0 broke 0002/0003 contexts).
+    patch_files=()
     for p in "$ROOT/patches/recovery/"*.patch; do
         [ -f "$p" ] || continue
+        override="$ROOT/patches/recovery-${FOX_BRANCH}/$(basename "$p")"
+        if [ -f "$override" ]; then
+            patch_files+=("$override")
+        else
+            patch_files+=("$p")
+        fi
+    done
+    for p in "$ROOT/patches/recovery-${FOX_BRANCH}/"*.patch; do
+        [ -f "$p" ] || continue
+        [ -f "$ROOT/patches/recovery/$(basename "$p")" ] || patch_files+=("$p")
+    done
+    # Apply in filename order regardless of directory.
+    IFS=$'\n' patch_files=($(printf '%s\n' "${patch_files[@]}" | sort -t/ -k2)); unset IFS
+    for p in "${patch_files[@]}"; do
         if git -C "$FOX_SOURCE/bootable/recovery" apply --reverse --check "$p" >/dev/null 2>&1; then
             echo "I: recovery patch already applied: $(basename "$p")"
         else
