@@ -103,7 +103,9 @@ jobs:
           echo "--- disk before prune ---"
           df -h /
           rm -rf "$GITHUB_WORKSPACE/fox/fox_${FOX_BRANCH}/.repo" \
-                 "$GITHUB_WORKSPACE/fox/sync"
+                 "$GITHUB_WORKSPACE/fox/sync" \
+                 ~/.cache/ruan-recovery \
+                 "$RUNNER_TEMP/orangefox-scripts"
           find "$GITHUB_WORKSPACE/fox/fox_${FOX_BRANCH}" -name .git -xtype l -delete || true
           echo "--- disk after prune ---"
           df -h /
