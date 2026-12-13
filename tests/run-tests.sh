@@ -370,6 +370,9 @@ assert 'workflow_dispatch' in pub and 'inputs.run_id' in pub, 'manual publish re
 build_wf = open('.github/workflows/build.yml').read()
 assert 'Publish release assets' not in build_wf, 'release step leaked back into build.yml'
 assert "inputs.fox_branch != '12.1' && '-j1' || '-j4'" in open('.github/workflows/_build-device.yml').read()
+_wf = open('.github/workflows/_build-device.yml').read()
+assert '16.0) swap_gb=4' in _wf, '16.0 swap must stay small (disk-bound, complete manifest)'
+assert "inputs.fox_branch == '16.0' && '2G' || '8G'" in _wf, '16.0 ccache cap must be conditional'
 
 # Branch-specific recovery patches: prepare-device.sh must select
 # patches/recovery-<branch>/ overrides, and the 16.0 set must exist for

@@ -269,7 +269,31 @@ Expect the same classes of failure, in this order:
    (including publish), then regenerate `deps.lock`
    (`scripts/record-deps.sh`) so `check-deps.sh` stays green.
 
-## 10. What does *not* work (tested, don't retry)
+## 10. fox_16.0 addendum: the disk wall (measured 2026-12-13)
+
+16.0 differs from 14.1 in one decisive way: **there is no minimal
+manifest for fox_16.0**. Upstream `orangefox_sync.sh` uses the
+complete `OrangeFox/Manifest.git fox_16.0` manifest for BASE_VER=16,
+while 12.1/14.1 use minimal-manifest-twrp.
+
+Measured disk budget on the free runner (146 GB total):
+
+| Stage | Disk used | Free |
+|---|---|---|
+| After free-disk cleanup | 34 GB | 112 GB |
+| After fox_16.0 sync+prepare | 115 GB | **31 GB** |
+| After 20 GB swap (first attempt) | 131 GB | ~15 GB |
+| Compile `out/` growth | fills rest at ~30% of edges | **0 — runner dies (`No space left on device` in runner annotation)** |
+
+Extrapolated `out/` need ≈ 35–50 GB → does not fit even with swap
+trimmed to 4 GB and ccache capped at 2 GB (~25 GB budget). fox_16.0
+needs a ≥200 GB disk machine (self-hosted runner or local build);
+the free runner's binding constraint for 16.0 is **disk, not RAM**
+(analysis itself survives: GOMEMLIMIT + swap got through stage 2a,
+52 min, before ckati — see failure chronology in §3; the nano-flag
+fix `cc39aaa` was the ckati error that surfaced *after* analysis).
+
+## 11. What does *not* work (tested, don't retry)
 
 - ccache outside the source tree (`$RUNNER_TEMP`, `$HOME`, workspace
   root) — EROFS under ninja, probe compiles misleadingly pass.
