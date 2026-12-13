@@ -11,7 +11,7 @@ problems and unreliable adb.
 
 > **Status:** built in CI and tested on real hardware (`ruan` / `dizi`) with a custom **2560×1600 landscape split-pane tablet UI**, working FBE decryption, USB-PD charging/CPU temperature reporting, ADB/MTP, and unified `ruan`/`dizi` runtime codename detection.
 >
-> **Latest Release (`v1.0.7`):** [GitHub Releases](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/tag/v1.0.7) · [Recovery `.img`](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.0.7/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.7-20261212.img) · [Flashable `.zip`](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.0.7/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.0.7-20261212.zip)
+> **Latest Release (`v1.1.0`):** [GitHub Releases](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/tag/v1.1.0) · [Recovery `.img`](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.1.0/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.1.0-20261213.img) · [Flashable `.zip`](https://github.com/isiddharthsarkar/Orangefox-Ruan-Dizi/releases/download/v1.1.0/OrangeFox-R12.0-RUAN-DIZI-UNOFFICIAL-v1.1.0-20261213.zip)
 >
 > See [Status](#status) for the issue-by-issue notes and [docs/XDA-POST.md](docs/XDA-POST.md) for the XDA thread template. XDA thread: [OrangeFox Recovery Revamped R12.0 for RUAN-DIZI](https://xdaforums.com/t/recovery-unofficial-orangefox-recovery-revamped-r12-0-ruan-dizi.4812131/).
 
@@ -77,7 +77,7 @@ Legend: ✅ = verified on hardware · ⚠️ = partial / limited by Android user
 | Wipe (ROM logical partitions + Metadata) & Fox Addons | ✅ |
 | Backup / restore, flashing, Fastbootd | ✅ |
 
-**Known issues (v1.0.7):** a few cosmetic UI glitches remain. Everything
+**Known issues (v1.1.0):** a few cosmetic UI glitches remain. Everything
 functional - boot, tablet UI, touch, decryption, charging, CPU temperature,
 ADB/MTP, MicroSD and flashing - is working. Report UI problems on the
 [XDA thread](https://xdaforums.com/t/recovery-unofficial-orangefox-recovery-revamped-r12-0-ruan-dizi.4812131/)
