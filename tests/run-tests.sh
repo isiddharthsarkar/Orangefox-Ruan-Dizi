@@ -364,6 +364,9 @@ pub = open('.github/workflows/publish-release.yml').read()
 assert 'actions/checkout' in pub, 'publish workflow missing checkout'
 assert "grep -oE 'v[0-9]+" in pub, 'publish workflow must derive tag from artifact filename'
 assert 'head_branch' not in pub, 'publish workflow must not derive series from head_branch'
+assert 'actions: read' in pub, 'publish workflow needs actions:read to download cross-run artifacts'
+assert 'run-attempt' not in pub, 'download-artifact@v8 dropped the run-attempt input'
+assert 'workflow_dispatch' in pub and 'inputs.run_id' in pub, 'manual publish recovery path missing'
 build_wf = open('.github/workflows/build.yml').read()
 assert 'Publish release assets' not in build_wf, 'release step leaked back into build.yml'
 assert "inputs.fox_branch != '12.1' && '-j1' || '-j4'" in open('.github/workflows/_build-device.yml').read()

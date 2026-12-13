@@ -18,23 +18,42 @@ on:
   workflow_run:
     workflows: ["OrangeFox Recovery"]
     types: [completed]
+  # Manual recovery: re-publish from an existing build run's artifacts.
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "OrangeFox Recovery run ID whose artifacts to publish"
+        type: string
+        required: true
 
 permissions:
   contents: write
+  # Required to download artifacts from the triggering run (without it
+  # download-artifact silently finds 0 artifacts - run 49081363978).
+  actions: read
 
 jobs:
   release:
     name: Publish release
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     steps:
       - uses: actions/checkout@v7
 
-      - name: Download build artifacts
+      - name: Download build artifacts (triggering run)
+        if: ${{ github.event_name == 'workflow_run' }}
         uses: actions/download-artifact@v8
         with:
           run-id: ${{ github.event.workflow_run.id }}
-          run-attempt: ${{ github.event.workflow_run.run_attempt }}
+          path: artifacts
+          pattern: OrangeFox-*
+          merge-multiple: true
+
+      - name: Download build artifacts (manual run_id)
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        uses: actions/download-artifact@v8
+        with:
+          run-id: ${{ inputs.run_id }}
           path: artifacts
           pattern: OrangeFox-*
           merge-multiple: true
@@ -46,6 +65,11 @@ jobs:
         run: |
           set -euo pipefail
 
+          if ! ls "$ARTIFACT_DIR"/*.img >/dev/null 2>&1; then
+            echo "E: no .img artifacts downloaded - listing:" >&2
+            find "$ARTIFACT_DIR" -type f >&2 || true
+            exit 1
+          fi
           img="$(ls "$ARTIFACT_DIR"/*.img | head -n 1)"
           echo "I: artifact = $img"
 
@@ -60,7 +84,9 @@ jobs:
             exit 1
           fi
 
-          if [[ "${{ github.event.workflow_run.event }}" != "push" ]]; then
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            export RELEASE_TARGET="$(gh api "repos/${{ github.repository }}/actions/runs/${{ inputs.run_id }}" --jq .head_sha)"
+          elif [[ "${{ github.event.workflow_run.event }}" != "push" ]]; then
             export RELEASE_TARGET="${{ github.event.workflow_run.head_sha }}"
           fi
           export RELEASE_TITLE="OrangeFox $RELEASE_TAG"
