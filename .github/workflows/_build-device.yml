@@ -64,10 +64,11 @@ jobs:
       USE_CCACHE: "false"
       # Free runner: 4 cores / 15 GiB RAM. fox_14.1/16.0 soong analysis
       # peaks past RAM (tamed by swap + GOMEMLIMIT, not parallelism - it
-      # is a single Go process), while -j2 halves target-compile time
-      # vs -j1 and stays well under the RAM ceiling in steady state.
+      # is a single Go process), while -j3 for the compile phases keeps
+      # peak RAM well under the ceiling (bootstrap Go jobs are light;
+      # steady-state C++/rustc at -j3 peaks ~2-4 GiB) and is ~1.5x -j2.
       # fox_12.1 keeps -j4, which it has always built green with.
-      J_VAL: ${{ inputs.fox_branch != '12.1' && '-j2' || '-j4' }}
+      J_VAL: ${{ inputs.fox_branch != '12.1' && '-j3' || '-j4' }}
     steps:
       - name: Checkout device tree
         uses: actions/checkout@v7

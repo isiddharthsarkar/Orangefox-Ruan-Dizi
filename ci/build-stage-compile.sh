@@ -50,8 +50,9 @@ fi
 # analysis is the peak-RAM phase that OOMs the free runner at 99% of
 # bootstrap): GOMEMLIMIT makes Go GC aggressively instead of ballooning.
 if [ "$FOX_BRANCH" = "16.0" ]; then
-    # 16.0's analysis live-heap is larger; cap tighter (more GC cycles).
-    export GOMEMLIMIT="${GOMEMLIMIT:-4GiB}"
+    # 16.0's analysis live-heap is larger; cap at 6GiB (still well under
+    # the 15 GiB RAM + swap envelope, with far less GC thrash than 4GiB).
+    export GOMEMLIMIT="${GOMEMLIMIT:-6GiB}"
 else
     export GOMEMLIMIT="${GOMEMLIMIT:-5GiB}"
 fi
