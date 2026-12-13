@@ -372,7 +372,20 @@ assert 'Publish release assets' not in build_wf, 'release step leaked back into 
 assert "inputs.fox_branch != '12.1' && '-j1' || '-j4'" in open('.github/workflows/_build-device.yml').read()
 _wf = open('.github/workflows/_build-device.yml').read()
 assert '16.0) swap_gb=4' in _wf, '16.0 swap must stay small (disk-bound, complete manifest)'
-assert "inputs.fox_branch == '16.0' && '2G' || '8G'" in _wf, '16.0 ccache cap must be conditional'
+assert 'USE_CCACHE: "false"' in _wf, 'ccache must be disabled on CI to save runner disk'
+assert '.ccache' not in _wf, 'ccache restore/prepare steps must stay removed'
+assert 'fox_${FOX_BRANCH}/.repo' in _wf, '.repo must be pruned after prepare-device to free disk'
+assert _wf.index('./ci/prepare-device.sh') < _wf.index('fox_${FOX_BRANCH}/.repo'), \
+    '.repo must be pruned AFTER prepare-device.sh (which needs bootable/recovery/.git)'
+assert _wf.index('fox_${FOX_BRANCH}/.repo') < _wf.index('./ci/build-stage-envsetup.sh'), \
+    '.repo must be pruned BEFORE compile starts'
+assert 'avail_gb' in _wf and '16.0' in _wf, 'fox_16.0 free-disk preflight check missing'
+assert './ci/verify-image.sh' in _wf, 'post-build image/zip verification missing'
+
+# Branch-specific compile/envsetup guards for fox_16.0.
+assert 'bp2a-eng' in open('ci/build-stage-envsetup.sh').read(), 'fox_16.0 lunch target missing in envsetup'
+_compile = open('ci/build-stage-compile.sh').read()
+assert 'bp2a-eng' in _compile and 'GOMEMLIMIT:-4GiB' in _compile, 'fox_16.0 GOMEMLIMIT/lunch missing in compile'
 
 # Branch-specific recovery patches: prepare-device.sh must select
 # patches/recovery-<branch>/ overrides, and the 16.0 set must exist for

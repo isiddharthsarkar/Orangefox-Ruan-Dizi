@@ -57,15 +57,11 @@ jobs:
       FOX_BUILD_DEVICE: ${{ inputs.device }}
       BUILD_TARGETS: ${{ inputs.build_targets }}
       RUAN_RELEASE_VERSION: ${{ inputs.release_version }}
-      # ccache is re-enabled now that the build is green and tested on
-      # device. AOSP's ccache.mk only disables it for an empty value or the
-      # literal "false" - "0" still enables it - so use "1" here. The
-      # "Prepare ccache" / "Verify ccache" steps below fall back to
-      # USE_CCACHE=false if the compiler cache is not writable, so ccache
-      # can never break the build again (see the EROFS failures of Dec 8).
-      USE_CCACHE: "1"
-      # 16.0 disk budget is tight (see swap step): cap ccache at 2G there.
-      CCACHE_MAXSIZE: ${{ inputs.fox_branch == '16.0' && '2G' || '8G' }}
+      # ccache is disabled on CI: AOSP's ccache.mk only disables it for an
+      # empty value or the literal "false" - "0" still enables it. Skipping
+      # ccache saves up to 8 GB of runner disk (critical for fox_16.0) and
+      # avoids EROFS temp-dir failures during ninja compiles.
+      USE_CCACHE: "false"
       # Free runner: 4 cores / 15 GiB RAM. fox_14.1 (Android 14) soong
       # analysis peaks past RAM and OOMs at -j2+; keep -j1 there (plus
       # swap + GOMEMLIMIT in the compile stage). fox_12.1 keeps -j4,
@@ -83,36 +79,6 @@ jobs:
           git clone --depth 1 https://gitlab.com/OrangeFox/misc/scripts.git "$RUNNER_TEMP/orangefox-scripts"
           sudo bash "$RUNNER_TEMP/orangefox-scripts/setup/android_build_env.sh"
 
-      # ccache lives INSIDE the synced source tree (fox/fox_<branch>/.ccache).
-      # Evidence (Dec 8 x3, runs 48889182367 + 48892153299): probe compiles
-      # anywhere pass, but ninja's first C compiles always fail with
-      # "ccache: Failed to create temporary file ...: Read-only file system"
-      # when the temp dir is in $RUNNER_TEMP, the workspace root, or $HOME -
-      # i.e. everywhere OUTSIDE the source tree the build runs in. The
-      # build's compiles evidently only get a writable view of the source
-      # tree. No CCACHE_TEMPDIR override: ccache defaults to $CCACHE_DIR/tmp.
-      - name: Prepare ccache
-        run: |
-          set -euo pipefail
-          dir="$GITHUB_WORKSPACE/fox/fox_${FOX_BRANCH}/.ccache"
-          mkdir -p "$dir" "$dir/tmp"
-          echo "CCACHE_DIR=$dir" >> "$GITHUB_ENV"
-          if ! command -v ccache >/dev/null 2>&1; then
-            echo "::warning::ccache binary not found - disabling ccache for this build"
-            echo "USE_CCACHE=false" >> "$GITHUB_ENV"
-          fi
-
-      - name: Restore ccache
-        uses: actions/cache@v6
-        with:
-          path: fox/fox_${{ inputs.fox_branch }}/.ccache
-          # Cache is saved automatically at the end of a successful job.
-          # save-always is deprecated (see actions/cache#save-always).
-          key: ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-${{ github.sha }}
-          restore-keys: |
-            ccache-${{ inputs.device }}-fox_${{ inputs.fox_branch }}-
-            ccache-${{ inputs.device }}-
-
       - name: Cache kernel/vendor sources
         uses: actions/cache@v6
         with:
@@ -127,53 +93,27 @@ jobs:
       - name: Prepare device tree and prebuilts
         run: ./ci/prepare-device.sh
 
-      # Sanity gate immediately before Build: mirrors ninja's `-MD -MF`
-      # compiles (twice: miss + hit paths) and prints df/stat/mount
-      # diagnostics. Note a passing probe does NOT guarantee ninja's
-      # compiles can write the temp dir (see Prepare ccache comment) -
-      # this gate only catches missing/broken ccache binaries and
-      # unwritable dirs early. On failure ccache is disabled for this
-      # run only and the build proceeds uncached.
-      - name: Verify ccache
+      # Prune .repo and sync metadata AFTER prepare-device.sh (which needs
+      # bootable/recovery/.git to apply patches) and BEFORE swap/compile.
+      # Saves ~25-35 GB on fox_16.0 so out/ fits comfortably on the runner.
+      - name: Prune .repo and sync metadata (free disk space)
         run: |
           set -euo pipefail
-          if [ "${USE_CCACHE:-}" = "false" ]; then
-            echo "I: ccache already disabled in Prepare step, skipping verification"
-            exit 0
-          fi
-          dir="${CCACHE_DIR:-$GITHUB_WORKSPACE/fox/fox_${FOX_BRANCH}/.ccache}"
-          mkdir -p "$dir" "$dir/tmp" || true
-          chmod -R u+rwX "$dir" 2>/dev/null || true
-          echo "--- ccache diagnostics ---"
-          df -h "$dir" 2>/dev/null || true
-          stat -c '%A %U %n' "$dir" "$dir/tmp" 2>/dev/null || true
-          mount 2>/dev/null | grep -E 'runner|work' || true
-          probe="$(mktemp -d)"
-          printf 'int ruan_ccache_probe(void) { return 42; }\n' > "$probe/probe.c"
-          probe_ok=1
-          for i in 1 2; do
-            if ! CCACHE_DIR="$dir" ccache gcc -MD -MF "$probe/probe.d" -c "$probe/probe.c" -o "$probe/probe.o" || [ ! -f "$probe/probe.o" ]; then
-              probe_ok=0
-              break
-            fi
-          done
-          if [ "$probe_ok" = 1 ]; then
-            echo "I: ccache OK ($dir, -MD probe x2)"
-            CCACHE_DIR="$dir" ccache -s 2>/dev/null | head -8 || true
-          else
-            echo "::warning::ccache cannot compile with -MD in $dir - disabling ccache for this build"
-            echo "USE_CCACHE=false" >> "$GITHUB_ENV"
-          fi
-          rm -rf "$probe"
+          echo "--- disk before prune ---"
+          df -h /
+          rm -rf "$GITHUB_WORKSPACE/fox/fox_${FOX_BRANCH}/.repo" \
+                 "$GITHUB_WORKSPACE/fox/sync"
+          find "$GITHUB_WORKSPACE/fox/fox_${FOX_BRANCH}" -name .git -xtype l -delete || true
+          echo "--- disk after prune ---"
+          df -h /
 
       - name: Create swap file (fox_14.1/16.0 compile needs more RAM)
         run: |
           set -euo pipefail
           # fox_16.0 syncs the COMPLETE manifest (no minimal twrp-16):
-          # post-sync only ~31G free, and out/ needs ~35-50G. Disk, not
-          # RAM, is the binding constraint there - keep swap small (4G,
-          # GOMEMLIMIT does the real heap capping) to leave room for out/.
-          # 14.1 minimal tree leaves ~78G post-sync: 16G swap proven there.
+          # keep swap small (4G, GOMEMLIMIT does the real heap capping)
+          # to leave maximum room for out/.
+          # 14.1 minimal tree leaves plenty of space: 16G swap proven there.
           case "${FOX_BRANCH}" in
             16.0) swap_gb=4 ;;
             *)    swap_gb=16 ;;
@@ -185,6 +125,12 @@ jobs:
           sudo swapon /swapfile
           echo "I: swap added (${swap_gb}G)"
           free -h
+          avail_gb=$(df -BG --output=avail / | tail -n 1 | tr -dc '0-9')
+          echo "I: available root disk = ${avail_gb}G"
+          if [ "${FOX_BRANCH}" = "16.0" ] && [ "${avail_gb:-0}" -lt 35 ]; then
+            echo "E: insufficient free disk space (${avail_gb}G < 35G) for fox_16.0 build" >&2
+            exit 1
+          fi
 
       - name: Build stage 1/3 (envsetup + lunch)
         run: ./ci/build-stage-envsetup.sh
