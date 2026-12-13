@@ -49,7 +49,12 @@ fi
 # Cap the Go runtime's heap (soong_build is a Go binary and its graph
 # analysis is the peak-RAM phase that OOMs the free runner at 99% of
 # bootstrap): GOMEMLIMIT makes Go GC aggressively instead of ballooning.
-export GOMEMLIMIT="${GOMEMLIMIT:-5GiB}"
+if [ "$FOX_BRANCH" = "16.0" ]; then
+    # 16.0's analysis live-heap is larger; cap tighter (more GC cycles).
+    export GOMEMLIMIT="${GOMEMLIMIT:-4GiB}"
+else
+    export GOMEMLIMIT="${GOMEMLIMIT:-5GiB}"
+fi
 export GOGC="${GOGC:-50}"
 echo "I: GOMEMLIMIT=$GOMEMLIMIT GOGC=$GOGC"
 
