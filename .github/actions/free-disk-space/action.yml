@@ -18,6 +18,14 @@ runs:
           /usr/local/share/boost \
           /usr/share/swift \
           /opt/hostedtoolcache/CodeQL \
-          /usr/local/.ghcup || true
+          /usr/local/.ghcup \
+          /usr/share/miniconda \
+          /opt/az \
+          /usr/local/share/powershell \
+          /usr/local/julia* \
+          /usr/local/share/chromium \
+          /opt/google/chrome \
+          /usr/lib/firefox || true
+        sudo docker system prune -af --volumes 2>/dev/null || true
         sudo apt-get clean
         df -h /
