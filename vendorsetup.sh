@@ -107,7 +107,11 @@ if [ -n "$TARGET_DEVICE" ]; then
 	export FOX_USE_SED_BINARY=1
 	export FOX_USE_XZ_UTILS=1
 	export FOX_USE_ZSTD_BINARY=1
-	export FOX_USE_NANO_EDITOR=1
+	# fox_16.0: FOX_USE_NANO_EDITOR is a hard error (nano is built from
+	# sources by default there; orangefox.mk:423). Only set it pre-16.0.
+	if [ "${FOX_BRANCH:-12.1}" != "16.0" ]; then
+		export FOX_USE_NANO_EDITOR=1
+	fi
 	export FOX_USE_DATE_BINARY=1
 	export FOX_USE_BUSYBOX_BINARY=1
 	export FOX_DELETE_AROMAFM=1
