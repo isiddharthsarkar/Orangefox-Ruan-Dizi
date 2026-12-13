@@ -62,11 +62,12 @@ jobs:
       # ccache saves up to 8 GB of runner disk (critical for fox_16.0) and
       # avoids EROFS temp-dir failures during ninja compiles.
       USE_CCACHE: "false"
-      # Free runner: 4 cores / 15 GiB RAM. fox_14.1 (Android 14) soong
-      # analysis peaks past RAM and OOMs at -j2+; keep -j1 there (plus
-      # swap + GOMEMLIMIT in the compile stage). fox_12.1 keeps -j4,
-      # which it has always built green with.
-      J_VAL: ${{ inputs.fox_branch != '12.1' && '-j1' || '-j4' }}
+      # Free runner: 4 cores / 15 GiB RAM. fox_14.1/16.0 soong analysis
+      # peaks past RAM (tamed by swap + GOMEMLIMIT, not parallelism - it
+      # is a single Go process), while -j2 halves target-compile time
+      # vs -j1 and stays well under the RAM ceiling in steady state.
+      # fox_12.1 keeps -j4, which it has always built green with.
+      J_VAL: ${{ inputs.fox_branch != '12.1' && '-j2' || '-j4' }}
     steps:
       - name: Checkout device tree
         uses: actions/checkout@v7

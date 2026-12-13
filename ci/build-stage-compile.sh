@@ -2,8 +2,8 @@
 #
 # Stage 2: compile
 # Runs in the same job as stage 1/3 so they share the source checkout.
-# Uses -j2 on the 2-core free runner to avoid OOM during Android 14's
-# heavy soong/ninja compile.
+# Parallelism comes from the workflow J_VAL (-j2 for 14.1/16.0, -j4 for
+# 12.1); Android 14's soong analysis peak is tamed by GOMEMLIMIT + swap.
 #
 # NOTE: envsetup.sh must be re-sourced here because `mka` is a shell
 # function defined by it, and shell functions don't carry across
@@ -58,18 +58,11 @@ fi
 export GOGC="${GOGC:-50}"
 echo "I: GOMEMLIMIT=$GOMEMLIMIT GOGC=$GOGC"
 
-# Split the compile in two invocations:
-#  1) `mka nothing` runs kati + soong bootstrap + soong graph analysis
-#     and generates build.ninja. That analysis is a single indivisible
-#     Go process (the peak-RAM phase) and cannot be split by target.
-#  2) `mka <targets>` then reuses the fresh build.ninja - ninja skips
-#     re-analysis when no Android.bp/Android.mk inputs changed, so the
-#     actual compile runs at steady-state (low) RAM.
-# shellcheck disable=SC2086
-echo "=== STAGE 2a: bootstrap + soong analysis (mka nothing) ==="
-mka nothing ${J_VAL}
-
-echo "=== STAGE 2b: compile targets ($BUILD_TARGETS $J_VAL) ==="
+# Single mka invocation. (An earlier split ran `mka nothing` first to
+# "pre-warm" analysis, but run 49127660126 proved soong re-analyzes on
+# EVERY mka call - 41 min repeated - because the requested target set
+# differs. The analysis peak is one Go process; instead of splitting,
+# it is tamed by GOMEMLIMIT above + swap in the workflow.)
 # shellcheck disable=SC2086
 mka ${BUILD_TARGETS} ${J_VAL}
 

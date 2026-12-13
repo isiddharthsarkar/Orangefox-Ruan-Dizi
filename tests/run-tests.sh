@@ -369,7 +369,8 @@ assert 'run-attempt' not in pub, 'download-artifact@v8 dropped the run-attempt i
 assert 'workflow_dispatch' in pub and 'inputs.run_id' in pub, 'manual publish recovery path missing'
 build_wf = open('.github/workflows/build.yml').read()
 assert 'Publish release assets' not in build_wf, 'release step leaked back into build.yml'
-assert "inputs.fox_branch != '12.1' && '-j1' || '-j4'" in open('.github/workflows/_build-device.yml').read()
+assert "inputs.fox_branch != '12.1' && '-j2' || '-j4'" in open('.github/workflows/_build-device.yml').read()
+assert not _re.search(r'(?m)^mka nothing\b', open('ci/build-stage-compile.sh').read()), 'split compile re-runs soong analysis per mka call (measured 41m repeat)'
 _wf = open('.github/workflows/_build-device.yml').read()
 assert '16.0) swap_gb=20' in _wf and '*)    swap_gb=16' in _wf, 'fox_16.0 needs 20G swap (16G OOMd soong_build); others 16G'
 assert 'USE_CCACHE: "false"' in _wf, 'ccache must be disabled on CI to save runner disk'

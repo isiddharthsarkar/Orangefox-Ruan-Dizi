@@ -60,14 +60,13 @@ Layered, in order of impact:
 3. **`-j1` for fox_14.1/16.0** (conditional `J_VAL` in the workflow;
    fox_12.1 keeps `-j4`). One `cc1plus` at a time (~300–500 MB each)
    instead of parallel compilers multiplying peak RAM.
-4. **Split compile invocation in stage 2**:
-   - `mka nothing` — runs kati parse + soong bootstrap compile +
-     soong graph analysis, generating `build.ninja`. This analysis is
-     a single indivisible Go process (whole-product graph); it cannot
-     be split by target.
-   - `mka adbd recoveryimage` — ninja reuses the fresh `build.ninja`;
-     with no `.bp`/`.mk` inputs changed it **skips re-analysis**, so
-     target compilation runs at steady-state low RAM.
+4. **Single `mka` invocation** (an earlier `mka nothing` split was
+   tried and **removed**): run 49127660126 proved soong re-analyzes on
+   *every* `mka` call (41 min repeated in stage 2b) because the
+   requested target set differs — the split paid the peak twice.
+   The peak is tamed by items 1–3, not by splitting. `-j2` for
+   14.1/16.0 (halves target-compile time vs `-j1`; analysis is a
+   single Go process unaffected by `-j`), `-j4` for 12.1.
 
 ### 2.3 Granular stages in one job
 
@@ -139,6 +138,8 @@ drift from the branch defaults in `ci/config.sh` /
 | 48971820986 | bootstrap end | Reached `cp soong_build` (1161/1162), killed during analysis run |
 | **49070142400** | ✅ **success** | **16 GB swap + `GOMEMLIMIT` + split compile + `-j1`** — full build green |
 | 49081363978 | publish, instant | `Found 0 artifact(s)` — token lacked `actions:read` (see §7) |
+| 49099709219 | compile, 30% | **Disk full** (`No space left on device` runner annotation): 16.0 complete-manifest sync (81 GB) + 20 GB swap + `out/` growth exhausted 146 GB at edge 9485/30830; analysis itself survived (GOMEMLIMIT works) |
+| 49127660126 | compile, ~2% of 2b | Stage 2b **re-ran full soong analysis (41 min)** — `mka nothing` split does not skip re-analysis; cancelled by user during target compile |
 
 Pattern: every failure was at a *different* layer (config → lunch →
 bootstrap → analysis → cleanup → publish permissions). Fix one layer,
