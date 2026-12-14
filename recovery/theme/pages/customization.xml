@@ -40,10 +40,6 @@
 			<listbox style="group_list">
 				<placement x="0" y="%ab_h%" w="%screen_w%" h="%bl_fullscreen_h%"/>
 
-				<listitem name="{@settings_ui_status}">
-					<icon res="statusbar"/>
-					<action function="page">ext_custom_status</action>
-				</listitem>
 				<listitem name="{@lockscreen_title}">
 					<icon res="lockscreen"/>
 					<action function="page">ext_custom_lock</action>
@@ -128,72 +124,7 @@
 		</page>
 
 		<!-- Statusbar -->
-		<page name="ext_custom_status">
-			<template name="base"/>
 
-			<text style="text_ab_title">
-				<placement x="%col1_x_indent%" y="%ab_bc_y%"/>
-				<text>{@settings_ui_status}</text>
-			</text>
-
-			<text style="caption">
-				<placement x="%gl_text_x%" y="%row1_1_y%"/>
-				<text>{@status_clock_pos}</text>
-			</text>
-
-			<listbox style="radiobox_group">
-				<placement x="0" y="%row1_2_y%" w="%screen_w%" h="%lb_group_l3%"/>
-				<data name="center_clock"/>
-				<listitem name="{@status_clock_left}">2</listitem>
-				<listitem name="{@status_clock_center}">1<condition var1="cutout_clock" var2="0"/></listitem>
-				<listitem name="{@status_clock_right}">0<condition var1="cutout_clock" op="&lt;=" var2="1"/></listitem>
-			</listbox>
-
-			<text style="caption">
-				<placement x="%gl_text_x%" y="%row3_2a_y%"/>
-				<text>{@status_battery_style}</text>
-			</text>
-
-			<listbox style="radiobox_group">
-				<placement x="0" y="%row3_3a_y%" w="%screen_w%" h="%lb_group_l3%"/>
-				<data name="style_battery"/>
-				<listitem name="Pie">0</listitem>
-				<listitem name="{@status_battery_circle}">1</listitem>
-				<listitem name="Material You">2</listitem>
-			</listbox>
-
-			<text style="caption">
-				<placement x="%gl_text_x%" y="%row6_1a_y%"/>
-				<text>{@settings_ui_status}</text>
-			</text>
-
-			<listbox style="settingslist_group">
-				<placement x="0" y="%row6_2a_y%" w="%screen_w%" h="%options_list_num_group%"/>
-				<listitem name="{@hide_notch}">
-					<data variable="hide_notch"/>
-					<condition var1="allow_hide_notch" var2="1"/>
-				</listitem>
-				<listitem name="{@show_cpu_temp_bar}">
-					<data variable="show_cpu_temp"/>
-					<condition var1="center_clock" op="!=" var2="2"/>
-				</listitem>
-				<listitem name="{@settings_ui_battery}">
-					<data variable="enable_battery"/>
-				</listitem>
-			</listbox>
-
-			<template name="gestures"/>
-
-			<action>
-				<touch key="home"/>
-				<action function="page">main</action>
-			</action>
-
-			<action>
-				<touch key="back"/>
-				<action function="page">ext_custom</action>
-			</action>
-		</page>
 
 		<!-- Keyboard -->
 		<page name="ext_custom_key">

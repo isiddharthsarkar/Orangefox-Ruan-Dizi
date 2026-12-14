@@ -173,13 +173,13 @@ for f in sorted(glob.glob("recovery/theme/**/*.xml", recursive=True)):
                 bad.append(f"{f}: {el.tag} at ({x},{y}) {w}x{h} overflows {W}x{H}")
 assert not bad, "\n".join(bad)
 
-# Stock OrangeFox battery styles must all be present and selectable via
-# the style_battery setting (Pie=0 default, Circle=1, Material You=2).
+# Battery ICON removed by request: percentage only, bolt before the
+# percentage while charging, single-space separators (no double gap).
 statusbar = open("recovery/theme/pages/templates/statusbar.xml").read()
-assert 'style="battery_circle"' in statusbar, "battery_circle (Circle) block missing"
-assert 'style="battery_style_2"' in statusbar, "battery_style_2 (Material You) block missing"
-assert statusbar.count("<battery") >= 3, "default Pie <battery> block missing"
-assert 'var1="style_battery"' in statusbar, "style_battery conditions missing"
+assert "<battery" not in statusbar, "battery icon object must be gone"
+assert "%tw_battery_charge%" in statusbar, "percentage text missing"
+assert 'var1="charging_now"' in statusbar and 'resource="bolt"' in statusbar, "charging bolt missing"
+assert "  |  " not in statusbar, "double-space separator still present"
 
 # Navbar must render AFTER tablet_right_pane in every body variant:
 # the pane's console rect covers the button row, so navbar-first order
@@ -250,12 +250,12 @@ cust = open('recovery/theme/pages/customization.xml').read()
 for gone in ('ext_custom_gest', 'ext_custom_nav', 'ext_custom_splash',
              'apply_splash', 'get_splash_info', 'Fox brand themes',
              'theme_style_tmp=Cream', 'theme_style_tmp=Black',
-             'ext_custom_theme'):
+             'ext_custom_theme', 'ext_custom_status'):
     assert gone not in cust, f'customization still references {gone}'
 cust_root = ET.parse('recovery/theme/pages/customization.xml').getroot()
 pages = {p.get('name') for p in cust_root.iter('page')}
-assert 'ext_custom_status' in pages and 'apply_changes' in pages
-assert 'style_battery' in cust, 'battery style selector must stay'
+assert 'ext_custom_status' not in pages and 'apply_changes' in pages
+assert 'style_battery' not in cust, 'status bar customization (battery style) must be removed'
 assert 'tw_action_thread_running' in cust, 'apply_changes ftls guard missing'
 
 style_root = ET.parse('recovery/theme/themes/style.xml').getroot()
@@ -314,7 +314,8 @@ assert sd_line.count('/dev/block/') == 1 and 'mmcblk1p1' in sd_line, 'external_s
 # Battery cluster alignment: anchor clear of the rounded corner, slot
 # text ending close enough that the gap stays even at 100%.
 statusbar = open('recovery/theme/pages/templates/statusbar.xml').read()
-assert 'x="3315"' in statusbar and 'x="3343"' not in statusbar
+assert '<placement x="3300" y="22" placement="1"/>' in statusbar, 'battery percent anchor'
+assert '<placement x="3165" y="28" placement="1"/>' in statusbar, 'charging bolt anchor'
 assert '<placement x="3100" y="22" placement="1"/>' in statusbar
 
 # QS tile uses Copy Log to SD (kernel + logcat), not the old Logcat dump.
