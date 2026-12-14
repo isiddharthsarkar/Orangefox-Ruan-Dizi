@@ -369,7 +369,7 @@ assert 'run-attempt' not in pub, 'download-artifact@v8 dropped the run-attempt i
 assert 'workflow_dispatch' in pub and 'inputs.run_id' in pub, 'manual publish recovery path missing'
 build_wf = open('.github/workflows/build.yml').read()
 assert 'Publish release assets' not in build_wf, 'release step leaked back into build.yml'
-assert "inputs.fox_branch != '12.1' && '-j3' || '-j4'" in open('.github/workflows/_build-device.yml').read()
+assert "inputs.fox_branch == '16.0' && '-j1' || inputs.fox_branch == '14.1' && '-j2' || '-j4'" in open('.github/workflows/_build-device.yml').read()
 assert not _re.search(r'(?m)^mka nothing\b', open('ci/build-stage-compile.sh').read()), 'split compile re-runs soong analysis per mka call (measured 41m repeat)'
 _wf = open('.github/workflows/_build-device.yml').read()
 assert '16.0) swap_gb=20' in _wf and '*)    swap_gb=16' in _wf, 'fox_16.0 needs 20G swap (16G OOMd soong_build); others 16G'
@@ -386,7 +386,7 @@ assert './ci/verify-image.sh' in _wf, 'post-build image/zip verification missing
 # Branch-specific compile/envsetup guards for fox_16.0.
 assert 'bp2a-eng' in open('ci/build-stage-envsetup.sh').read(), 'fox_16.0 lunch target missing in envsetup'
 _compile = open('ci/build-stage-compile.sh').read()
-assert 'bp2a-eng' in _compile and 'GOMEMLIMIT:-6GiB' in _compile, 'fox_16.0 GOMEMLIMIT/lunch missing in compile'
+assert 'bp2a-eng' in _compile and 'GOMEMLIMIT:-4GiB' in _compile, 'fox_16.0 GOMEMLIMIT/lunch missing in compile'
 
 # Branch-specific recovery patches: prepare-device.sh must select
 # patches/recovery-<branch>/ overrides, and the 16.0 set must exist for

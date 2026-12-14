@@ -62,13 +62,13 @@ jobs:
       # ccache saves up to 8 GB of runner disk (critical for fox_16.0) and
       # avoids EROFS temp-dir failures during ninja compiles.
       USE_CCACHE: "false"
-      # Free runner: 4 cores / 15 GiB RAM. fox_14.1/16.0 soong analysis
-      # peaks past RAM (tamed by swap + GOMEMLIMIT, not parallelism - it
-      # is a single Go process), while -j3 for the compile phases keeps
-      # peak RAM well under the ceiling (bootstrap Go jobs are light;
-      # steady-state C++/rustc at -j3 peaks ~2-4 GiB) and is ~1.5x -j2.
+      # Free runner: 4 cores / 15 GiB RAM. fox_16.0 compile at -j3 starved
+      # the runner agent (lost communication, run 49145936894) - keep -j1
+      # there (proven shape from the green 14.1 run); 14.1 uses -j2;
       # fox_12.1 keeps -j4, which it has always built green with.
-      J_VAL: ${{ inputs.fox_branch != '12.1' && '-j3' || '-j4' }}
+      # Soong analysis is a single Go process in all cases (capped by
+      # GOMEMLIMIT + swap in the compile stage, unaffected by -j).
+      J_VAL: ${{ inputs.fox_branch == '16.0' && '-j1' || inputs.fox_branch == '14.1' && '-j2' || '-j4' }}
     steps:
       - name: Checkout device tree
         uses: actions/checkout@v7
