@@ -40,23 +40,31 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Download build artifacts (triggering run)
-        if: ${{ github.event_name == 'workflow_run' }}
-        uses: actions/download-artifact@v8
-        with:
-          run-id: ${{ github.event.workflow_run.id }}
-          path: artifacts
-          pattern: OrangeFox-*
-          merge-multiple: true
-
-      - name: Download build artifacts (manual run_id)
-        if: ${{ github.event_name == 'workflow_dispatch' }}
-        uses: actions/download-artifact@v8
-        with:
-          run-id: ${{ inputs.run_id }}
-          path: artifacts
-          pattern: OrangeFox-*
-          merge-multiple: true
+      # The actions/download-artifact action kept returning "Found 0
+      # artifact(s)" for cross-run downloads despite actions: read and an
+      # existing artifact (run 49219367493), so use the gh CLI, which is
+      # proven to fetch them (v1.1.0 was published this way). Retries cover
+      # artifact finalization right after the build run completes.
+      - name: Download build artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.run_id || github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          downloaded=0
+          for i in 1 2 3 4 5; do
+            if gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -D artifacts --pattern 'OrangeFox-*'; then
+              downloaded=1
+              break
+            fi
+            echo "download attempt $i failed - retrying in 15s"
+            sleep 15
+          done
+          [ "$downloaded" = 1 ] || { echo "E: could not download artifacts of run $RUN_ID" >&2; exit 1; }
+          # gh creates one subdir per artifact; flatten img/zip to the root.
+          find artifacts -mindepth 2 -type f \( -name '*.img' -o -name '*.zip' \) -exec cp -v {} artifacts/ \;
+          ls -la artifacts/*.img artifacts/*.zip
 
       - name: Publish release assets
         env:
