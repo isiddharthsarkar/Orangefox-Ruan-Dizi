@@ -369,6 +369,7 @@ assert 'run-attempt' not in pub, 'download-artifact@v8 dropped the run-attempt i
 assert 'workflow_dispatch' in pub and 'inputs.run_id' in pub, 'manual publish recovery path missing'
 build_wf = open('.github/workflows/build.yml').read()
 assert 'Publish release assets' not in build_wf, 'release step leaked back into build.yml'
+assert 'tags:' not in build_wf, 'tag push trigger re-adds duplicate rebuilds on release publish'
 assert "inputs.fox_branch == '16.0' && '-j1' || inputs.fox_branch == '14.1' && '-j2' || '-j4'" in open('.github/workflows/_build-device.yml').read()
 assert not _re.search(r'(?m)^mka nothing\b', open('ci/build-stage-compile.sh').read()), 'split compile re-runs soong analysis per mka call (measured 41m repeat)'
 _wf = open('.github/workflows/_build-device.yml').read()

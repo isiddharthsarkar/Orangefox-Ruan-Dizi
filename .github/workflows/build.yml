@@ -30,9 +30,10 @@ on:
         description: Runner label (larger/self-hosted runner for fox_14.1/16.0)
         type: string
         default: 'ubuntu-22.04'
-  push:
-    tags:
-      - 'v*'
+  # No push/tag trigger: publishing a release creates the v* tag, which
+  # used to start a duplicate full rebuild of already-released code
+  # (runs 49087904139, 49220834757 - both cancelled). Builds are started
+  # explicitly via workflow_dispatch (or the weekly schedule).
   schedule:
     - cron: '0 3 * * 0'
 
