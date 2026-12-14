@@ -62,14 +62,18 @@ jobs:
             sleep 15
           done
           [ "$downloaded" = 1 ] || { echo "E: could not download artifacts of run $RUN_ID" >&2; exit 1; }
-          # gh creates one subdir per artifact; flatten img/zip to the root.
-          find artifacts -mindepth 2 -type f \( -name '*.img' -o -name '*.zip' \) -exec cp -v {} artifacts/ \;
-          ls -la artifacts/*.img artifacts/*.zip
+          # gh creates one subdir per artifact, named after the artifact
+          # (e.g. ...v1.0.9.img/) - flatten into a SEPARATE dist/ dir, never
+          # back into artifacts/ where the same-named directory would make
+          # `cp` fail and leave the release empty (run 49236823625).
+          mkdir -p dist
+          find artifacts -mindepth 2 -type f \( -name '*.img' -o -name '*.zip' \) -exec cp -v {} dist/ \;
+          ls -la dist/*.img dist/*.zip
 
       - name: Publish release assets
         env:
           GH_TOKEN: ${{ github.token }}
-          ARTIFACT_DIR: artifacts
+          ARTIFACT_DIR: dist
         run: |
           set -euo pipefail
 
