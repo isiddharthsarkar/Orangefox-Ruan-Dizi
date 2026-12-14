@@ -132,7 +132,8 @@
 				<text>{@swipe_to_install}</text>
 			</text>
 
-			<slider style="slider_action">
+			<slider>
+				<resource base="slider_track" used="slider_track_used" touch="slider_touch"/>
 				<placement x="%center_x%" y="1805" placement="5"/>
 				<action function="flash">flash_zip</action>
 			</slider>

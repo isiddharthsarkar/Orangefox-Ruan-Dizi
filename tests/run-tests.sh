@@ -334,6 +334,14 @@ assert 'Add KernelSU' in fc and 'Magisk' not in fc and 'fox_magisk' not in fc
 assert 'KernelSU_Installer.zip' in fc and '/FFiles/KernelSU' in fc
 assert 'w="980"' in fc and '%row_btn' not in fc and '%slider_y%' not in fc
 assert 'y="1805"' in fc and 'h="560"' in fc
+# Swipe-to-flash must be visible and touchable: the flash slider carries an
+# inline resource (base/used/touch) backed by our own high-contrast images,
+# so a missing/dark upstream handle can't leave it invisible or 20px-wide.
+assert '<resource base="slider_track" used="slider_track_used" touch="slider_touch"/>' in fc, 'flash slider inline resource missing'
+_style = open('recovery/theme/themes/style.xml').read()
+for _n in ('slider_track', 'slider_track_used', 'slider_touch'):
+    assert f'name="{_n}"' in _style, f'{_n} not defined in theme style.xml'
+assert '{@swipe_to_install}' in fc
 
 # Decrypt pages are full-screen centered (lockscreen-style), not split-pane:
 # no body_ct/decrypt_page templates, centered PIN pad + navbar cluster.
